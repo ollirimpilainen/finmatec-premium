@@ -24,10 +24,10 @@
    "rakenneteras": 1125,
    "sinkitty": 126
   },
-  "sek": 21
+  "sek": 20
  },
  {
-  "bytes": 3413900,
+  "bytes": 3413896,
   "meshes": 523,
   "nodes": 2133,
   "tris": 292021,
@@ -78,6 +78,6 @@
    "rakenneteras": 1125,
    "sinkitty": 421
   },
-  "sek": 34
+  "sek": 35
  }
 ]
