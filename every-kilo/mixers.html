@@ -984,6 +984,9 @@
 
 /* ===== Product family page: mobile 390 ===== */
 
+
+/* 3D fits one viewport with its heading (Olli 8.12.: "liian korkea viewport"): width capped, callouts scale with it */
+.fm:not(.m) .m3d .fig{--fw:min(calc(100% + 2 * var(--gut)), 1120px, max(720px, calc((100svh - 240px) * 1.733)));width:var(--fw);margin:0 0 0 calc(50% - var(--fw) / 2)}
 </style>
 <style media="(max-width:760px)">
 /* ===== Finmatec homepage stylesheet: the base for every page (shared by all 4 homepage artboards, unified 16.11.2026) ===== */
