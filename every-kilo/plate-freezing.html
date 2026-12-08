@@ -139,7 +139,8 @@
 .logos { margin:64px calc(-1 * var(--gut)) 0; overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line); -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
 .logos .ltrack { display:flex; width:max-content; will-change:transform; }
 .logos .ltrack div { flex:none; width:200px; height:104px; display:grid; place-items:center; padding:20px 26px; border-left:1px solid var(--line); }
-.fm .logos img { width:auto; height:auto; max-width:100%; max-height:52px; object-fit:contain; filter:grayscale(1) brightness(1.08) contrast(2.6); mix-blend-mode:multiply; }
+/* Asiakaslogot, yksi tyyli kaikkialla (8.12.2026): vain grayscale ja multiply. Ei kontrastia eikä kirkkautta, koska ne polttavat JPEG-reunat. Logo ei saa olla 2x-näytöllä suurempi kuin lähdekuva (CSS-leveys enintään puolet kuvan leveydestä). */
+.fm .logos img { width:auto; height:auto; max-width:100%; max-height:52px; object-fit:contain; filter:grayscale(1); mix-blend-mode:multiply; }
 .fm .logos img[alt="Fazer"], .fm .logos img[alt="Saarioinen"] { max-height:84px; transform:scale(1.35); }
 
 /* Material flow */
@@ -919,8 +920,9 @@
 .rc { display:block; }
 .rc > .core { display:flex; flex-direction:column; height:100%; background:#fff; box-shadow:inset 0 1px 1px rgba(255,255,255,.8); }
 .rc .lg { position:relative; height:200px; display:grid; place-items:center; padding:32px 40px; background:#fff; border-bottom:1px solid var(--soft); }
-.fm .rc .lg img { width:auto; height:auto; max-width:100%; max-height:72px; object-fit:contain; filter:grayscale(1) brightness(1.08) contrast(2.6); mix-blend-mode:multiply; }
-.fm .rc .lg img[alt="Leo Group"] { max-height:84px; }
+.fm .rc .lg img { width:auto; height:auto; max-width:100%; max-height:72px; object-fit:contain; filter:grayscale(1); mix-blend-mode:multiply; }
+.fm .rc .lg img[alt="Leo Group"] { max-height:64px; }
+.fm .rc .lg img[alt="HKScan"], .fm .rc .lg img[alt="Torp Frys"] { max-height:54px; }
 .rc .bd { flex:1; display:flex; flex-direction:column; gap:10px; min-height:140px; padding:24px 26px 28px; }
 .rc h3 { font-size:var(--h4); line-height:1.15; color:var(--dark); }
 .rc .bd p { font-size:var(--body); line-height:1.5; color:var(--ink2); }
@@ -1001,7 +1003,7 @@
 .ref1-ph { position:relative; margin:0; aspect-ratio:4/3; border-radius:var(--r-card); background:#fff; box-shadow:var(--halo); overflow:hidden; }
 .ref1-ph > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .ref1-lg { position:absolute; left:24px; top:24px; display:grid; place-items:center; height:72px; padding:0 22px; border-radius:16px; background:#fff; box-shadow:0 0 0 1px var(--line); }
-.fm .ref1-lg img { width:auto; height:40px; object-fit:contain; filter:grayscale(1) brightness(1.08) contrast(2.6); mix-blend-mode:multiply; }
+.fm .ref1-lg img { width:auto; height:40px; object-fit:contain; filter:grayscale(1); mix-blend-mode:multiply; }
 .ref1-tx h2 { margin-top:22px; }
 .ref1-tx .lead { margin:24px 0 0; max-width:46ch; }
 .ref1-q { margin:36px 0 0; padding-top:28px; border-top:1px solid var(--line); font-size:var(--lead); line-height:1.55; color:var(--ink); }
@@ -1255,6 +1257,7 @@
 /* Gains and numbers (open hairline grid) */
 
 /* Logo band */
+/* Asiakaslogot, yksi tyyli kaikkialla (8.12.2026): vain grayscale ja multiply. Ei kontrastia eikä kirkkautta, koska ne polttavat JPEG-reunat. Logo ei saa olla 2x-näytöllä suurempi kuin lähdekuva (CSS-leveys enintään puolet kuvan leveydestä). */
 
 /* Material flow */
 
@@ -1471,7 +1474,8 @@
 .logos { margin:64px calc(-1 * var(--gut)) 0; overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line); -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
 .logos .ltrack { display:flex; width:max-content; will-change:transform; }
 .logos .ltrack div { flex:none; width:200px; height:104px; display:grid; place-items:center; padding:20px 26px; border-left:1px solid var(--line); }
-.fm .logos img { width:auto; height:auto; max-width:100%; max-height:52px; object-fit:contain; filter:grayscale(1) brightness(1.08) contrast(2.6); mix-blend-mode:multiply; }
+/* Asiakaslogot, yksi tyyli kaikkialla (8.12.2026): vain grayscale ja multiply. Ei kontrastia eikä kirkkautta, koska ne polttavat JPEG-reunat. Logo ei saa olla 2x-näytöllä suurempi kuin lähdekuva (CSS-leveys enintään puolet kuvan leveydestä). */
+.fm .logos img { width:auto; height:auto; max-width:100%; max-height:52px; object-fit:contain; filter:grayscale(1); mix-blend-mode:multiply; }
 .fm .logos img[alt="Fazer"], .fm .logos img[alt="Saarioinen"] { max-height:84px; transform:scale(1.35); }
 
 /* Material flow */
@@ -2251,8 +2255,9 @@
 .rc { display:block; }
 .rc > .core { display:flex; flex-direction:column; height:100%; background:#fff; box-shadow:inset 0 1px 1px rgba(255,255,255,.8); }
 .rc .lg { position:relative; height:200px; display:grid; place-items:center; padding:32px 40px; background:#fff; border-bottom:1px solid var(--soft); }
-.fm .rc .lg img { width:auto; height:auto; max-width:100%; max-height:72px; object-fit:contain; filter:grayscale(1) brightness(1.08) contrast(2.6); mix-blend-mode:multiply; }
-.fm .rc .lg img[alt="Leo Group"] { max-height:84px; }
+.fm .rc .lg img { width:auto; height:auto; max-width:100%; max-height:72px; object-fit:contain; filter:grayscale(1); mix-blend-mode:multiply; }
+.fm .rc .lg img[alt="Leo Group"] { max-height:64px; }
+.fm .rc .lg img[alt="HKScan"], .fm .rc .lg img[alt="Torp Frys"] { max-height:54px; }
 .rc .bd { flex:1; display:flex; flex-direction:column; gap:10px; min-height:140px; padding:24px 26px 28px; }
 .rc h3 { font-size:var(--h4); line-height:1.15; color:var(--dark); }
 .rc .bd p { font-size:var(--body); line-height:1.5; color:var(--ink2); }
@@ -2333,7 +2338,7 @@
 .ref1-ph { position:relative; margin:0; aspect-ratio:4/3; border-radius:var(--r-card); background:#fff; box-shadow:var(--halo); overflow:hidden; }
 .ref1-ph > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .ref1-lg { position:absolute; left:24px; top:24px; display:grid; place-items:center; height:72px; padding:0 22px; border-radius:16px; background:#fff; box-shadow:0 0 0 1px var(--line); }
-.fm .ref1-lg img { width:auto; height:40px; object-fit:contain; filter:grayscale(1) brightness(1.08) contrast(2.6); mix-blend-mode:multiply; }
+.fm .ref1-lg img { width:auto; height:40px; object-fit:contain; filter:grayscale(1); mix-blend-mode:multiply; }
 .ref1-tx h2 { margin-top:22px; }
 .ref1-tx .lead { margin:24px 0 0; max-width:46ch; }
 .ref1-q { margin:36px 0 0; padding-top:28px; border-top:1px solid var(--line); font-size:var(--lead); line-height:1.55; color:var(--ink); }
@@ -2587,6 +2592,7 @@
 /* Gains and numbers (open hairline grid) */
 
 /* Logo band */
+/* Asiakaslogot, yksi tyyli kaikkialla (8.12.2026): vain grayscale ja multiply. Ei kontrastia eikä kirkkautta, koska ne polttavat JPEG-reunat. Logo ei saa olla 2x-näytöllä suurempi kuin lähdekuva (CSS-leveys enintään puolet kuvan leveydestä). */
 
 /* Material flow */
 
@@ -2707,6 +2713,7 @@
 /* Gains and numbers (open hairline grid) */
 
 /* Logo band */
+/* Asiakaslogot, yksi tyyli kaikkialla (8.12.2026): vain grayscale ja multiply. Ei kontrastia eikä kirkkautta, koska ne polttavat JPEG-reunat. Logo ei saa olla 2x-näytöllä suurempi kuin lähdekuva (CSS-leveys enintään puolet kuvan leveydestä). */
 
 /* Material flow */
 

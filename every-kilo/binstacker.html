@@ -139,7 +139,8 @@
 .logos { margin:64px calc(-1 * var(--gut)) 0; overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line); -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
 .logos .ltrack { display:flex; width:max-content; will-change:transform; }
 .logos .ltrack div { flex:none; width:200px; height:104px; display:grid; place-items:center; padding:20px 26px; border-left:1px solid var(--line); }
-.fm .logos img { width:auto; height:auto; max-width:100%; max-height:52px; object-fit:contain; filter:grayscale(1) brightness(1.08) contrast(2.6); mix-blend-mode:multiply; }
+/* Asiakaslogot, yksi tyyli kaikkialla (8.12.2026): vain grayscale ja multiply. Ei kontrastia eikä kirkkautta, koska ne polttavat JPEG-reunat. Logo ei saa olla 2x-näytöllä suurempi kuin lähdekuva (CSS-leveys enintään puolet kuvan leveydestä). */
+.fm .logos img { width:auto; height:auto; max-width:100%; max-height:52px; object-fit:contain; filter:grayscale(1); mix-blend-mode:multiply; }
 .fm .logos img[alt="Fazer"], .fm .logos img[alt="Saarioinen"] { max-height:84px; transform:scale(1.35); }
 
 /* Material flow */
@@ -919,8 +920,9 @@
 .rc { display:block; }
 .rc > .core { display:flex; flex-direction:column; height:100%; background:#fff; box-shadow:inset 0 1px 1px rgba(255,255,255,.8); }
 .rc .lg { position:relative; height:200px; display:grid; place-items:center; padding:32px 40px; background:#fff; border-bottom:1px solid var(--soft); }
-.fm .rc .lg img { width:auto; height:auto; max-width:100%; max-height:72px; object-fit:contain; filter:grayscale(1) brightness(1.08) contrast(2.6); mix-blend-mode:multiply; }
-.fm .rc .lg img[alt="Leo Group"] { max-height:84px; }
+.fm .rc .lg img { width:auto; height:auto; max-width:100%; max-height:72px; object-fit:contain; filter:grayscale(1); mix-blend-mode:multiply; }
+.fm .rc .lg img[alt="Leo Group"] { max-height:64px; }
+.fm .rc .lg img[alt="HKScan"], .fm .rc .lg img[alt="Torp Frys"] { max-height:54px; }
 .rc .bd { flex:1; display:flex; flex-direction:column; gap:10px; min-height:140px; padding:24px 26px 28px; }
 .rc h3 { font-size:var(--h4); line-height:1.15; color:var(--dark); }
 .rc .bd p { font-size:var(--body); line-height:1.5; color:var(--ink2); }
@@ -939,41 +941,125 @@
 .fm.m .rc .bd p { font-size:var(--small); }
 .fm.m .rc .ft { padding-top:10px; margin-top:4px; }
 .more { scroll-margin-top:96px; }
+/* ===== Avoin-pohja: tuotesivujen jaettu lohkokerros (ui/work/avoin-shared/avoin.css, yhtenäistys 8.12.2026) =====
+   Yksi lähde Mixersin, Titanin, Handlingin, BinStackerin ja WWTP:n Avoin-boardeille. Generaattorit liittävät tämän
+   tyylitiedoston loppuun skriptillä avoin_layer.py, joten sivukohtaisia kopioita näistä säännöistä ei ole.
+   Tekstityylit design systemin asteikosta: title (h3), body-s 400 ja 600, cap (12 px, 700, 0.12em, isot kirjaimet).
+   Rivivälit: otsikot 1.1, leipä ja cap 1.55. */
 
-/* ===== Mixers Models, avoin kokeilu (8.12.2026). Projektin tokenit (.fm), ei uutta ilmettä.
-   Tekstityylit komponentissa .ao-s: h3 (--h3), leipä (--body), caps (.eyebrow-tyyli). Painike .btn.pri, linkki .tlink. */
+/* Mallit: osio, hakemisto (3, 4 tai 5 saraketta), mallilohko */
 .ao { padding:var(--sec) var(--gut) 32px; background:#fff; }
 .ao-s { padding:64px 0 88px; border-top:1px solid var(--line); scroll-margin-top:96px; }
 .ao-idx { list-style:none; margin:56px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 48px; }
-.ao-idx li { display:grid; justify-items:start; gap:10px; padding:20px 0 4px; border-top:1.5px solid var(--ink); font-size:var(--body); line-height:1.45; color:var(--ink2); }
+.ao-idx.c4 { grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 40px; }
+.ao-idx.c5 { grid-template-columns:repeat(5,minmax(0,1fr)); gap:0 32px; }
+.ao-idx li { display:grid; justify-items:start; align-content:start; gap:10px; padding:20px 0 4px; border-top:1.5px solid var(--ink); font-size:var(--body); line-height:1.55; color:var(--ink2); }
 .ao-idx b { font-weight:600; color:var(--ink); }
 .ao-idx .tlink { font-size:var(--body); }
 .ao-idx + .ao-s { margin-top:72px; }
+.ao-top { display:grid; grid-template-columns:640px minmax(0,1fr); gap:72px; align-items:center; }
+.ao-ph img { display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:contain; mix-blend-mode:multiply; filter:brightness(1.015); }
+.ao-s.wide .ao-ph img { aspect-ratio:auto; }
+.ao-tx { min-width:0; }
+.ao-k { display:block; margin-bottom:14px; font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); }
+.ao-s h3 { font-size:var(--h3); line-height:1.1; color:var(--ink); }
+.ao-s h3 span { display:block; color:var(--dark); }
+.ao-s .ao-d { margin:20px 0 0; font-size:var(--body); line-height:1.55; color:var(--ink2); max-width:56ch; }
+
+/* Mallin tiedot: nimiö (cap) ja arvo (body-s) */
+.ao-dl { margin:36px 0 0; }
+.ao-dl div { display:grid; grid-template-columns:168px minmax(0,1fr); gap:20px; padding:12px 0; border-bottom:1px solid var(--line); }
+.ao-dl div:first-child { border-top:1px solid var(--line); }
+.ao-dl dt { font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); padding-top:4px; }
+.ao-dl dd { margin:0; font-size:var(--body); line-height:1.55; color:var(--ink); text-wrap:pretty; }
+
+/* Kokotaulukko: rivi on malli, ensimmäinen arvo lihavoituna. .cols: mallit sarakkeina (vertailu), ensimmäinen rivi lihavoituna */
+.ao-t { width:100%; table-layout:fixed; margin-top:40px; border-collapse:collapse; font-size:var(--body); line-height:1.55; font-variant-numeric:tabular-nums; }
+.ao-t thead th { font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); text-align:left; vertical-align:bottom; padding:0 16px 14px 0; border-bottom:1.5px solid var(--ink); }
+.ao-t tbody th, .ao-t td { text-align:left; padding:16px 16px 16px 0; border-bottom:1px solid var(--line); color:var(--ink); white-space:nowrap; }
+.ao-t tbody th { font-weight:400; }
+.ao-t td:nth-child(2) { font-weight:600; }
+.ao-t sup, .ao-fn sup, .ao-mc sup { font-size:.7em; line-height:0; }
+.ao-s .ao-fn { margin:14px 0 0; font-size:var(--body); color:var(--mute); }
+.cols .ao-t thead th a { color:var(--dark); }
+.cols .ao-t td:nth-child(2) { font-weight:400; }
+.cols .ao-t tbody tr:first-child td { font-weight:600; }
+.cols .ao-t tbody th { color:var(--ink2); }
+
+/* Toiminnot: yksi tarjouspainike ja tekstilinkki. Kaikille malleille yhteiset tiedot .ao-all */
+.ao-acts { margin-top:36px; display:flex; align-items:center; gap:20px 32px; flex-wrap:wrap; }
 .ao-all { border-top:1px solid var(--line); padding:40px 0 16px; }
 .ao-all .ao-dl { margin:0; max-width:880px; }
 .ao-all .ao-dl div:first-child { border-top:0; }
 .ao-all .ao-dl div { border-bottom:0; }
-.ao-top { display:grid; grid-template-columns:640px minmax(0,1fr); gap:72px; align-items:center; }
-.ao-ph img { display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:contain; }
-.ao-tx { min-width:0; }
-.ao-s h3 { font-size:var(--h3); line-height:1.12; color:var(--ink); }
-.ao-s h3 span { display:block; color:var(--dark); }
-.ao-s .ao-d { margin:20px 0 0; font-size:var(--body); line-height:1.55; color:var(--ink2); max-width:56ch; }
-.ao-dl { margin:36px 0 0; }
-.ao-dl div { display:grid; grid-template-columns:128px minmax(0,1fr); gap:20px; padding:12px 0; border-bottom:1px solid var(--line); }
-.ao-dl div:first-child { border-top:1px solid var(--line); }
-.ao-dl dt { font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); padding-top:4px; }
-.ao-dl dd { margin:0; font-size:var(--body); line-height:1.5; color:var(--ink); }
-.ao-t { width:100%; table-layout:fixed; margin-top:40px; border-collapse:collapse; font-size:var(--body); line-height:1.35; font-variant-numeric:tabular-nums; }
-.ao-t thead th { font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); text-align:left; vertical-align:bottom; padding:0 16px 14px 0; border-bottom:1.5px solid var(--ink); }
-.ao-t tbody th, .ao-t td { text-align:left; padding:18px 16px 18px 0; border-bottom:1px solid var(--line); color:var(--ink); white-space:nowrap; }
-.ao-t tbody th { font-weight:400; }
-.ao-t td:nth-child(2) { font-weight:600; }
-.ao-t sup, .ao-fn sup { font-size:.7em; line-height:0; }
-.ao-s .ao-fn { margin:14px 0 0; font-size:var(--body); color:var(--mute); }
-.ao-acts { margin-top:36px; display:flex; align-items:center; gap:32px; flex-wrap:wrap; }
+.ao-all .tlink { margin-top:20px; }
 .ao .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.ao-mc { display:none; }
 
+/* Referenssilohko 1 tai 2 referenssille (päätökset 200 ja 205). Vähintään 3: korttirivi .more */
+.ref1 { padding:var(--sec) var(--gut); background:var(--paper); scroll-margin-top:96px; }
+.ref1-in { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:80px; align-items:center; }
+.ref1-in + .ref1-in { margin-top:72px; }
+.ref1-ph { position:relative; margin:0; aspect-ratio:4/3; border-radius:var(--r-card); background:#fff; box-shadow:var(--halo); overflow:hidden; }
+.ref1-ph > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.ref1-lg { position:absolute; left:24px; top:24px; display:grid; place-items:center; height:72px; padding:0 22px; border-radius:16px; background:#fff; box-shadow:0 0 0 1px var(--line); }
+.fm .ref1-lg img { width:auto; height:40px; object-fit:contain; filter:grayscale(1); mix-blend-mode:multiply; }
+.ref1-tx h2 { margin-top:22px; }
+.ref1-tx .lead { margin:24px 0 0; max-width:46ch; }
+.ref1-q { margin:36px 0 0; padding-top:28px; border-top:1px solid var(--line); font-size:var(--lead); line-height:1.55; color:var(--ink); }
+.ref1-q cite { display:block; margin-top:14px; font-style:normal; font-size:var(--body); color:var(--mute); }
+.ref1-acts { margin-top:40px; display:flex; align-items:center; gap:20px 32px; flex-wrap:wrap; }
+
+/* Tumma kuva- tai videopaneeli (.pf + .bezel): teksti keskellä, kuva tai julisteellinen video täyttää kehyksen */
+.pf.mxv, .pf.ti-out, .pf.how { align-items:center; }
+.pf .bezel .in > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.bezel .in.vid { flex:none; width:100%; min-height:0; aspect-ratio:16/9; background:var(--deep); animation:none; }
+.bezel .play { position:absolute; z-index:2; right:20px; top:20px; width:64px; height:64px; border-radius:50%; display:grid; place-items:center; background:var(--acc); color:var(--deep); box-shadow:0 10px 30px rgba(0,0,0,.35); }
+.bezel .play svg { width:24px; height:24px; margin-left:3px; }
+
+/* ===== Mobiili 390 (.fm.m): yksi palsta, kuvat isoina, taulukko mallilohkoina .ao-mc (päätös 207) ===== */
+.fm.m .ao { padding:var(--sec) var(--gut) 24px; }
+.fm.m .ao.cont { padding-top:var(--sec); }
+.fm.m .ao.cont > .ao-s:first-child { border-top:0; padding-top:0; }
+.fm.m .ao-idx, .fm.m .ao-idx.c4, .fm.m .ao-idx.c5 { grid-template-columns:minmax(0,1fr); gap:0; margin-top:32px; }
+.fm.m .ao-idx li { gap:6px; padding:16px 0 18px; border-top:1px solid var(--line); }
+.fm.m .ao-idx li:first-child { border-top:1.5px solid var(--ink); }
+.fm.m .ao-idx + .ao-s { margin-top:32px; }
+.fm.m .ao-s { padding:40px 0 48px; scroll-margin-top:72px; }
+.fm.m .ao-top { grid-template-columns:minmax(0,1fr); gap:24px; }
+.fm.m .ao-s h3 { text-wrap:balance; }
+.fm.m .ao-s .ao-d { margin-top:14px; }
+.fm.m .ao-dl { margin-top:24px; }
+.fm.m .ao-dl div { grid-template-columns:minmax(0,1fr); gap:4px; padding:12px 0; }
+.fm.m .ao-dl dt { padding-top:0; }
+.fm.m .ao-t { display:none; }
+.fm.m .ao-mc { display:block; list-style:none; margin:32px 0 0; padding:0; border-top:1.5px solid var(--ink); }
+.fm.m .ao-mc li { padding:16px 0 18px; border-bottom:1px solid var(--line); }
+.fm.m .ao-mc h4 { font-size:var(--body); font-weight:600; color:var(--ink); }
+.fm.m .ao-mc dl { margin:10px 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; font-variant-numeric:tabular-nums; }
+.fm.m .ao-mc.c2 dl { grid-template-columns:repeat(2,minmax(0,1fr)); } /* kun nimiö ei mahdu kolmeen sarakkeeseen (BinStacker, WWTP) */
+/* Nimiö 11 px: DS:n 12 px:n cap ei mahdu kolmeen sarakkeeseen 390 px:ssä (MAX. BATCH, KG 110 px, sarake 108 px) ja rivittyisi. Päätös Ollilla. */
+.fm.m .ao-mc dt { font-family:var(--fl); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); line-height:1.3; }
+.fm.m .ao-mc dd { margin:4px 0 0; font-size:var(--body); color:var(--ink); }
+.fm.m .ao-mc div:first-child dd { font-weight:600; }
+.fm.m .ao-acts { margin-top:28px; flex-direction:column; align-items:stretch; gap:16px; }
+.fm.m .ao-acts .tlink { align-self:flex-start; }
+.fm.m .ao-all { padding:28px 0 8px; }
+.fm.m .ref1-in { grid-template-columns:minmax(0,1fr); gap:28px; }
+.fm.m .ref1-lg { left:14px; top:14px; height:56px; padding:0 14px; border-radius:12px; }
+.fm.m .ref1-lg img { height:30px; }
+.fm.m .ref1-tx .lead { margin-top:16px; }
+.fm.m .ref1-acts { margin-top:28px; flex-direction:column; align-items:stretch; gap:16px; }
+.fm.m .ref1-acts .tlink { align-self:flex-start; }
+.fm.m .pf.how { grid-template-columns:minmax(0,1fr); }
+.fm.m .bezel .in.vid { min-height:0; }
+/* 3D-kuvan selitteet mobiilissa kuvan alle pinottuina (Mixers) */
+.fm.m .m3d .call { position:static; width:auto !important; margin:12px 0 0; }
+.fm.m .m3d .fig + .call { margin-top:20px; }
+.fm.m .m3d .leads { display:none; }
+/* 3D-leikkauskuvan numerot (WWTP) mobiilissa samaa cap-kokoa kuin desktopissa, ei 11 px */
+.fm.m .m3d .w3d .pin { font-size:var(--cap); }
+/* ===== Avoin-pohja loppuu ===== */
 /* ===== BinStacker avoin (8.12.2026). Tokenit ja komponentit SivuMixersAvoinista; tässä vain kuvasolun kuvat ja renderöinnit.
    Kuvasolu: yksi kuva per malli, kuvateksti caps-tyylillä (sama kuin .ao-dl dt). Esitteen Fahrenheit-kuvat ovat pieniä (n. 200 px),
    joten niitä ei suurenneta yli 1,6-kertaisiksi: ne ovat rinnakkain (bs-2). Celsiuksen 4K-renderöinnit päällekkäin täysleveinä (bs-v). */
@@ -986,83 +1072,23 @@
 .bs-ph { height:400px; justify-items:center; align-content:center; }
 .ao-ph.bs-ph img { max-height:400px; }
 .ao-ph.bs-ph.bs-sm img { width:320px; max-width:100%; }
-.bs-idx { grid-template-columns:repeat(5,minmax(0,1fr)); gap:0 32px; }
-.bs-idx .tlink { white-space:normal; }
-/* Vertailutaulukko: mallit sarakkeina, arvot riveinä (.ao-t-tyyli Mixersistä). */
-.bs-cmp .ao-t thead th a { color:var(--dark); }
-.bs-cmp .ao-t td:nth-child(2) { font-weight:400; }
-.bs-cmp .ao-t tbody tr:first-child td { font-weight:600; }
-.bs-cmp .ao-t tbody th { color:var(--ink2); }
-/* ===== .ref1: referenssin nostolohko tuotesivuille, joilla on 1 tai 2 referenssiä (päätös 200, Olli 8.12.). 3 tai enemmän: .more ja .rc-kortit.
-   Rakenne: section.ref1#references > .ref1-in > figure.ref1-ph (kuva + .ref1-lg logo) + .ref1-tx (.eyebrow, h2, p.lead, valinnainen
-   blockquote.ref1-q ja cite, .ref1-acts: .btn.pri referenssiin ja .tlink All references). Kaksi referenssiä: kaksi .ref1-in päällekkäin. */
-.ref1 { padding:var(--sec) var(--gut); background:var(--paper); scroll-margin-top:96px; }
-.ref1-in { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:80px; align-items:center; }
-.ref1-in + .ref1-in { margin-top:72px; }
-.ref1-ph { position:relative; margin:0; aspect-ratio:4/3; border-radius:var(--r-card); background:#fff; box-shadow:var(--halo); overflow:hidden; }
-.ref1-ph > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.ref1-lg { position:absolute; left:24px; top:24px; display:grid; place-items:center; height:72px; padding:0 22px; border-radius:16px; background:#fff; box-shadow:0 0 0 1px var(--line); }
-.fm .ref1-lg img { width:auto; height:40px; object-fit:contain; filter:grayscale(1) brightness(1.08) contrast(2.6); mix-blend-mode:multiply; }
-.ref1-tx h2 { margin-top:22px; }
-.ref1-tx .lead { margin:24px 0 0; max-width:46ch; }
-.ref1-q { margin:36px 0 0; padding-top:28px; border-top:1px solid var(--line); font-size:var(--lead); line-height:1.45; color:var(--ink); }
-.ref1-q cite { display:block; margin-top:14px; font-style:normal; font-size:var(--body); color:var(--mute); }
-.ref1-acts { margin-top:40px; display:flex; align-items:center; gap:32px; flex-wrap:wrap; }
-/* ===== Mobiili 390 (.fm.m): mallit, vertailu (.mg3), referenssilohko .ref1, optiot */
-.fm.m .ao { padding:var(--sec) var(--gut) 8px; }
-.fm.m .bs-idx { grid-template-columns:minmax(0,1fr); margin-top:28px; gap:0; }
-.fm.m .ao-idx li { padding:14px 0; gap:6px; }
-.fm.m .ao-idx + .ao-s { margin-top:36px; }
-.fm.m .ao-s { padding:36px 0 44px; }
-.fm.m .ao-top { grid-template-columns:minmax(0,1fr); gap:24px; }
+
 .fm.m .bs-ph { height:auto; min-height:0; }
 .fm.m .ao-ph.bs-ph img { max-height:none; }
 .fm.m .ao-ph.bs-ph.bs-sm img { width:320px; }
-.fm.m .ao-s .ao-d { margin-top:14px; }
-.fm.m .ao-dl { margin-top:24px; }
-.fm.m .ao-dl div { grid-template-columns:minmax(0,1fr); gap:4px; padding:12px 0; }
-.fm.m .ao-dl dt { padding-top:0; }
-.fm.m .ao-acts { margin-top:24px; }
-.fm.m .ao-all { padding:28px 0 8px; }
-.fm.m .ao-all .ao-dl div { grid-template-columns:minmax(0,1fr); gap:6px; }
-.fm.m .bs-cmp-s { padding-top:8px; }
-.fm.m > .bs-cmp-s:first-child { padding-top:var(--sec); }
-.fm.m .bs-cmp { border-top:0; padding-top:0; }
-/* Vertailu mobiilissa: Mixersin .ao-mc (päätös 207), BinStackerissa kaksi saraketta pitkien arvojen vuoksi. */
-.ao-mc { display:none; }
-.fm.m .ao-t { display:none; }
-.fm.m .ao-mc { display:block; list-style:none; margin:28px 0 0; padding:0; border-top:1.5px solid var(--ink); }
-.fm.m .ao-mc li { padding:16px 0 18px; border-bottom:1px solid var(--line); }
-.fm.m .ao-mc h4 { font-size:var(--body); font-weight:600; color:var(--ink); }
-.fm.m .ao-mc dl { margin:10px 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 16px; font-variant-numeric:tabular-nums; }
-.fm.m .ao-mc dt { font-family:var(--fl); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); line-height:1.3; }
-.fm.m .ao-mc dd { margin:4px 0 0; font-size:var(--body); color:var(--ink); white-space:nowrap; }
-.fm.m .ao-mc div:first-child dd { font-weight:600; }
-.fm.m .bs-cmp .ao-fn { font-size:var(--small); }
-.fm.m .ref1-in { grid-template-columns:minmax(0,1fr); gap:28px; }
-.fm.m .ref1-lg { left:14px; top:14px; height:56px; padding:0 14px; border-radius:12px; }
-.fm.m .ref1-lg img { height:30px; }
-.fm.m .ref1-tx .lead { margin-top:16px; }
-.fm.m .ref1-acts { margin-top:28px; flex-direction:column; align-items:stretch; gap:16px; }
-.fm.m .ref1-acts .tlink { align-self:flex-start; }
+
 .fm.m .bso .sec-head + .ao-s { margin-top:28px; }
 .fm.m .bso .bs-ph img { max-width:100%; }
-.fm.m .pf.how { grid-template-columns:minmax(0,1fr); }
-.fm.m .bezel .in.vid { min-height:0; }
-.fm .ao-dl div { grid-template-columns:168px minmax(0,1fr); }
+
 #hygiene { background:var(--paper); }
 .ph-shot .in.prod { background:linear-gradient(180deg,#fff 0%,var(--soft) 100%); }
 .ph-shot .in.prod img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:28px; }
-.pf.how { align-items:center; }
+
 .pf .steps { max-width:none; margin-top:36px; }
 .pf .steps li { color:rgba(255,255,255,.8); border-color:rgba(255,255,255,.16); align-items:start; }
 .pf .steps li span { background:var(--acc); color:var(--deep); }
 .pf .steps li:first-child { border-color:rgba(255,255,255,.16); }
-.bezel .in.vid { flex:none; width:100%; min-height:0; aspect-ratio:16/9; background:var(--deep); animation:none; }
-.bezel .in.vid img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.bezel .play { position:absolute; z-index:2; right:20px; top:20px; width:64px; height:64px; border-radius:50%; display:grid; place-items:center; background:var(--acc); color:var(--deep); box-shadow:0 10px 30px rgba(0,0,0,.35); }
-.bezel .play svg { width:24px; height:24px; margin-left:3px; }
-.ao .ao-all .tlink { margin-top:20px; }
+
 .bso .sec-head + .ao-s { margin-top:56px; }
 .bso .bs-ph img { max-width:520px; }
 .bso { padding-bottom:var(--sec); }
@@ -1103,6 +1129,7 @@
 /* Gains and numbers (open hairline grid) */
 
 /* Logo band */
+/* Asiakaslogot, yksi tyyli kaikkialla (8.12.2026): vain grayscale ja multiply. Ei kontrastia eikä kirkkautta, koska ne polttavat JPEG-reunat. Logo ei saa olla 2x-näytöllä suurempi kuin lähdekuva (CSS-leveys enintään puolet kuvan leveydestä). */
 
 /* Material flow */
 
@@ -1153,20 +1180,39 @@
 /* 3D fits one viewport with its heading (Olli 8.12.: "liian korkea viewport"): width capped, callouts scale with it */
 
 /* ===== Tuotesivupohja (8.12.2026): referenssikortit SivuPlateFreezingSystems2:sta ===== */
+/* ===== Avoin-pohja: tuotesivujen jaettu lohkokerros (ui/work/avoin-shared/avoin.css, yhtenäistys 8.12.2026) =====
+   Yksi lähde Mixersin, Titanin, Handlingin, BinStackerin ja WWTP:n Avoin-boardeille. Generaattorit liittävät tämän
+   tyylitiedoston loppuun skriptillä avoin_layer.py, joten sivukohtaisia kopioita näistä säännöistä ei ole.
+   Tekstityylit design systemin asteikosta: title (h3), body-s 400 ja 600, cap (12 px, 700, 0.12em, isot kirjaimet).
+   Rivivälit: otsikot 1.1, leipä ja cap 1.55. */
 
-/* ===== Mixers Models, avoin kokeilu (8.12.2026). Projektin tokenit (.fm), ei uutta ilmettä.
-   Tekstityylit komponentissa .ao-s: h3 (--h3), leipä (--body), caps (.eyebrow-tyyli). Painike .btn.pri, linkki .tlink. */
+/* Mallit: osio, hakemisto (3, 4 tai 5 saraketta), mallilohko */
 
+/* Mallin tiedot: nimiö (cap) ja arvo (body-s) */
+
+/* Kokotaulukko: rivi on malli, ensimmäinen arvo lihavoituna. .cols: mallit sarakkeina (vertailu), ensimmäinen rivi lihavoituna */
+
+/* Toiminnot: yksi tarjouspainike ja tekstilinkki. Kaikille malleille yhteiset tiedot .ao-all */
+
+/* Referenssilohko 1 tai 2 referenssille (päätökset 200 ja 205). Vähintään 3: korttirivi .more */
+
+/* Tumma kuva- tai videopaneeli (.pf + .bezel): teksti keskellä, kuva tai julisteellinen video täyttää kehyksen */
+
+/* ===== Mobiili 390 (.fm.m): yksi palsta, kuvat isoina, taulukko mallilohkoina .ao-mc (päätös 207) ===== */
+.fm.m .ao-mc.c2 dl { grid-template-columns:repeat(2,minmax(0,1fr)); } /* kun nimiö ei mahdu kolmeen sarakkeeseen (BinStacker, WWTP) */
+/* Nimiö 11 px: DS:n 12 px:n cap ei mahdu kolmeen sarakkeeseen 390 px:ssä (MAX. BATCH, KG 110 px, sarake 108 px) ja rivittyisi. Päätös Ollilla. */
+/* 3D-kuvan selitteet mobiilissa kuvan alle pinottuina (Mixers) */
+/* 3D-leikkauskuvan numerot (WWTP) mobiilissa samaa cap-kokoa kuin desktopissa, ei 11 px */
+/* ===== Avoin-pohja loppuu ===== */
 /* ===== BinStacker avoin (8.12.2026). Tokenit ja komponentit SivuMixersAvoinista; tässä vain kuvasolun kuvat ja renderöinnit.
    Kuvasolu: yksi kuva per malli, kuvateksti caps-tyylillä (sama kuin .ao-dl dt). Esitteen Fahrenheit-kuvat ovat pieniä (n. 200 px),
    joten niitä ei suurenneta yli 1,6-kertaisiksi: ne ovat rinnakkain (bs-2). Celsiuksen 4K-renderöinnit päällekkäin täysleveinä (bs-v). */
 /* Malli per osio (Olli 8.12.): kuva 640 px solussa. Fahrenheitin esitekuvat ovat n. 200 px, joten niitä ei suurenneta yli 1,6-kertaisiksi (bs-sm). */
-/* Vertailutaulukko: mallit sarakkeina, arvot riveinä (.ao-t-tyyli Mixersistä). */
-/* ===== .ref1: referenssin nostolohko tuotesivuille, joilla on 1 tai 2 referenssiä (päätös 200, Olli 8.12.). 3 tai enemmän: .more ja .rc-kortit.
-   Rakenne: section.ref1#references > .ref1-in > figure.ref1-ph (kuva + .ref1-lg logo) + .ref1-tx (.eyebrow, h2, p.lead, valinnainen
-   blockquote.ref1-q ja cite, .ref1-acts: .btn.pri referenssiin ja .tlink All references). Kaksi referenssiä: kaksi .ref1-in päällekkäin. */
-/* ===== Mobiili 390 (.fm.m): mallit, vertailu (.mg3), referenssilohko .ref1, optiot */
-/* Vertailu mobiilissa: Mixersin .ao-mc (päätös 207), BinStackerissa kaksi saraketta pitkien arvojen vuoksi. */
+
+
+
+
+
 </style>
 <style media="(max-width:760px)">
 /* ===== Finmatec homepage stylesheet: the base for every page (shared by all 4 homepage artboards, unified 16.11.2026) ===== */
@@ -1298,7 +1344,8 @@
 .logos { margin:64px calc(-1 * var(--gut)) 0; overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line); -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
 .logos .ltrack { display:flex; width:max-content; will-change:transform; }
 .logos .ltrack div { flex:none; width:200px; height:104px; display:grid; place-items:center; padding:20px 26px; border-left:1px solid var(--line); }
-.fm .logos img { width:auto; height:auto; max-width:100%; max-height:52px; object-fit:contain; filter:grayscale(1) brightness(1.08) contrast(2.6); mix-blend-mode:multiply; }
+/* Asiakaslogot, yksi tyyli kaikkialla (8.12.2026): vain grayscale ja multiply. Ei kontrastia eikä kirkkautta, koska ne polttavat JPEG-reunat. Logo ei saa olla 2x-näytöllä suurempi kuin lähdekuva (CSS-leveys enintään puolet kuvan leveydestä). */
+.fm .logos img { width:auto; height:auto; max-width:100%; max-height:52px; object-fit:contain; filter:grayscale(1); mix-blend-mode:multiply; }
 .fm .logos img[alt="Fazer"], .fm .logos img[alt="Saarioinen"] { max-height:84px; transform:scale(1.35); }
 
 /* Material flow */
@@ -2078,8 +2125,9 @@
 .rc { display:block; }
 .rc > .core { display:flex; flex-direction:column; height:100%; background:#fff; box-shadow:inset 0 1px 1px rgba(255,255,255,.8); }
 .rc .lg { position:relative; height:200px; display:grid; place-items:center; padding:32px 40px; background:#fff; border-bottom:1px solid var(--soft); }
-.fm .rc .lg img { width:auto; height:auto; max-width:100%; max-height:72px; object-fit:contain; filter:grayscale(1) brightness(1.08) contrast(2.6); mix-blend-mode:multiply; }
-.fm .rc .lg img[alt="Leo Group"] { max-height:84px; }
+.fm .rc .lg img { width:auto; height:auto; max-width:100%; max-height:72px; object-fit:contain; filter:grayscale(1); mix-blend-mode:multiply; }
+.fm .rc .lg img[alt="Leo Group"] { max-height:64px; }
+.fm .rc .lg img[alt="HKScan"], .fm .rc .lg img[alt="Torp Frys"] { max-height:54px; }
 .rc .bd { flex:1; display:flex; flex-direction:column; gap:10px; min-height:140px; padding:24px 26px 28px; }
 .rc h3 { font-size:var(--h4); line-height:1.15; color:var(--dark); }
 .rc .bd p { font-size:var(--body); line-height:1.5; color:var(--ink2); }
@@ -2098,41 +2146,125 @@
 .fm.m .rc .bd p { font-size:var(--small); }
 .fm.m .rc .ft { padding-top:10px; margin-top:4px; }
 .more { scroll-margin-top:96px; }
+/* ===== Avoin-pohja: tuotesivujen jaettu lohkokerros (ui/work/avoin-shared/avoin.css, yhtenäistys 8.12.2026) =====
+   Yksi lähde Mixersin, Titanin, Handlingin, BinStackerin ja WWTP:n Avoin-boardeille. Generaattorit liittävät tämän
+   tyylitiedoston loppuun skriptillä avoin_layer.py, joten sivukohtaisia kopioita näistä säännöistä ei ole.
+   Tekstityylit design systemin asteikosta: title (h3), body-s 400 ja 600, cap (12 px, 700, 0.12em, isot kirjaimet).
+   Rivivälit: otsikot 1.1, leipä ja cap 1.55. */
 
-/* ===== Mixers Models, avoin kokeilu (8.12.2026). Projektin tokenit (.fm), ei uutta ilmettä.
-   Tekstityylit komponentissa .ao-s: h3 (--h3), leipä (--body), caps (.eyebrow-tyyli). Painike .btn.pri, linkki .tlink. */
+/* Mallit: osio, hakemisto (3, 4 tai 5 saraketta), mallilohko */
 .ao { padding:var(--sec) var(--gut) 32px; background:#fff; }
 .ao-s { padding:64px 0 88px; border-top:1px solid var(--line); scroll-margin-top:96px; }
 .ao-idx { list-style:none; margin:56px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 48px; }
-.ao-idx li { display:grid; justify-items:start; gap:10px; padding:20px 0 4px; border-top:1.5px solid var(--ink); font-size:var(--body); line-height:1.45; color:var(--ink2); }
+.ao-idx.c4 { grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 40px; }
+.ao-idx.c5 { grid-template-columns:repeat(5,minmax(0,1fr)); gap:0 32px; }
+.ao-idx li { display:grid; justify-items:start; align-content:start; gap:10px; padding:20px 0 4px; border-top:1.5px solid var(--ink); font-size:var(--body); line-height:1.55; color:var(--ink2); }
 .ao-idx b { font-weight:600; color:var(--ink); }
 .ao-idx .tlink { font-size:var(--body); }
 .ao-idx + .ao-s { margin-top:72px; }
+.ao-top { display:grid; grid-template-columns:640px minmax(0,1fr); gap:72px; align-items:center; }
+.ao-ph img { display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:contain; mix-blend-mode:multiply; filter:brightness(1.015); }
+.ao-s.wide .ao-ph img { aspect-ratio:auto; }
+.ao-tx { min-width:0; }
+.ao-k { display:block; margin-bottom:14px; font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); }
+.ao-s h3 { font-size:var(--h3); line-height:1.1; color:var(--ink); }
+.ao-s h3 span { display:block; color:var(--dark); }
+.ao-s .ao-d { margin:20px 0 0; font-size:var(--body); line-height:1.55; color:var(--ink2); max-width:56ch; }
+
+/* Mallin tiedot: nimiö (cap) ja arvo (body-s) */
+.ao-dl { margin:36px 0 0; }
+.ao-dl div { display:grid; grid-template-columns:168px minmax(0,1fr); gap:20px; padding:12px 0; border-bottom:1px solid var(--line); }
+.ao-dl div:first-child { border-top:1px solid var(--line); }
+.ao-dl dt { font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); padding-top:4px; }
+.ao-dl dd { margin:0; font-size:var(--body); line-height:1.55; color:var(--ink); text-wrap:pretty; }
+
+/* Kokotaulukko: rivi on malli, ensimmäinen arvo lihavoituna. .cols: mallit sarakkeina (vertailu), ensimmäinen rivi lihavoituna */
+.ao-t { width:100%; table-layout:fixed; margin-top:40px; border-collapse:collapse; font-size:var(--body); line-height:1.55; font-variant-numeric:tabular-nums; }
+.ao-t thead th { font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); text-align:left; vertical-align:bottom; padding:0 16px 14px 0; border-bottom:1.5px solid var(--ink); }
+.ao-t tbody th, .ao-t td { text-align:left; padding:16px 16px 16px 0; border-bottom:1px solid var(--line); color:var(--ink); white-space:nowrap; }
+.ao-t tbody th { font-weight:400; }
+.ao-t td:nth-child(2) { font-weight:600; }
+.ao-t sup, .ao-fn sup, .ao-mc sup { font-size:.7em; line-height:0; }
+.ao-s .ao-fn { margin:14px 0 0; font-size:var(--body); color:var(--mute); }
+.cols .ao-t thead th a { color:var(--dark); }
+.cols .ao-t td:nth-child(2) { font-weight:400; }
+.cols .ao-t tbody tr:first-child td { font-weight:600; }
+.cols .ao-t tbody th { color:var(--ink2); }
+
+/* Toiminnot: yksi tarjouspainike ja tekstilinkki. Kaikille malleille yhteiset tiedot .ao-all */
+.ao-acts { margin-top:36px; display:flex; align-items:center; gap:20px 32px; flex-wrap:wrap; }
 .ao-all { border-top:1px solid var(--line); padding:40px 0 16px; }
 .ao-all .ao-dl { margin:0; max-width:880px; }
 .ao-all .ao-dl div:first-child { border-top:0; }
 .ao-all .ao-dl div { border-bottom:0; }
-.ao-top { display:grid; grid-template-columns:640px minmax(0,1fr); gap:72px; align-items:center; }
-.ao-ph img { display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:contain; }
-.ao-tx { min-width:0; }
-.ao-s h3 { font-size:var(--h3); line-height:1.12; color:var(--ink); }
-.ao-s h3 span { display:block; color:var(--dark); }
-.ao-s .ao-d { margin:20px 0 0; font-size:var(--body); line-height:1.55; color:var(--ink2); max-width:56ch; }
-.ao-dl { margin:36px 0 0; }
-.ao-dl div { display:grid; grid-template-columns:128px minmax(0,1fr); gap:20px; padding:12px 0; border-bottom:1px solid var(--line); }
-.ao-dl div:first-child { border-top:1px solid var(--line); }
-.ao-dl dt { font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); padding-top:4px; }
-.ao-dl dd { margin:0; font-size:var(--body); line-height:1.5; color:var(--ink); }
-.ao-t { width:100%; table-layout:fixed; margin-top:40px; border-collapse:collapse; font-size:var(--body); line-height:1.35; font-variant-numeric:tabular-nums; }
-.ao-t thead th { font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); text-align:left; vertical-align:bottom; padding:0 16px 14px 0; border-bottom:1.5px solid var(--ink); }
-.ao-t tbody th, .ao-t td { text-align:left; padding:18px 16px 18px 0; border-bottom:1px solid var(--line); color:var(--ink); white-space:nowrap; }
-.ao-t tbody th { font-weight:400; }
-.ao-t td:nth-child(2) { font-weight:600; }
-.ao-t sup, .ao-fn sup { font-size:.7em; line-height:0; }
-.ao-s .ao-fn { margin:14px 0 0; font-size:var(--body); color:var(--mute); }
-.ao-acts { margin-top:36px; display:flex; align-items:center; gap:32px; flex-wrap:wrap; }
+.ao-all .tlink { margin-top:20px; }
 .ao .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.ao-mc { display:none; }
 
+/* Referenssilohko 1 tai 2 referenssille (päätökset 200 ja 205). Vähintään 3: korttirivi .more */
+.ref1 { padding:var(--sec) var(--gut); background:var(--paper); scroll-margin-top:96px; }
+.ref1-in { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:80px; align-items:center; }
+.ref1-in + .ref1-in { margin-top:72px; }
+.ref1-ph { position:relative; margin:0; aspect-ratio:4/3; border-radius:var(--r-card); background:#fff; box-shadow:var(--halo); overflow:hidden; }
+.ref1-ph > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.ref1-lg { position:absolute; left:24px; top:24px; display:grid; place-items:center; height:72px; padding:0 22px; border-radius:16px; background:#fff; box-shadow:0 0 0 1px var(--line); }
+.fm .ref1-lg img { width:auto; height:40px; object-fit:contain; filter:grayscale(1); mix-blend-mode:multiply; }
+.ref1-tx h2 { margin-top:22px; }
+.ref1-tx .lead { margin:24px 0 0; max-width:46ch; }
+.ref1-q { margin:36px 0 0; padding-top:28px; border-top:1px solid var(--line); font-size:var(--lead); line-height:1.55; color:var(--ink); }
+.ref1-q cite { display:block; margin-top:14px; font-style:normal; font-size:var(--body); color:var(--mute); }
+.ref1-acts { margin-top:40px; display:flex; align-items:center; gap:20px 32px; flex-wrap:wrap; }
+
+/* Tumma kuva- tai videopaneeli (.pf + .bezel): teksti keskellä, kuva tai julisteellinen video täyttää kehyksen */
+.pf.mxv, .pf.ti-out, .pf.how { align-items:center; }
+.pf .bezel .in > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.bezel .in.vid { flex:none; width:100%; min-height:0; aspect-ratio:16/9; background:var(--deep); animation:none; }
+.bezel .play { position:absolute; z-index:2; right:20px; top:20px; width:64px; height:64px; border-radius:50%; display:grid; place-items:center; background:var(--acc); color:var(--deep); box-shadow:0 10px 30px rgba(0,0,0,.35); }
+.bezel .play svg { width:24px; height:24px; margin-left:3px; }
+
+/* ===== Mobiili 390 (.fm.m): yksi palsta, kuvat isoina, taulukko mallilohkoina .ao-mc (päätös 207) ===== */
+.fm.m .ao { padding:var(--sec) var(--gut) 24px; }
+.fm.m .ao.cont { padding-top:var(--sec); }
+.fm.m .ao.cont > .ao-s:first-child { border-top:0; padding-top:0; }
+.fm.m .ao-idx, .fm.m .ao-idx.c4, .fm.m .ao-idx.c5 { grid-template-columns:minmax(0,1fr); gap:0; margin-top:32px; }
+.fm.m .ao-idx li { gap:6px; padding:16px 0 18px; border-top:1px solid var(--line); }
+.fm.m .ao-idx li:first-child { border-top:1.5px solid var(--ink); }
+.fm.m .ao-idx + .ao-s { margin-top:32px; }
+.fm.m .ao-s { padding:40px 0 48px; scroll-margin-top:72px; }
+.fm.m .ao-top { grid-template-columns:minmax(0,1fr); gap:24px; }
+.fm.m .ao-s h3 { text-wrap:balance; }
+.fm.m .ao-s .ao-d { margin-top:14px; }
+.fm.m .ao-dl { margin-top:24px; }
+.fm.m .ao-dl div { grid-template-columns:minmax(0,1fr); gap:4px; padding:12px 0; }
+.fm.m .ao-dl dt { padding-top:0; }
+.fm.m .ao-t { display:none; }
+.fm.m .ao-mc { display:block; list-style:none; margin:32px 0 0; padding:0; border-top:1.5px solid var(--ink); }
+.fm.m .ao-mc li { padding:16px 0 18px; border-bottom:1px solid var(--line); }
+.fm.m .ao-mc h4 { font-size:var(--body); font-weight:600; color:var(--ink); }
+.fm.m .ao-mc dl { margin:10px 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; font-variant-numeric:tabular-nums; }
+.fm.m .ao-mc.c2 dl { grid-template-columns:repeat(2,minmax(0,1fr)); } /* kun nimiö ei mahdu kolmeen sarakkeeseen (BinStacker, WWTP) */
+/* Nimiö 11 px: DS:n 12 px:n cap ei mahdu kolmeen sarakkeeseen 390 px:ssä (MAX. BATCH, KG 110 px, sarake 108 px) ja rivittyisi. Päätös Ollilla. */
+.fm.m .ao-mc dt { font-family:var(--fl); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); line-height:1.3; }
+.fm.m .ao-mc dd { margin:4px 0 0; font-size:var(--body); color:var(--ink); }
+.fm.m .ao-mc div:first-child dd { font-weight:600; }
+.fm.m .ao-acts { margin-top:28px; flex-direction:column; align-items:stretch; gap:16px; }
+.fm.m .ao-acts .tlink { align-self:flex-start; }
+.fm.m .ao-all { padding:28px 0 8px; }
+.fm.m .ref1-in { grid-template-columns:minmax(0,1fr); gap:28px; }
+.fm.m .ref1-lg { left:14px; top:14px; height:56px; padding:0 14px; border-radius:12px; }
+.fm.m .ref1-lg img { height:30px; }
+.fm.m .ref1-tx .lead { margin-top:16px; }
+.fm.m .ref1-acts { margin-top:28px; flex-direction:column; align-items:stretch; gap:16px; }
+.fm.m .ref1-acts .tlink { align-self:flex-start; }
+.fm.m .pf.how { grid-template-columns:minmax(0,1fr); }
+.fm.m .bezel .in.vid { min-height:0; }
+/* 3D-kuvan selitteet mobiilissa kuvan alle pinottuina (Mixers) */
+.fm.m .m3d .call { position:static; width:auto !important; margin:12px 0 0; }
+.fm.m .m3d .fig + .call { margin-top:20px; }
+.fm.m .m3d .leads { display:none; }
+/* 3D-leikkauskuvan numerot (WWTP) mobiilissa samaa cap-kokoa kuin desktopissa, ei 11 px */
+.fm.m .m3d .w3d .pin { font-size:var(--cap); }
+/* ===== Avoin-pohja loppuu ===== */
 /* ===== BinStacker avoin (8.12.2026). Tokenit ja komponentit SivuMixersAvoinista; tässä vain kuvasolun kuvat ja renderöinnit.
    Kuvasolu: yksi kuva per malli, kuvateksti caps-tyylillä (sama kuin .ao-dl dt). Esitteen Fahrenheit-kuvat ovat pieniä (n. 200 px),
    joten niitä ei suurenneta yli 1,6-kertaisiksi: ne ovat rinnakkain (bs-2). Celsiuksen 4K-renderöinnit päällekkäin täysleveinä (bs-v). */
@@ -2145,83 +2277,23 @@
 .bs-ph { height:400px; justify-items:center; align-content:center; }
 .ao-ph.bs-ph img { max-height:400px; }
 .ao-ph.bs-ph.bs-sm img { width:320px; max-width:100%; }
-.bs-idx { grid-template-columns:repeat(5,minmax(0,1fr)); gap:0 32px; }
-.bs-idx .tlink { white-space:normal; }
-/* Vertailutaulukko: mallit sarakkeina, arvot riveinä (.ao-t-tyyli Mixersistä). */
-.bs-cmp .ao-t thead th a { color:var(--dark); }
-.bs-cmp .ao-t td:nth-child(2) { font-weight:400; }
-.bs-cmp .ao-t tbody tr:first-child td { font-weight:600; }
-.bs-cmp .ao-t tbody th { color:var(--ink2); }
-/* ===== .ref1: referenssin nostolohko tuotesivuille, joilla on 1 tai 2 referenssiä (päätös 200, Olli 8.12.). 3 tai enemmän: .more ja .rc-kortit.
-   Rakenne: section.ref1#references > .ref1-in > figure.ref1-ph (kuva + .ref1-lg logo) + .ref1-tx (.eyebrow, h2, p.lead, valinnainen
-   blockquote.ref1-q ja cite, .ref1-acts: .btn.pri referenssiin ja .tlink All references). Kaksi referenssiä: kaksi .ref1-in päällekkäin. */
-.ref1 { padding:var(--sec) var(--gut); background:var(--paper); scroll-margin-top:96px; }
-.ref1-in { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:80px; align-items:center; }
-.ref1-in + .ref1-in { margin-top:72px; }
-.ref1-ph { position:relative; margin:0; aspect-ratio:4/3; border-radius:var(--r-card); background:#fff; box-shadow:var(--halo); overflow:hidden; }
-.ref1-ph > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.ref1-lg { position:absolute; left:24px; top:24px; display:grid; place-items:center; height:72px; padding:0 22px; border-radius:16px; background:#fff; box-shadow:0 0 0 1px var(--line); }
-.fm .ref1-lg img { width:auto; height:40px; object-fit:contain; filter:grayscale(1) brightness(1.08) contrast(2.6); mix-blend-mode:multiply; }
-.ref1-tx h2 { margin-top:22px; }
-.ref1-tx .lead { margin:24px 0 0; max-width:46ch; }
-.ref1-q { margin:36px 0 0; padding-top:28px; border-top:1px solid var(--line); font-size:var(--lead); line-height:1.45; color:var(--ink); }
-.ref1-q cite { display:block; margin-top:14px; font-style:normal; font-size:var(--body); color:var(--mute); }
-.ref1-acts { margin-top:40px; display:flex; align-items:center; gap:32px; flex-wrap:wrap; }
-/* ===== Mobiili 390 (.fm.m): mallit, vertailu (.mg3), referenssilohko .ref1, optiot */
-.fm.m .ao { padding:var(--sec) var(--gut) 8px; }
-.fm.m .bs-idx { grid-template-columns:minmax(0,1fr); margin-top:28px; gap:0; }
-.fm.m .ao-idx li { padding:14px 0; gap:6px; }
-.fm.m .ao-idx + .ao-s { margin-top:36px; }
-.fm.m .ao-s { padding:36px 0 44px; }
-.fm.m .ao-top { grid-template-columns:minmax(0,1fr); gap:24px; }
+
 .fm.m .bs-ph { height:auto; min-height:0; }
 .fm.m .ao-ph.bs-ph img { max-height:none; }
 .fm.m .ao-ph.bs-ph.bs-sm img { width:320px; }
-.fm.m .ao-s .ao-d { margin-top:14px; }
-.fm.m .ao-dl { margin-top:24px; }
-.fm.m .ao-dl div { grid-template-columns:minmax(0,1fr); gap:4px; padding:12px 0; }
-.fm.m .ao-dl dt { padding-top:0; }
-.fm.m .ao-acts { margin-top:24px; }
-.fm.m .ao-all { padding:28px 0 8px; }
-.fm.m .ao-all .ao-dl div { grid-template-columns:minmax(0,1fr); gap:6px; }
-.fm.m .bs-cmp-s { padding-top:8px; }
-.fm.m > .bs-cmp-s:first-child { padding-top:var(--sec); }
-.fm.m .bs-cmp { border-top:0; padding-top:0; }
-/* Vertailu mobiilissa: Mixersin .ao-mc (päätös 207), BinStackerissa kaksi saraketta pitkien arvojen vuoksi. */
-.ao-mc { display:none; }
-.fm.m .ao-t { display:none; }
-.fm.m .ao-mc { display:block; list-style:none; margin:28px 0 0; padding:0; border-top:1.5px solid var(--ink); }
-.fm.m .ao-mc li { padding:16px 0 18px; border-bottom:1px solid var(--line); }
-.fm.m .ao-mc h4 { font-size:var(--body); font-weight:600; color:var(--ink); }
-.fm.m .ao-mc dl { margin:10px 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 16px; font-variant-numeric:tabular-nums; }
-.fm.m .ao-mc dt { font-family:var(--fl); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); line-height:1.3; }
-.fm.m .ao-mc dd { margin:4px 0 0; font-size:var(--body); color:var(--ink); white-space:nowrap; }
-.fm.m .ao-mc div:first-child dd { font-weight:600; }
-.fm.m .bs-cmp .ao-fn { font-size:var(--small); }
-.fm.m .ref1-in { grid-template-columns:minmax(0,1fr); gap:28px; }
-.fm.m .ref1-lg { left:14px; top:14px; height:56px; padding:0 14px; border-radius:12px; }
-.fm.m .ref1-lg img { height:30px; }
-.fm.m .ref1-tx .lead { margin-top:16px; }
-.fm.m .ref1-acts { margin-top:28px; flex-direction:column; align-items:stretch; gap:16px; }
-.fm.m .ref1-acts .tlink { align-self:flex-start; }
+
 .fm.m .bso .sec-head + .ao-s { margin-top:28px; }
 .fm.m .bso .bs-ph img { max-width:100%; }
-.fm.m .pf.how { grid-template-columns:minmax(0,1fr); }
-.fm.m .bezel .in.vid { min-height:0; }
-.fm .ao-dl div { grid-template-columns:168px minmax(0,1fr); }
+
 #hygiene { background:var(--paper); }
 .ph-shot .in.prod { background:linear-gradient(180deg,#fff 0%,var(--soft) 100%); }
 .ph-shot .in.prod img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:28px; }
-.pf.how { align-items:center; }
+
 .pf .steps { max-width:none; margin-top:36px; }
 .pf .steps li { color:rgba(255,255,255,.8); border-color:rgba(255,255,255,.16); align-items:start; }
 .pf .steps li span { background:var(--acc); color:var(--deep); }
 .pf .steps li:first-child { border-color:rgba(255,255,255,.16); }
-.bezel .in.vid { flex:none; width:100%; min-height:0; aspect-ratio:16/9; background:var(--deep); animation:none; }
-.bezel .in.vid img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.bezel .play { position:absolute; z-index:2; right:20px; top:20px; width:64px; height:64px; border-radius:50%; display:grid; place-items:center; background:var(--acc); color:var(--deep); box-shadow:0 10px 30px rgba(0,0,0,.35); }
-.bezel .play svg { width:24px; height:24px; margin-left:3px; }
-.ao .ao-all .tlink { margin-top:20px; }
+
 .bso .sec-head + .ao-s { margin-top:56px; }
 .bso .bs-ph img { max-width:520px; }
 .bso { padding-bottom:var(--sec); }
@@ -2262,6 +2334,7 @@
 /* Gains and numbers (open hairline grid) */
 
 /* Logo band */
+/* Asiakaslogot, yksi tyyli kaikkialla (8.12.2026): vain grayscale ja multiply. Ei kontrastia eikä kirkkautta, koska ne polttavat JPEG-reunat. Logo ei saa olla 2x-näytöllä suurempi kuin lähdekuva (CSS-leveys enintään puolet kuvan leveydestä). */
 
 /* Material flow */
 
@@ -2312,20 +2385,39 @@
 /* 3D fits one viewport with its heading (Olli 8.12.: "liian korkea viewport"): width capped, callouts scale with it */
 
 /* ===== Tuotesivupohja (8.12.2026): referenssikortit SivuPlateFreezingSystems2:sta ===== */
+/* ===== Avoin-pohja: tuotesivujen jaettu lohkokerros (ui/work/avoin-shared/avoin.css, yhtenäistys 8.12.2026) =====
+   Yksi lähde Mixersin, Titanin, Handlingin, BinStackerin ja WWTP:n Avoin-boardeille. Generaattorit liittävät tämän
+   tyylitiedoston loppuun skriptillä avoin_layer.py, joten sivukohtaisia kopioita näistä säännöistä ei ole.
+   Tekstityylit design systemin asteikosta: title (h3), body-s 400 ja 600, cap (12 px, 700, 0.12em, isot kirjaimet).
+   Rivivälit: otsikot 1.1, leipä ja cap 1.55. */
 
-/* ===== Mixers Models, avoin kokeilu (8.12.2026). Projektin tokenit (.fm), ei uutta ilmettä.
-   Tekstityylit komponentissa .ao-s: h3 (--h3), leipä (--body), caps (.eyebrow-tyyli). Painike .btn.pri, linkki .tlink. */
+/* Mallit: osio, hakemisto (3, 4 tai 5 saraketta), mallilohko */
 
+/* Mallin tiedot: nimiö (cap) ja arvo (body-s) */
+
+/* Kokotaulukko: rivi on malli, ensimmäinen arvo lihavoituna. .cols: mallit sarakkeina (vertailu), ensimmäinen rivi lihavoituna */
+
+/* Toiminnot: yksi tarjouspainike ja tekstilinkki. Kaikille malleille yhteiset tiedot .ao-all */
+
+/* Referenssilohko 1 tai 2 referenssille (päätökset 200 ja 205). Vähintään 3: korttirivi .more */
+
+/* Tumma kuva- tai videopaneeli (.pf + .bezel): teksti keskellä, kuva tai julisteellinen video täyttää kehyksen */
+
+/* ===== Mobiili 390 (.fm.m): yksi palsta, kuvat isoina, taulukko mallilohkoina .ao-mc (päätös 207) ===== */
+.fm.m .ao-mc.c2 dl { grid-template-columns:repeat(2,minmax(0,1fr)); } /* kun nimiö ei mahdu kolmeen sarakkeeseen (BinStacker, WWTP) */
+/* Nimiö 11 px: DS:n 12 px:n cap ei mahdu kolmeen sarakkeeseen 390 px:ssä (MAX. BATCH, KG 110 px, sarake 108 px) ja rivittyisi. Päätös Ollilla. */
+/* 3D-kuvan selitteet mobiilissa kuvan alle pinottuina (Mixers) */
+/* 3D-leikkauskuvan numerot (WWTP) mobiilissa samaa cap-kokoa kuin desktopissa, ei 11 px */
+/* ===== Avoin-pohja loppuu ===== */
 /* ===== BinStacker avoin (8.12.2026). Tokenit ja komponentit SivuMixersAvoinista; tässä vain kuvasolun kuvat ja renderöinnit.
    Kuvasolu: yksi kuva per malli, kuvateksti caps-tyylillä (sama kuin .ao-dl dt). Esitteen Fahrenheit-kuvat ovat pieniä (n. 200 px),
    joten niitä ei suurenneta yli 1,6-kertaisiksi: ne ovat rinnakkain (bs-2). Celsiuksen 4K-renderöinnit päällekkäin täysleveinä (bs-v). */
 /* Malli per osio (Olli 8.12.): kuva 640 px solussa. Fahrenheitin esitekuvat ovat n. 200 px, joten niitä ei suurenneta yli 1,6-kertaisiksi (bs-sm). */
-/* Vertailutaulukko: mallit sarakkeina, arvot riveinä (.ao-t-tyyli Mixersistä). */
-/* ===== .ref1: referenssin nostolohko tuotesivuille, joilla on 1 tai 2 referenssiä (päätös 200, Olli 8.12.). 3 tai enemmän: .more ja .rc-kortit.
-   Rakenne: section.ref1#references > .ref1-in > figure.ref1-ph (kuva + .ref1-lg logo) + .ref1-tx (.eyebrow, h2, p.lead, valinnainen
-   blockquote.ref1-q ja cite, .ref1-acts: .btn.pri referenssiin ja .tlink All references). Kaksi referenssiä: kaksi .ref1-in päällekkäin. */
-/* ===== Mobiili 390 (.fm.m): mallit, vertailu (.mg3), referenssilohko .ref1, optiot */
-/* Vertailu mobiilissa: Mixersin .ao-mc (päätös 207), BinStackerissa kaksi saraketta pitkien arvojen vuoksi. */
+
+
+
+
+
 
 
 /* ===== Finmatec homepage stylesheet: the base for every page (shared by all 4 homepage artboards, unified 16.11.2026) ===== */
@@ -2361,6 +2453,7 @@
 /* Gains and numbers (open hairline grid) */
 
 /* Logo band */
+/* Asiakaslogot, yksi tyyli kaikkialla (8.12.2026): vain grayscale ja multiply. Ei kontrastia eikä kirkkautta, koska ne polttavat JPEG-reunat. Logo ei saa olla 2x-näytöllä suurempi kuin lähdekuva (CSS-leveys enintään puolet kuvan leveydestä). */
 
 /* Material flow */
 
@@ -2411,20 +2504,39 @@
 /* 3D fits one viewport with its heading (Olli 8.12.: "liian korkea viewport"): width capped, callouts scale with it */
 
 /* ===== Tuotesivupohja (8.12.2026): referenssikortit SivuPlateFreezingSystems2:sta ===== */
+/* ===== Avoin-pohja: tuotesivujen jaettu lohkokerros (ui/work/avoin-shared/avoin.css, yhtenäistys 8.12.2026) =====
+   Yksi lähde Mixersin, Titanin, Handlingin, BinStackerin ja WWTP:n Avoin-boardeille. Generaattorit liittävät tämän
+   tyylitiedoston loppuun skriptillä avoin_layer.py, joten sivukohtaisia kopioita näistä säännöistä ei ole.
+   Tekstityylit design systemin asteikosta: title (h3), body-s 400 ja 600, cap (12 px, 700, 0.12em, isot kirjaimet).
+   Rivivälit: otsikot 1.1, leipä ja cap 1.55. */
 
-/* ===== Mixers Models, avoin kokeilu (8.12.2026). Projektin tokenit (.fm), ei uutta ilmettä.
-   Tekstityylit komponentissa .ao-s: h3 (--h3), leipä (--body), caps (.eyebrow-tyyli). Painike .btn.pri, linkki .tlink. */
+/* Mallit: osio, hakemisto (3, 4 tai 5 saraketta), mallilohko */
 
+/* Mallin tiedot: nimiö (cap) ja arvo (body-s) */
+
+/* Kokotaulukko: rivi on malli, ensimmäinen arvo lihavoituna. .cols: mallit sarakkeina (vertailu), ensimmäinen rivi lihavoituna */
+
+/* Toiminnot: yksi tarjouspainike ja tekstilinkki. Kaikille malleille yhteiset tiedot .ao-all */
+
+/* Referenssilohko 1 tai 2 referenssille (päätökset 200 ja 205). Vähintään 3: korttirivi .more */
+
+/* Tumma kuva- tai videopaneeli (.pf + .bezel): teksti keskellä, kuva tai julisteellinen video täyttää kehyksen */
+
+/* ===== Mobiili 390 (.fm.m): yksi palsta, kuvat isoina, taulukko mallilohkoina .ao-mc (päätös 207) ===== */
+.fm.m .ao-mc.c2 dl { grid-template-columns:repeat(2,minmax(0,1fr)); } /* kun nimiö ei mahdu kolmeen sarakkeeseen (BinStacker, WWTP) */
+/* Nimiö 11 px: DS:n 12 px:n cap ei mahdu kolmeen sarakkeeseen 390 px:ssä (MAX. BATCH, KG 110 px, sarake 108 px) ja rivittyisi. Päätös Ollilla. */
+/* 3D-kuvan selitteet mobiilissa kuvan alle pinottuina (Mixers) */
+/* 3D-leikkauskuvan numerot (WWTP) mobiilissa samaa cap-kokoa kuin desktopissa, ei 11 px */
+/* ===== Avoin-pohja loppuu ===== */
 /* ===== BinStacker avoin (8.12.2026). Tokenit ja komponentit SivuMixersAvoinista; tässä vain kuvasolun kuvat ja renderöinnit.
    Kuvasolu: yksi kuva per malli, kuvateksti caps-tyylillä (sama kuin .ao-dl dt). Esitteen Fahrenheit-kuvat ovat pieniä (n. 200 px),
    joten niitä ei suurenneta yli 1,6-kertaisiksi: ne ovat rinnakkain (bs-2). Celsiuksen 4K-renderöinnit päällekkäin täysleveinä (bs-v). */
 /* Malli per osio (Olli 8.12.): kuva 640 px solussa. Fahrenheitin esitekuvat ovat n. 200 px, joten niitä ei suurenneta yli 1,6-kertaisiksi (bs-sm). */
-/* Vertailutaulukko: mallit sarakkeina, arvot riveinä (.ao-t-tyyli Mixersistä). */
-/* ===== .ref1: referenssin nostolohko tuotesivuille, joilla on 1 tai 2 referenssiä (päätös 200, Olli 8.12.). 3 tai enemmän: .more ja .rc-kortit.
-   Rakenne: section.ref1#references > .ref1-in > figure.ref1-ph (kuva + .ref1-lg logo) + .ref1-tx (.eyebrow, h2, p.lead, valinnainen
-   blockquote.ref1-q ja cite, .ref1-acts: .btn.pri referenssiin ja .tlink All references). Kaksi referenssiä: kaksi .ref1-in päällekkäin. */
-/* ===== Mobiili 390 (.fm.m): mallit, vertailu (.mg3), referenssilohko .ref1, optiot */
-/* Vertailu mobiilissa: Mixersin .ao-mc (päätös 207), BinStackerissa kaksi saraketta pitkien arvojen vuoksi. */
+
+
+
+
+
 </style>
 <style>
 html,body{margin:0;background:#fff}
@@ -2472,13 +2584,13 @@ body{overflow-x:hidden}
   <!-- 3 Mallit (SivuMixersAvoin-pohja): viisi mallia, jokainen oma osionsa (Olli 8.12.), sitten yksi vertailutaulukko. Esitteen s. 3 -->
   <section class="ao" id="models">
     <div class="sec-head"><div><span class="eyebrow">Models</span><h2>Start with how many bins you store.</h2></div><p class="lead">Five models, from 126 to 2&nbsp;450 bins.</p></div>
-    <ol class="ao-idx bs-idx" aria-label="Five models"><li><b>Up&nbsp;to&nbsp;126&nbsp;bins</b><a class="tlink" href="#s100">Fahrenheit&nbsp;S100 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>4.4&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;312&nbsp;bins</b><a class="tlink" href="#s300">Fahrenheit&nbsp;S300 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>5.6&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;550&nbsp;bins</b><a class="tlink" href="#m550">Celsius&nbsp;M550 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>6.9&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;1&nbsp;020&nbsp;bins</b><a class="tlink" href="#m1000">Celsius&nbsp;M1000 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>8.2&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;2&nbsp;450&nbsp;bins</b><a class="tlink" href="#l2500">Kelvin&nbsp;L2500 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>9.5&nbsp;m&nbsp;high</span></li></ol>
+    <ol class="ao-idx c5" aria-label="Five models"><li><b>Up&nbsp;to&nbsp;126&nbsp;bins</b><a class="tlink" href="#s100">Fahrenheit&nbsp;S100 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>4.4&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;312&nbsp;bins</b><a class="tlink" href="#s300">Fahrenheit&nbsp;S300 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>5.6&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;550&nbsp;bins</b><a class="tlink" href="#m550">Celsius&nbsp;M550 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>6.9&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;1&nbsp;020&nbsp;bins</b><a class="tlink" href="#m1000">Celsius&nbsp;M1000 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>8.2&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;2&nbsp;450&nbsp;bins</b><a class="tlink" href="#l2500">Kelvin&nbsp;L2500 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>9.5&nbsp;m&nbsp;high</span></li></ol>
     <article class="ao-s" id="s100" aria-labelledby="s100-h"><div class="ao-top"><div class="ao-ph bs-ph bs-sm"><img loading="lazy" decoding="async" src="media/bs-s100.png" alt="BinStacker Fahrenheit S100, 3D model from the brochure" loading="lazy" decoding="async"></div><div class="ao-tx"><h3 id="s100-h">Up&nbsp;to&nbsp;126&nbsp;bins <span>Fahrenheit&nbsp;S100</span></h3><p class="ao-d">The smallest store: three floors, one storage lifter and FILO storage.</p><dl class="ao-dl"><div><dt>Capacity</dt><dd>126&nbsp;bins, 22.7&nbsp;t</dd></div><div><dt>Floors</dt><dd>3</dd></div><div><dt>Infeed and outfeed</dt><dd>30&nbsp;bins/h</dd></div><div><dt>Footprint</dt><dd>9.1&nbsp;x&nbsp;7.2&nbsp;m, 4.4&nbsp;m high</dd></div></dl><div class="ao-acts"><a class="btn pri" href="#contact?topic=budget&amp;product=Fahrenheit+S100">Request a quote for Fahrenheit&nbsp;S100 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></div></div></article>
     <article class="ao-s" id="s300" aria-labelledby="s300-h"><div class="ao-top"><div class="ao-ph bs-ph bs-sm"><img loading="lazy" decoding="async" src="media/bs-s300.png" alt="BinStacker Fahrenheit S300, 3D model from the brochure" loading="lazy" decoding="async"></div><div class="ao-tx"><h3 id="s300-h">Up&nbsp;to&nbsp;312&nbsp;bins <span>Fahrenheit&nbsp;S300</span></h3><p class="ao-d">One storage lifter on three or four floors, with FILO or FIFO storage.</p><dl class="ao-dl"><div><dt>Capacity</dt><dd>312&nbsp;bins, 56&nbsp;t</dd></div><div><dt>Floors</dt><dd>3 or 4</dd></div><div><dt>Infeed and outfeed</dt><dd>30&nbsp;bins/h</dd></div><div><dt>Footprint</dt><dd>15.5&nbsp;x&nbsp;9.5&nbsp;m, 5.6&nbsp;m high</dd></div></dl><div class="ao-acts"><a class="btn pri" href="#contact?topic=budget&amp;product=Fahrenheit+S300">Request a quote for Fahrenheit&nbsp;S300 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></div></div></article>
     <article class="ao-s" id="m550" aria-labelledby="m550-h"><div class="ao-top"><div class="ao-ph bs-ph"><img loading="lazy" decoding="async" src="media/bs-celsius-m550.jpg" alt="BinStacker Celsius M550 with storage lifter and roller door, 3D model" loading="lazy" decoding="async"></div><div class="ao-tx"><h3 id="m550-h">Up&nbsp;to&nbsp;550&nbsp;bins <span>Celsius&nbsp;M550</span></h3><p class="ao-d">One storage lifter on four, five or six floors, with FILO or FIFO storage.</p><dl class="ao-dl"><div><dt>Capacity</dt><dd>550&nbsp;bins, 99&nbsp;t</dd></div><div><dt>Floors</dt><dd>4, 5 or 6</dd></div><div><dt>Infeed and outfeed</dt><dd>30&nbsp;bins/h</dd></div><div><dt>Footprint</dt><dd>13.4&nbsp;x&nbsp;12.3&nbsp;m, 6.9&nbsp;m high</dd></div></dl><div class="ao-acts"><a class="btn pri" href="#contact?topic=budget&amp;product=Celsius+M550">Request a quote for Celsius&nbsp;M550 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></div></div></article>
     <article class="ao-s" id="m1000" aria-labelledby="m1000-h"><div class="ao-top"><div class="ao-ph bs-ph"><img loading="lazy" decoding="async" src="media/bs-celsius-m1000.jpg" alt="BinStacker Celsius M1000 with infeed and outfeed buffer conveyors, 3D model" loading="lazy" decoding="async"></div><div class="ao-tx"><h3 id="m1000-h">Up&nbsp;to&nbsp;1&nbsp;020&nbsp;bins <span>Celsius&nbsp;M1000</span></h3><p class="ao-d">Four storage lifters and ten infeed and outfeed buffer conveyors as standard, with FIFO storage.</p><dl class="ao-dl"><div><dt>Capacity</dt><dd>1 020&nbsp;bins, 183&nbsp;t</dd></div><div><dt>Floors</dt><dd>4, 5 or 6</dd></div><div><dt>Infeed and outfeed</dt><dd>120&nbsp;bins/h</dd></div><div><dt>Footprint</dt><dd>20.2&nbsp;x&nbsp;12.3&nbsp;m, 8.2&nbsp;m high</dd></div></dl><div class="ao-acts"><a class="btn pri" href="#contact?topic=budget&amp;product=Celsius+M1000">Request a quote for Celsius&nbsp;M1000 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></div></div></article>
     <article class="ao-s" id="l2500" aria-labelledby="l2500-h"><div class="ao-top"><div class="ao-ph bs-ph"><img loading="lazy" decoding="async" src="media/bs-kelvin-l2500.jpg" alt="BinStacker Kelvin L2500 with two infeed and outfeed areas, 3D model from the brochure" loading="lazy" decoding="async"></div><div class="ao-tx"><h3 id="l2500-h">Up&nbsp;to&nbsp;2&nbsp;450&nbsp;bins <span>Kelvin&nbsp;L2500</span></h3><p class="ao-d">The largest store: eight storage lifters and ten infeed and outfeed buffer conveyors as standard, with FIFO storage.</p><dl class="ao-dl"><div><dt>Capacity</dt><dd>2 450&nbsp;bins, 441&nbsp;t</dd></div><div><dt>Floors</dt><dd>6, 7 or 8</dd></div><div><dt>Infeed and outfeed</dt><dd>240&nbsp;bins/h</dd></div><div><dt>Footprint</dt><dd>39.9&nbsp;x&nbsp;12.3&nbsp;m, 9.5&nbsp;m high</dd></div></dl><div class="ao-acts"><a class="btn pri" href="#contact?topic=budget&amp;product=Kelvin+L2500">Request a quote for Kelvin&nbsp;L2500 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></div></div></article>
-    <article class="ao-s bs-cmp" id="compare" aria-labelledby="compare-h"><h3 id="compare-h">All five models <span>side by side</span></h3><table class="ao-t"><caption class="vh">BinStacker models compared</caption><colgroup><col style="width:20%"><col style="width:16%"><col style="width:16%"><col style="width:16%"><col style="width:16%"><col style="width:16%"></colgroup><thead><tr><th scope="col"><span class="vh">Value</span></th><th scope="col"><a href="#s100">Fahrenheit&nbsp;S100</a></th><th scope="col"><a href="#s300">Fahrenheit&nbsp;S300</a></th><th scope="col"><a href="#m550">Celsius&nbsp;M550</a></th><th scope="col"><a href="#m1000">Celsius&nbsp;M1000</a></th><th scope="col"><a href="#l2500">Kelvin&nbsp;L2500</a></th></tr></thead><tbody><tr><th scope="row">Bins</th><td>126</td><td>312</td><td>550</td><td>1&nbsp;020</td><td>2&nbsp;450</td></tr><tr><th scope="row">Capacity, t*</th><td>22.7</td><td>56</td><td>99</td><td>183</td><td>441</td></tr><tr><th scope="row">Storage type</th><td>FILO</td><td>FILO&nbsp;or&nbsp;FIFO</td><td>FILO&nbsp;or&nbsp;FIFO</td><td>FIFO</td><td>FIFO</td></tr><tr><th scope="row">Floors</th><td>3</td><td>3&nbsp;or&nbsp;4</td><td>4,&nbsp;5&nbsp;or&nbsp;6</td><td>4,&nbsp;5&nbsp;or&nbsp;6</td><td>6,&nbsp;7&nbsp;or&nbsp;8</td></tr><tr><th scope="row">Storage lifters</th><td>1</td><td>1</td><td>1</td><td>4</td><td>8</td></tr><tr><th scope="row">Infeed and outfeed, bins/h**</th><td>30</td><td>30</td><td>30</td><td>120</td><td>240</td></tr><tr><th scope="row">Channel shuttles***</th><td>3</td><td>4</td><td>5</td><td>12</td><td>14</td></tr><tr><th scope="row">L x W x H, m</th><td>9.1&nbsp;x&nbsp;7.2&nbsp;x&nbsp;4.4</td><td>15.5&nbsp;x&nbsp;9.5&nbsp;x&nbsp;5.6</td><td>13.4&nbsp;x&nbsp;12.3&nbsp;x&nbsp;6.9</td><td>20.2&nbsp;x&nbsp;12.3&nbsp;x&nbsp;8.2</td><td>39.9&nbsp;x&nbsp;12.3&nbsp;x&nbsp;9.5</td></tr><tr><th scope="row">Doubled capacity</th><td>Not&nbsp;available</td><td>Option</td><td>Option</td><td>Option</td><td>Option</td></tr><tr><th scope="row">Buffer conveyors</th><td>Option</td><td>Option</td><td>Option</td><td>Ten&nbsp;as&nbsp;standard</td><td>Ten&nbsp;as&nbsp;standard</td></tr></tbody></table><p class="ao-fn">*&nbsp;Net raw material weight of 180&nbsp;kg per bin. **&nbsp;Simultaneous infeed and outfeed, calculated for your specification. ***&nbsp;Depends on the number of floors.</p></article>
+    <article class="ao-s cols" id="compare" aria-labelledby="compare-h"><h3 id="compare-h">All five models <span>side by side</span></h3><table class="ao-t"><caption class="vh">BinStacker models compared</caption><colgroup><col style="width:20%"><col style="width:16%"><col style="width:16%"><col style="width:16%"><col style="width:16%"><col style="width:16%"></colgroup><thead><tr><th scope="col"><span class="vh">Value</span></th><th scope="col"><a href="#s100">Fahrenheit&nbsp;S100</a></th><th scope="col"><a href="#s300">Fahrenheit&nbsp;S300</a></th><th scope="col"><a href="#m550">Celsius&nbsp;M550</a></th><th scope="col"><a href="#m1000">Celsius&nbsp;M1000</a></th><th scope="col"><a href="#l2500">Kelvin&nbsp;L2500</a></th></tr></thead><tbody><tr><th scope="row">Bins</th><td>126</td><td>312</td><td>550</td><td>1&nbsp;020</td><td>2&nbsp;450</td></tr><tr><th scope="row">Capacity, t*</th><td>22.7</td><td>56</td><td>99</td><td>183</td><td>441</td></tr><tr><th scope="row">Storage type</th><td>FILO</td><td>FILO&nbsp;or&nbsp;FIFO</td><td>FILO&nbsp;or&nbsp;FIFO</td><td>FIFO</td><td>FIFO</td></tr><tr><th scope="row">Floors</th><td>3</td><td>3&nbsp;or&nbsp;4</td><td>4,&nbsp;5&nbsp;or&nbsp;6</td><td>4,&nbsp;5&nbsp;or&nbsp;6</td><td>6,&nbsp;7&nbsp;or&nbsp;8</td></tr><tr><th scope="row">Storage lifters</th><td>1</td><td>1</td><td>1</td><td>4</td><td>8</td></tr><tr><th scope="row">Infeed and outfeed, bins/h**</th><td>30</td><td>30</td><td>30</td><td>120</td><td>240</td></tr><tr><th scope="row">Channel shuttles***</th><td>3</td><td>4</td><td>5</td><td>12</td><td>14</td></tr><tr><th scope="row">L x W x H, m</th><td>9.1&nbsp;x&nbsp;7.2&nbsp;x&nbsp;4.4</td><td>15.5&nbsp;x&nbsp;9.5&nbsp;x&nbsp;5.6</td><td>13.4&nbsp;x&nbsp;12.3&nbsp;x&nbsp;6.9</td><td>20.2&nbsp;x&nbsp;12.3&nbsp;x&nbsp;8.2</td><td>39.9&nbsp;x&nbsp;12.3&nbsp;x&nbsp;9.5</td></tr><tr><th scope="row">Doubled capacity</th><td>Not&nbsp;available</td><td>Option</td><td>Option</td><td>Option</td><td>Option</td></tr><tr><th scope="row">Buffer conveyors</th><td>Option</td><td>Option</td><td>Option</td><td>Ten&nbsp;as&nbsp;standard</td><td>Ten&nbsp;as&nbsp;standard</td></tr></tbody></table><p class="ao-fn">*&nbsp;Net raw material weight of 180&nbsp;kg per bin. **&nbsp;Simultaneous infeed and outfeed, calculated for your specification. ***&nbsp;Depends on the number of floors.</p></article>
     <div class="ao-all"><dl class="ao-dl"><div><dt>All models</dt><dd>200&nbsp;l Euro bins and meat carts. Storage at +1 to +25&nbsp;°C. Stainless steel, high clean execution and full wash down, IP66. Siemens PLC, Comfort TP1200 panel and SICK safety equipment.</dd></div></dl><a class="tlink" href="https://www.binstacker.com/wp-content/uploads/2024/06/Kopia-av-Finmatec-BinStacker-family.pdf">BinStacker brochure (PDF, 4.3&nbsp;MB) <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"></path></svg></a></div>
   </section>
   <!-- 4 Referenssi heti mallien jälkeen: 1 tai 2 referenssin nostolohko .ref1 (päätös 200). Lainaus pois, kunnes Finmatec vahvistaa sellaisen. -->
@@ -2578,7 +2690,7 @@ body{overflow-x:hidden}
   <!-- 3 Mallit (mobiili): jokainen malli oma osionsa -->
   <section class="ao" id="models">
     <div class="sec-head"><div><span class="eyebrow">Models</span><h2>Start with how many bins you store.</h2></div><p class="lead">Five models, from 126 to 2&nbsp;450 bins.</p></div>
-    <ol class="ao-idx bs-idx" aria-label="Five models"><li><b>Up&nbsp;to&nbsp;126&nbsp;bins</b><a class="tlink" href="#s100">Fahrenheit&nbsp;S100 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>4.4&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;312&nbsp;bins</b><a class="tlink" href="#s300">Fahrenheit&nbsp;S300 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>5.6&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;550&nbsp;bins</b><a class="tlink" href="#m550">Celsius&nbsp;M550 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>6.9&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;1&nbsp;020&nbsp;bins</b><a class="tlink" href="#m1000">Celsius&nbsp;M1000 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>8.2&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;2&nbsp;450&nbsp;bins</b><a class="tlink" href="#l2500">Kelvin&nbsp;L2500 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>9.5&nbsp;m&nbsp;high</span></li></ol>
+    <ol class="ao-idx c5" aria-label="Five models"><li><b>Up&nbsp;to&nbsp;126&nbsp;bins</b><a class="tlink" href="#s100">Fahrenheit&nbsp;S100 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>4.4&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;312&nbsp;bins</b><a class="tlink" href="#s300">Fahrenheit&nbsp;S300 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>5.6&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;550&nbsp;bins</b><a class="tlink" href="#m550">Celsius&nbsp;M550 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>6.9&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;1&nbsp;020&nbsp;bins</b><a class="tlink" href="#m1000">Celsius&nbsp;M1000 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>8.2&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;2&nbsp;450&nbsp;bins</b><a class="tlink" href="#l2500">Kelvin&nbsp;L2500 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>9.5&nbsp;m&nbsp;high</span></li></ol>
     <article class="ao-s" id="s100" aria-labelledby="s100-h"><div class="ao-top"><div class="ao-ph bs-ph bs-sm"><img loading="lazy" decoding="async" src="media/bs-s100.png" alt="BinStacker Fahrenheit S100, 3D model from the brochure" loading="lazy" decoding="async"></div><div class="ao-tx"><h3 id="s100-h">Up&nbsp;to&nbsp;126&nbsp;bins <span>Fahrenheit&nbsp;S100</span></h3><p class="ao-d">The smallest store: three floors, one storage lifter and FILO storage.</p><dl class="ao-dl"><div><dt>Capacity</dt><dd>126&nbsp;bins, 22.7&nbsp;t</dd></div><div><dt>Floors</dt><dd>3</dd></div><div><dt>Infeed and outfeed</dt><dd>30&nbsp;bins/h</dd></div><div><dt>Footprint</dt><dd>9.1&nbsp;x&nbsp;7.2&nbsp;m, 4.4&nbsp;m high</dd></div></dl><div class="ao-acts"><a class="btn pri" href="#contact?topic=budget&amp;product=Fahrenheit+S100">Request a quote for S100 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></div></div></article>
     <article class="ao-s" id="s300" aria-labelledby="s300-h"><div class="ao-top"><div class="ao-ph bs-ph bs-sm"><img loading="lazy" decoding="async" src="media/bs-s300.png" alt="BinStacker Fahrenheit S300, 3D model from the brochure" loading="lazy" decoding="async"></div><div class="ao-tx"><h3 id="s300-h">Up&nbsp;to&nbsp;312&nbsp;bins <span>Fahrenheit&nbsp;S300</span></h3><p class="ao-d">One storage lifter on three or four floors, with FILO or FIFO storage.</p><dl class="ao-dl"><div><dt>Capacity</dt><dd>312&nbsp;bins, 56&nbsp;t</dd></div><div><dt>Floors</dt><dd>3 or 4</dd></div><div><dt>Infeed and outfeed</dt><dd>30&nbsp;bins/h</dd></div><div><dt>Footprint</dt><dd>15.5&nbsp;x&nbsp;9.5&nbsp;m, 5.6&nbsp;m high</dd></div></dl><div class="ao-acts"><a class="btn pri" href="#contact?topic=budget&amp;product=Fahrenheit+S300">Request a quote for S300 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></div></div></article>
     <article class="ao-s" id="m550" aria-labelledby="m550-h"><div class="ao-top"><div class="ao-ph bs-ph"><img loading="lazy" decoding="async" src="media/bs-celsius-m550.jpg" alt="BinStacker Celsius M550 with storage lifter and roller door, 3D model" loading="lazy" decoding="async"></div><div class="ao-tx"><h3 id="m550-h">Up&nbsp;to&nbsp;550&nbsp;bins <span>Celsius&nbsp;M550</span></h3><p class="ao-d">One storage lifter on four, five or six floors, with FILO or FIFO storage.</p><dl class="ao-dl"><div><dt>Capacity</dt><dd>550&nbsp;bins, 99&nbsp;t</dd></div><div><dt>Floors</dt><dd>4, 5 or 6</dd></div><div><dt>Infeed and outfeed</dt><dd>30&nbsp;bins/h</dd></div><div><dt>Footprint</dt><dd>13.4&nbsp;x&nbsp;12.3&nbsp;m, 6.9&nbsp;m high</dd></div></dl><div class="ao-acts"><a class="btn pri" href="#contact?topic=budget&amp;product=Celsius+M550">Request a quote for M550 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></div></div></article>
@@ -2588,8 +2700,8 @@ body{overflow-x:hidden}
 
 
   <!-- 3b Vertailu (mobiili): mallilohkot .ao-mc (Mixers, päätös 207) -->
-  <section class="ao bs-cmp-s" id="compare">
-    <article class="ao-s bs-cmp" aria-labelledby="compare-h"><h3 id="compare-h">All five models <span>side by side</span></h3><ul class="ao-mc" aria-label="BinStacker models compared"><li id="s100-m"><h4>Fahrenheit&nbsp;S100</h4><dl><div><dt>Bins</dt><dd>126</dd></div><div><dt>Capacity, t*</dt><dd>22.7</dd></div><div><dt>Storage type</dt><dd>FILO</dd></div><div><dt>Floors</dt><dd>3</dd></div><div><dt>Storage lifters</dt><dd>1</dd></div><div><dt>Infeed and outfeed, bins/h**</dt><dd>30</dd></div><div><dt>Channel shuttles***</dt><dd>3</dd></div><div><dt>L x W x H, m</dt><dd>9.1&nbsp;x&nbsp;7.2&nbsp;x&nbsp;4.4</dd></div><div><dt>Doubled capacity</dt><dd>Not&nbsp;available</dd></div><div><dt>Buffer conveyors</dt><dd>Option</dd></div></dl></li><li id="s300-m"><h4>Fahrenheit&nbsp;S300</h4><dl><div><dt>Bins</dt><dd>312</dd></div><div><dt>Capacity, t*</dt><dd>56</dd></div><div><dt>Storage type</dt><dd>FILO&nbsp;or&nbsp;FIFO</dd></div><div><dt>Floors</dt><dd>3&nbsp;or&nbsp;4</dd></div><div><dt>Storage lifters</dt><dd>1</dd></div><div><dt>Infeed and outfeed, bins/h**</dt><dd>30</dd></div><div><dt>Channel shuttles***</dt><dd>4</dd></div><div><dt>L x W x H, m</dt><dd>15.5&nbsp;x&nbsp;9.5&nbsp;x&nbsp;5.6</dd></div><div><dt>Doubled capacity</dt><dd>Option</dd></div><div><dt>Buffer conveyors</dt><dd>Option</dd></div></dl></li><li id="m550-m"><h4>Celsius&nbsp;M550</h4><dl><div><dt>Bins</dt><dd>550</dd></div><div><dt>Capacity, t*</dt><dd>99</dd></div><div><dt>Storage type</dt><dd>FILO&nbsp;or&nbsp;FIFO</dd></div><div><dt>Floors</dt><dd>4,&nbsp;5&nbsp;or&nbsp;6</dd></div><div><dt>Storage lifters</dt><dd>1</dd></div><div><dt>Infeed and outfeed, bins/h**</dt><dd>30</dd></div><div><dt>Channel shuttles***</dt><dd>5</dd></div><div><dt>L x W x H, m</dt><dd>13.4&nbsp;x&nbsp;12.3&nbsp;x&nbsp;6.9</dd></div><div><dt>Doubled capacity</dt><dd>Option</dd></div><div><dt>Buffer conveyors</dt><dd>Option</dd></div></dl></li><li id="m1000-m"><h4>Celsius&nbsp;M1000</h4><dl><div><dt>Bins</dt><dd>1&nbsp;020</dd></div><div><dt>Capacity, t*</dt><dd>183</dd></div><div><dt>Storage type</dt><dd>FIFO</dd></div><div><dt>Floors</dt><dd>4,&nbsp;5&nbsp;or&nbsp;6</dd></div><div><dt>Storage lifters</dt><dd>4</dd></div><div><dt>Infeed and outfeed, bins/h**</dt><dd>120</dd></div><div><dt>Channel shuttles***</dt><dd>12</dd></div><div><dt>L x W x H, m</dt><dd>20.2&nbsp;x&nbsp;12.3&nbsp;x&nbsp;8.2</dd></div><div><dt>Doubled capacity</dt><dd>Option</dd></div><div><dt>Buffer conveyors</dt><dd>Ten&nbsp;as&nbsp;standard</dd></div></dl></li><li id="l2500-m"><h4>Kelvin&nbsp;L2500</h4><dl><div><dt>Bins</dt><dd>2&nbsp;450</dd></div><div><dt>Capacity, t*</dt><dd>441</dd></div><div><dt>Storage type</dt><dd>FIFO</dd></div><div><dt>Floors</dt><dd>6,&nbsp;7&nbsp;or&nbsp;8</dd></div><div><dt>Storage lifters</dt><dd>8</dd></div><div><dt>Infeed and outfeed, bins/h**</dt><dd>240</dd></div><div><dt>Channel shuttles***</dt><dd>14</dd></div><div><dt>L x W x H, m</dt><dd>39.9&nbsp;x&nbsp;12.3&nbsp;x&nbsp;9.5</dd></div><div><dt>Doubled capacity</dt><dd>Option</dd></div><div><dt>Buffer conveyors</dt><dd>Ten&nbsp;as&nbsp;standard</dd></div></dl></li></ul><p class="ao-fn">*&nbsp;Net raw material weight of 180&nbsp;kg per bin. **&nbsp;Simultaneous infeed and outfeed, calculated for your specification. ***&nbsp;Depends on the number of floors.</p></article>
+  <section class="ao cont" id="compare">
+    <article class="ao-s cols" aria-labelledby="compare-h"><h3 id="compare-h">All five models <span>side by side</span></h3><ul class="ao-mc c2" aria-label="BinStacker models compared"><li id="s100-m"><h4>Fahrenheit&nbsp;S100</h4><dl><div><dt>Bins</dt><dd>126</dd></div><div><dt>Capacity, t*</dt><dd>22.7</dd></div><div><dt>Storage type</dt><dd>FILO</dd></div><div><dt>Floors</dt><dd>3</dd></div><div><dt>Storage lifters</dt><dd>1</dd></div><div><dt>Infeed and outfeed, bins/h**</dt><dd>30</dd></div><div><dt>Channel shuttles***</dt><dd>3</dd></div><div><dt>L x W x H, m</dt><dd>9.1&nbsp;x&nbsp;7.2&nbsp;x&nbsp;4.4</dd></div><div><dt>Doubled capacity</dt><dd>Not&nbsp;available</dd></div><div><dt>Buffer conveyors</dt><dd>Option</dd></div></dl></li><li id="s300-m"><h4>Fahrenheit&nbsp;S300</h4><dl><div><dt>Bins</dt><dd>312</dd></div><div><dt>Capacity, t*</dt><dd>56</dd></div><div><dt>Storage type</dt><dd>FILO&nbsp;or&nbsp;FIFO</dd></div><div><dt>Floors</dt><dd>3&nbsp;or&nbsp;4</dd></div><div><dt>Storage lifters</dt><dd>1</dd></div><div><dt>Infeed and outfeed, bins/h**</dt><dd>30</dd></div><div><dt>Channel shuttles***</dt><dd>4</dd></div><div><dt>L x W x H, m</dt><dd>15.5&nbsp;x&nbsp;9.5&nbsp;x&nbsp;5.6</dd></div><div><dt>Doubled capacity</dt><dd>Option</dd></div><div><dt>Buffer conveyors</dt><dd>Option</dd></div></dl></li><li id="m550-m"><h4>Celsius&nbsp;M550</h4><dl><div><dt>Bins</dt><dd>550</dd></div><div><dt>Capacity, t*</dt><dd>99</dd></div><div><dt>Storage type</dt><dd>FILO&nbsp;or&nbsp;FIFO</dd></div><div><dt>Floors</dt><dd>4,&nbsp;5&nbsp;or&nbsp;6</dd></div><div><dt>Storage lifters</dt><dd>1</dd></div><div><dt>Infeed and outfeed, bins/h**</dt><dd>30</dd></div><div><dt>Channel shuttles***</dt><dd>5</dd></div><div><dt>L x W x H, m</dt><dd>13.4&nbsp;x&nbsp;12.3&nbsp;x&nbsp;6.9</dd></div><div><dt>Doubled capacity</dt><dd>Option</dd></div><div><dt>Buffer conveyors</dt><dd>Option</dd></div></dl></li><li id="m1000-m"><h4>Celsius&nbsp;M1000</h4><dl><div><dt>Bins</dt><dd>1&nbsp;020</dd></div><div><dt>Capacity, t*</dt><dd>183</dd></div><div><dt>Storage type</dt><dd>FIFO</dd></div><div><dt>Floors</dt><dd>4,&nbsp;5&nbsp;or&nbsp;6</dd></div><div><dt>Storage lifters</dt><dd>4</dd></div><div><dt>Infeed and outfeed, bins/h**</dt><dd>120</dd></div><div><dt>Channel shuttles***</dt><dd>12</dd></div><div><dt>L x W x H, m</dt><dd>20.2&nbsp;x&nbsp;12.3&nbsp;x&nbsp;8.2</dd></div><div><dt>Doubled capacity</dt><dd>Option</dd></div><div><dt>Buffer conveyors</dt><dd>Ten&nbsp;as&nbsp;standard</dd></div></dl></li><li id="l2500-m"><h4>Kelvin&nbsp;L2500</h4><dl><div><dt>Bins</dt><dd>2&nbsp;450</dd></div><div><dt>Capacity, t*</dt><dd>441</dd></div><div><dt>Storage type</dt><dd>FIFO</dd></div><div><dt>Floors</dt><dd>6,&nbsp;7&nbsp;or&nbsp;8</dd></div><div><dt>Storage lifters</dt><dd>8</dd></div><div><dt>Infeed and outfeed, bins/h**</dt><dd>240</dd></div><div><dt>Channel shuttles***</dt><dd>14</dd></div><div><dt>L x W x H, m</dt><dd>39.9&nbsp;x&nbsp;12.3&nbsp;x&nbsp;9.5</dd></div><div><dt>Doubled capacity</dt><dd>Option</dd></div><div><dt>Buffer conveyors</dt><dd>Ten&nbsp;as&nbsp;standard</dd></div></dl></li></ul><p class="ao-fn">*&nbsp;Net raw material weight of 180&nbsp;kg per bin. **&nbsp;Simultaneous infeed and outfeed, calculated for your specification. ***&nbsp;Depends on the number of floors.</p></article>
     <div class="ao-all"><dl class="ao-dl"><div><dt>All models</dt><dd>200&nbsp;l Euro bins and meat carts. Storage at +1 to +25&nbsp;°C. Stainless steel, high clean execution and full wash down, IP66. Siemens PLC, Comfort TP1200 panel and SICK safety equipment.</dd></div></dl><a class="tlink" href="https://www.binstacker.com/wp-content/uploads/2024/06/Kopia-av-Finmatec-BinStacker-family.pdf">BinStacker brochure (PDF, 4.3&nbsp;MB) <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"></path></svg></a></div>
   </section>
   <!-- 4 Referenssi heti mallien jälkeen: 1 tai 2 referenssin nostolohko .ref1 (päätös 200). Lainaus pois, kunnes Finmatec vahvistaa sellaisen. -->
