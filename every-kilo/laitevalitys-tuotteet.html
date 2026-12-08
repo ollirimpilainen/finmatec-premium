@@ -525,7 +525,7 @@
 .fm .cmini p { margin-top:12px; color:rgba(255,255,255,.62); font-size:13px; }
 .fm .ctop h1 { font-size:var(--h2s); }
 .fm .ctop p { margin-top:14px; color:var(--ink2); }
-.fm .cmain { display:grid; grid-template-columns:272px minmax(0,1fr); gap:32px; align-items:start; }
+.fm .cmain { display:grid; grid-template-columns:300px minmax(0,1fr); gap:32px; align-items:start; }
 /* Rajaa-nappi on vain kapealla näytöllä; desktopissa se vei ruudukon ensimmäisen solun (UI-audit 8.12.2026) */
 .fm .crail-toggle { display:none; }
 /* Hakukentän fokus näkyy kuten muissa kontrolleissa (UI-audit 8.12.2026) */
@@ -533,7 +533,7 @@
 /* Kosketusalue vähintään 44 px kapealla näytöllä ilman asettelun muutosta (UI-audit 8.12.2026) */
 @media (max-width: 860px) {
   .fm .fb2 ul li > a, .fm .stepper button { position:relative; }
-  .fm .fb2 ul li > a::after, .fm .stepper button::after { content:""; position:absolute; left:50%; top:50%; width:max(100%,44px); height:max(100%,44px); transform:translate(-50%,-50%); }
+  .fm .fb2 ul li > a::after, .fm .stepper button::after { content:""; position:absolute; left:50%; top:50%; width:max(100%,48px); height:max(100%,48px); transform:translate(-50%,-50%); }
 }
 .fm .crail > div { background:#fff; border:1px solid var(--line); border-radius:var(--r-card); padding:22px 24px; }
 .fm .crail > div + div { margin-top:16px; }
@@ -709,6 +709,10 @@
 .fm .cfl button.row.on .box::after { content:""; width:8px; height:8px; border-radius:2px; background:#fff; }
 .fm .cfl button.row i { font-style:normal; margin-left:auto; color:var(--mute); font-size:13px; }
 .fm .ctree .grp.row { font-family:var(--fd); font-weight:700; font-size:15px; }
+/* Ryhmärivi ei ole .cfl:n sisällä: sama painikkeen nollaus, muuten selaimen harmaa tausta ja reunus näkyvät; pitkät sanat tavutetaan, ettei lukumäärä valu palstan yli (UI-audit 8.12.2026) */
+.fm .ctree button.row.grp { width:100%; background:none; border:0; padding:4px 0; color:var(--ink); cursor:pointer; text-align:left; }
+.fm .ctree button.row { hyphens:auto; -webkit-hyphens:auto; }
+.fm .ctree button.row i { flex:none; padding-left:8px; }
 .fm .cempty { background:#fff; border:1px dashed var(--line); border-radius:var(--r-card); padding:48px 32px; text-align:center; color:var(--ink2); }
 .fm .cclear { background:none; border:0; padding:0; font:inherit; font-family:var(--fb); font-size:14px; color:var(--dark); font-weight:700; cursor:pointer; text-decoration:underline; }
 .fm .cmini .rm { background:none; border:0; color:rgba(255,255,255,.6); font-size:18px; line-height:1; cursor:pointer; padding:0 0 0 10px; }
