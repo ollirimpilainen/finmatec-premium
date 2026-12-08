@@ -1059,6 +1059,10 @@
 .fm.m .m3d .leads { display:none; }
 /* 3D-leikkauskuvan numerot (WWTP) mobiilissa samaa cap-kokoa kuin desktopissa, ei 11 px */
 .fm.m .m3d .w3d .pin { font-size:var(--cap); }
+/* Mobiilin "On this page" -valitsin: all:unset poistaa myös yhteisen fokusviivan, joten se palautetaan (UI-audit 8.12.2026). */
+.fm.m .anc .jump:focus-visible { outline:2px solid var(--dark); outline-offset:3px; }
+/* Huolto-otsikko "Spare parts and service." (päätös 228) jäisi 390 px:ssä orvoksi, joten rivit tasataan. */
+.fm.m .svc h2 { text-wrap:balance; }
 /* ===== Avoin-pohja loppuu ===== */
 /* ===== WWTP Solutions, avoin pohja (8.12.2026): Mixers Avoinin tyylit sellaisenaan, erot alla. ===== */
 /* Oma kevyt header (SivuWWTP, päätös 52) */
@@ -2179,6 +2183,10 @@
 .fm.m .m3d .leads { display:none; }
 /* 3D-leikkauskuvan numerot (WWTP) mobiilissa samaa cap-kokoa kuin desktopissa, ei 11 px */
 .fm.m .m3d .w3d .pin { font-size:var(--cap); }
+/* Mobiilin "On this page" -valitsin: all:unset poistaa myös yhteisen fokusviivan, joten se palautetaan (UI-audit 8.12.2026). */
+.fm.m .anc .jump:focus-visible { outline:2px solid var(--dark); outline-offset:3px; }
+/* Huolto-otsikko "Spare parts and service." (päätös 228) jäisi 390 px:ssä orvoksi, joten rivit tasataan. */
+.fm.m .svc h2 { text-wrap:balance; }
 /* ===== Avoin-pohja loppuu ===== */
 /* ===== WWTP Solutions, avoin pohja (8.12.2026): Mixers Avoinin tyylit sellaisenaan, erot alla. ===== */
 /* Oma kevyt header (SivuWWTP, päätös 52) */
@@ -2363,6 +2371,8 @@
 /* Nimiö 11 px: DS:n 12 px:n cap ei mahdu kolmeen sarakkeeseen 390 px:ssä (MAX. BATCH, KG 110 px, sarake 108 px) ja rivittyisi. Päätös Ollilla. */
 /* 3D-kuvan selitteet mobiilissa kuvan alle pinottuina (Mixers) */
 /* 3D-leikkauskuvan numerot (WWTP) mobiilissa samaa cap-kokoa kuin desktopissa, ei 11 px */
+/* Mobiilin "On this page" -valitsin: all:unset poistaa myös yhteisen fokusviivan, joten se palautetaan (UI-audit 8.12.2026). */
+/* Huolto-otsikko "Spare parts and service." (päätös 228) jäisi 390 px:ssä orvoksi, joten rivit tasataan. */
 /* ===== Avoin-pohja loppuu ===== */
 /* ===== WWTP Solutions, avoin pohja (8.12.2026): Mixers Avoinin tyylit sellaisenaan, erot alla. ===== */
 /* Oma kevyt header (SivuWWTP, päätös 52) */

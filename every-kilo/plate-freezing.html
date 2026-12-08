@@ -971,7 +971,7 @@
 .ao-dl div { display:grid; grid-template-columns:168px minmax(0,1fr); gap:20px; padding:12px 0; border-bottom:1px solid var(--line); }
 .ao-dl div:first-child { border-top:1px solid var(--line); }
 .ao-dl dt { font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); padding-top:4px; }
-.ao-dl dd { margin:0; font-size:var(--body); line-height:1.55; color:var(--ink); }
+.ao-dl dd { margin:0; font-size:var(--body); line-height:1.55; color:var(--ink); text-wrap:pretty; }
 
 /* Kokotaulukko: rivi on malli, ensimmäinen arvo lihavoituna. .cols: mallit sarakkeina (vertailu), ensimmäinen rivi lihavoituna */
 .ao-t { width:100%; table-layout:fixed; margin-top:40px; border-collapse:collapse; font-size:var(--body); line-height:1.55; font-variant-numeric:tabular-nums; }
@@ -1059,6 +1059,10 @@
 .fm.m .m3d .leads { display:none; }
 /* 3D-leikkauskuvan numerot (WWTP) mobiilissa samaa cap-kokoa kuin desktopissa, ei 11 px */
 .fm.m .m3d .w3d .pin { font-size:var(--cap); }
+/* Mobiilin "On this page" -valitsin: all:unset poistaa myös yhteisen fokusviivan, joten se palautetaan (UI-audit 8.12.2026). */
+.fm.m .anc .jump:focus-visible { outline:2px solid var(--dark); outline-offset:3px; }
+/* Huolto-otsikko "Spare parts and service." (päätös 228) jäisi 390 px:ssä orvoksi, joten rivit tasataan. */
+.fm.m .svc h2 { text-wrap:balance; }
 /* ===== Avoin-pohja loppuu ===== */
 .fm.m .ao-idx { grid-template-columns:minmax(0,1fr); gap:0; margin-top:32px; }
 
@@ -1331,6 +1335,8 @@
 /* Nimiö 11 px: DS:n 12 px:n cap ei mahdu kolmeen sarakkeeseen 390 px:ssä (MAX. BATCH, KG 110 px, sarake 108 px) ja rivittyisi. Päätös Ollilla. */
 /* 3D-kuvan selitteet mobiilissa kuvan alle pinottuina (Mixers) */
 /* 3D-leikkauskuvan numerot (WWTP) mobiilissa samaa cap-kokoa kuin desktopissa, ei 11 px */
+/* Mobiilin "On this page" -valitsin: all:unset poistaa myös yhteisen fokusviivan, joten se palautetaan (UI-audit 8.12.2026). */
+/* Huolto-otsikko "Spare parts and service." (päätös 228) jäisi 390 px:ssä orvoksi, joten rivit tasataan. */
 /* ===== Avoin-pohja loppuu ===== */
 
 
@@ -2306,7 +2312,7 @@
 .ao-dl div { display:grid; grid-template-columns:168px minmax(0,1fr); gap:20px; padding:12px 0; border-bottom:1px solid var(--line); }
 .ao-dl div:first-child { border-top:1px solid var(--line); }
 .ao-dl dt { font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); padding-top:4px; }
-.ao-dl dd { margin:0; font-size:var(--body); line-height:1.55; color:var(--ink); }
+.ao-dl dd { margin:0; font-size:var(--body); line-height:1.55; color:var(--ink); text-wrap:pretty; }
 
 /* Kokotaulukko: rivi on malli, ensimmäinen arvo lihavoituna. .cols: mallit sarakkeina (vertailu), ensimmäinen rivi lihavoituna */
 .ao-t { width:100%; table-layout:fixed; margin-top:40px; border-collapse:collapse; font-size:var(--body); line-height:1.55; font-variant-numeric:tabular-nums; }
@@ -2394,6 +2400,10 @@
 .fm.m .m3d .leads { display:none; }
 /* 3D-leikkauskuvan numerot (WWTP) mobiilissa samaa cap-kokoa kuin desktopissa, ei 11 px */
 .fm.m .m3d .w3d .pin { font-size:var(--cap); }
+/* Mobiilin "On this page" -valitsin: all:unset poistaa myös yhteisen fokusviivan, joten se palautetaan (UI-audit 8.12.2026). */
+.fm.m .anc .jump:focus-visible { outline:2px solid var(--dark); outline-offset:3px; }
+/* Huolto-otsikko "Spare parts and service." (päätös 228) jäisi 390 px:ssä orvoksi, joten rivit tasataan. */
+.fm.m .svc h2 { text-wrap:balance; }
 /* ===== Avoin-pohja loppuu ===== */
 .fm.m .ao-idx { grid-template-columns:minmax(0,1fr); gap:0; margin-top:32px; }
 
@@ -2666,6 +2676,8 @@
 /* Nimiö 11 px: DS:n 12 px:n cap ei mahdu kolmeen sarakkeeseen 390 px:ssä (MAX. BATCH, KG 110 px, sarake 108 px) ja rivittyisi. Päätös Ollilla. */
 /* 3D-kuvan selitteet mobiilissa kuvan alle pinottuina (Mixers) */
 /* 3D-leikkauskuvan numerot (WWTP) mobiilissa samaa cap-kokoa kuin desktopissa, ei 11 px */
+/* Mobiilin "On this page" -valitsin: all:unset poistaa myös yhteisen fokusviivan, joten se palautetaan (UI-audit 8.12.2026). */
+/* Huolto-otsikko "Spare parts and service." (päätös 228) jäisi 390 px:ssä orvoksi, joten rivit tasataan. */
 /* ===== Avoin-pohja loppuu ===== */
 
 
@@ -2787,6 +2799,8 @@
 /* Nimiö 11 px: DS:n 12 px:n cap ei mahdu kolmeen sarakkeeseen 390 px:ssä (MAX. BATCH, KG 110 px, sarake 108 px) ja rivittyisi. Päätös Ollilla. */
 /* 3D-kuvan selitteet mobiilissa kuvan alle pinottuina (Mixers) */
 /* 3D-leikkauskuvan numerot (WWTP) mobiilissa samaa cap-kokoa kuin desktopissa, ei 11 px */
+/* Mobiilin "On this page" -valitsin: all:unset poistaa myös yhteisen fokusviivan, joten se palautetaan (UI-audit 8.12.2026). */
+/* Huolto-otsikko "Spare parts and service." (päätös 228) jäisi 390 px:ssä orvoksi, joten rivit tasataan. */
 /* ===== Avoin-pohja loppuu ===== */
 
 
