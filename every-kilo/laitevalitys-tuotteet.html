@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <title>Laitev&auml;litys &middot; Tuotteet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400..800&amp;display=swap">
 <style>
@@ -525,6 +526,15 @@
 .fm .ctop h1 { font-size:var(--h2s); }
 .fm .ctop p { margin-top:14px; color:var(--ink2); }
 .fm .cmain { display:grid; grid-template-columns:272px minmax(0,1fr); gap:32px; align-items:start; }
+/* Rajaa-nappi on vain kapealla näytöllä; desktopissa se vei ruudukon ensimmäisen solun (UI-audit 8.12.2026) */
+.fm .crail-toggle { display:none; }
+/* Hakukentän fokus näkyy kuten muissa kontrolleissa (UI-audit 8.12.2026) */
+.fm .csearch:focus-within { outline:2px solid var(--dark); outline-offset:3px; }
+/* Kosketusalue vähintään 44 px kapealla näytöllä ilman asettelun muutosta (UI-audit 8.12.2026) */
+@media (max-width: 860px) {
+  .fm .fb2 ul li > a, .fm .stepper button { position:relative; }
+  .fm .fb2 ul li > a::after, .fm .stepper button::after { content:""; position:absolute; left:50%; top:50%; width:max(100%,44px); height:max(100%,44px); transform:translate(-50%,-50%); }
+}
 .fm .crail > div { background:#fff; border:1px solid var(--line); border-radius:var(--r-card); padding:22px 24px; }
 .fm .crail > div + div { margin-top:16px; }
 .fm .crail h3 { font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); margin-bottom:14px; }
@@ -854,7 +864,7 @@
 .fm .lnav .wb em { white-space:nowrap; }
 .fm .lnav ul { display:none; }
 .fm .lnav .wb em { font-size:13px; padding-left:10px; }
-muuten logo ja kori valuvat pari pikselia yli. Proto 23.11. */
+/* Kapealla naytolla palkin osien on annettava kutistua, muuten logo ja kori valuvat pari pikselia yli. Proto 23.11. */
 .fm .lnav .wb { min-width:0; }
 .fm .lnav .tel { min-width:0; gap:10px; }
 .fm .lnav .btn.cart { padding-left:14px; padding-right:14px; gap:7px; }
@@ -994,6 +1004,8 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => { if (e.target.id === 'q') { S.haku = e.target.value; S.raja = SIVU; S.focus = true; piirra(); } });
 piirra();
+/* Alle 390 px:n näytöllä 390 px:n asettelu skaalataan mahtumaan, kuten muilla proto-sivuilla (UI-audit 8.12.2026) */
+(function(){ var fm=document.getElementById('app'); function fit(){ var w=document.documentElement.clientWidth; fm.style.zoom = w<390 ? String(w/390) : ''; } addEventListener('resize', fit); fit(); })();
 </script>
 <!--fmc:start-->
 <style>

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <title>BinStacker | Finmatec</title>
 <meta name="description" content="Finmatec BinStacker prototype, generated from the Claude Design canvas. Genero, 17.11.2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1666,6 +1667,10 @@ body{overflow-x:hidden}
 .fm.nopin .railwrap{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .fm.nopin .railwrap::-webkit-scrollbar{display:none}
 .fm.nopin .track > .st{scroll-snap-align:center}
+/* Mobiilin kosketusalue vähintään 44 px (UI-audit 8.12.2026). Pieni linkki tai nappi saa näkymättömän osuma-alueen,
+   joka on vähintään 44 x 44 px; asettelu ja ulkoasu eivät muutu, joten canvas ja proto näyttävät samalta. */
+.fm.m .fb2 ul li > a,.fm.m nav.nav > a,.fm.m nav.crumb a,.fm.m .links a,.fm.m .ln a,.fm.m .callnow a,.fm.m a.dlk,.fm.m label.opt-in,.fm.m .stepper button{position:relative}
+.fm.m .fb2 ul li > a::after,.fm.m nav.nav > a::after,.fm.m nav.crumb a::after,.fm.m .links a::after,.fm.m .ln a::after,.fm.m .callnow a::after,.fm.m a.dlk::after,.fm.m label.opt-in::after,.fm.m .stepper button::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
 </style>
 </head>
 <body>
