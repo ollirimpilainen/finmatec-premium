@@ -442,7 +442,7 @@
 /* From the Mixers page: product hero, breadcrumb, numbered steps, light link row */
 .phero { position:relative; background:var(--paper); padding:22px 56px 0; }
 .phero .nav { position:relative; top:0; left:0; right:0; }
-.ph-grid { display:grid; grid-template-columns:minmax(0,1fr) 600px; gap:64px; align-items:center; padding:56px 16px var(--sec); }
+.ph-grid { display:grid; grid-template-columns:minmax(0,1fr) 560px; gap:56px; align-items:center; padding:56px 16px var(--sec); }
 .crumb { display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:var(--small); color:var(--mute); }
 .crumb a { color:var(--ink2); border-bottom:1px solid var(--line); }
 .crumb [aria-current] { color:var(--ink); font-weight:600; }
@@ -541,6 +541,7 @@
 .ph-keys b { display:block; font-family:var(--fd); font-weight:700; font-size:var(--h2s); line-height:.95; letter-spacing:-0.015em; color:var(--dark); white-space:nowrap; }
 .ph-keys b small { font-size:var(--h4); letter-spacing:0; }
 .ph-keys .mono { display:block; margin-top:12px; color:var(--ink2); }
+.fm:not(.m) .ph-keys .mono { white-space:nowrap; }
 
 /* Anchor bar (Mixers .anc) */
 .anc { position:sticky; top:0; z-index:3; display:flex; align-items:center; justify-content:space-between; gap:24px; height:80px; padding:0 var(--gut); background:rgba(255,255,255,.94); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
@@ -748,6 +749,7 @@
 /* ===== Mobile 390 ===== */
 
 /* From the Mixers page: product hero, breadcrumb, numbered steps, light link row */
+.ph-grid { display:grid; grid-template-columns:minmax(0,1fr) 600px; gap:64px; align-items:center; padding:56px 16px var(--sec); }
 /* ===== Service & Spare Parts (17.11.2026): page additions on the homepage system. Tokens and components from shared CSS. ===== */
 /* Section head shared by these pages */
 /* Maintenance & support: photo + open hairline grid */
@@ -1692,9 +1694,19 @@ body{overflow-x:hidden}
   </section>
 
   <!-- 2 Anchor bar (Mixers .anc) -->
-  <nav class="anc" aria-label="On this page"><ul><li><a class="chip on" aria-current="true" href="#levels">Automation levels</a></li><li><a class="chip" href="#why">Why automate</a></li><li><a class="chip" href="#hall">Your hall</a></li><li><a class="chip" href="#flow">How it works</a></li><li><a class="chip" href="#specs">Specs</a></li><li><a class="chip" href="#downloads">Downloads</a></li><li><a class="chip" href="#contact">Contact</a></li></ul><a class="btn pri qk s" href="#contact">Request a quote <i><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></nav>
+  <nav class="anc" aria-label="On this page"><ul><li><a class="chip on" aria-current="true" href="#why">Why automate</a></li><li><a class="chip" href="#levels">Automation levels</a></li><li><a class="chip" href="#hall">Your hall</a></li><li><a class="chip" href="#flow">How it works</a></li><li><a class="chip" href="#specs">Specs</a></li><li><a class="chip" href="#downloads">Downloads</a></li><li><a class="chip" href="#contact">Contact</a></li></ul><a class="btn pri qk s" href="#contact">Request a quote <i><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></nav>
 
-  <!-- 3 The right level of automation (main comparison; Mixers .sp panel, three .sp-s columns). Only what the brochures state:
+  <!-- 3 Why automate (homepage .kg). No payback time (decision 152): savings named without a number. -->
+  <section class="kg" id="why">
+    <div class="kg-num">40<small>kg</small></div>
+    <div>
+      <span class="eyebrow">Why automate</span>
+      <h2 class="s">Take the heaviest job off the floor.</h2>
+      <p class="lead">Slippery frozen blocks of up to 40 kg, lifted by hand, freezer after freezer. Automating the handling cuts the risk of work-related accidents, needs fewer people at the heaviest stations, means fewer sick leaves and adds capacity, as far as it pays off for your volumes.</p>
+    </div>
+  </section>
+
+  <!-- 4 The right level of automation (main comparison; Mixers .sp panel, three .sp-s columns). Only what the brochures state:
        no empty cells (open questions 31 and 51). -->
   <section class="sx" id="levels">
     <div class="sx-head">
@@ -1710,16 +1722,6 @@ body{overflow-x:hidden}
           <div class="sp-acts"><a class="btn pri qk s" href="#contact?topic=budget&amp;product=Fully%20automatic%20stacking">Get a budget quote <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a><a class="dlk" href="#downloads">Plate Freezing Process Automation (PDF) <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"></path></svg></a></div></div>
     </div></div>
     <p class="fn">Stacking can also be done by a robot that picks the blocks from the table and stacks them on the pallet.</p>
-  </section>
-
-  <!-- 4 Why automate (homepage .kg). No payback time (decision 152): savings named without a number. -->
-  <section class="kg" id="why">
-    <div class="kg-num">40<small>kg</small></div>
-    <div>
-      <span class="eyebrow">Why automate</span>
-      <h2 class="s">Take the heaviest job off the floor.</h2>
-      <p class="lead">Slippery frozen blocks of up to 40 kg, lifted by hand, freezer after freezer. Automating the handling cuts the risk of work-related accidents, needs fewer people at the heaviest stations, means fewer sick leaves and adds capacity, as far as it pays off for your volumes.</p>
-    </div>
   </section>
 
   <!-- 5 Existing freezers and your hall (homepage .exist, drawing with plate freezers and palletiser; workshop B1, decisions 133 and 145) -->
@@ -1915,9 +1917,19 @@ body{overflow-x:hidden}
   </section>
 
   <!-- 2 Anchors (mobile, WWTP .wanch) -->
-  <div class="wanch"><a class="chip" href="#levels">Automation levels</a><a class="chip" href="#why">Why automate</a><a class="chip" href="#hall">Your hall</a><a class="chip" href="#flow">How it works</a><a class="chip" href="#specs">Specs</a><a class="chip" href="#contact">Contact</a></div>
+  <div class="wanch"><a class="chip" href="#why">Why automate</a><a class="chip" href="#levels">Automation levels</a><a class="chip" href="#hall">Your hall</a><a class="chip" href="#flow">How it works</a><a class="chip" href="#specs">Specs</a><a class="chip" href="#contact">Contact</a></div>
 
-  <!-- 3 The right level of automation (main comparison; Mixers .sp panel, three .sp-s columns). Only what the brochures state:
+  <!-- 3 Why automate (homepage .kg). No payback time (decision 152): savings named without a number. -->
+  <section class="kg" id="why">
+    <div class="kg-num">40<small>kg</small></div>
+    <div>
+      <span class="eyebrow">Why automate</span>
+      <h2 class="s">Take the heaviest job off the floor.</h2>
+      <p class="lead">Slippery frozen blocks of up to 40 kg, lifted by hand, freezer after freezer. Automating the handling cuts the risk of work-related accidents, needs fewer people at the heaviest stations, means fewer sick leaves and adds capacity, as far as it pays off for your volumes.</p>
+    </div>
+  </section>
+
+  <!-- 4 The right level of automation (main comparison; Mixers .sp panel, three .sp-s columns). Only what the brochures state:
        no empty cells (open questions 31 and 51). -->
   <section class="sx" id="levels">
     <div class="sx-head">
@@ -1933,16 +1945,6 @@ body{overflow-x:hidden}
           <div class="sp-acts"><a class="btn pri qk s" href="#contact?topic=budget&amp;product=Fully%20automatic%20stacking">Get a budget quote <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a><a class="dlk" href="#downloads">Plate Freezing Process Automation (PDF) <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"></path></svg></a></div></div>
     </div></div>
     <p class="fn">Stacking can also be done by a robot that picks the blocks from the table and stacks them on the pallet.</p>
-  </section>
-
-  <!-- 4 Why automate (homepage .kg). No payback time (decision 152): savings named without a number. -->
-  <section class="kg" id="why">
-    <div class="kg-num">40<small>kg</small></div>
-    <div>
-      <span class="eyebrow">Why automate</span>
-      <h2 class="s">Take the heaviest job off the floor.</h2>
-      <p class="lead">Slippery frozen blocks of up to 40 kg, lifted by hand, freezer after freezer. Automating the handling cuts the risk of work-related accidents, needs fewer people at the heaviest stations, means fewer sick leaves and adds capacity, as far as it pays off for your volumes.</p>
-    </div>
   </section>
 
 
