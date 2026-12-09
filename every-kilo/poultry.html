@@ -15,7 +15,7 @@
 /* Tokens: colour, type, radius, surface, rhythm. Mobile overrides at the bottom. */
 .fm { --ink:#0D0E2B; --ink2:#3A3C5C; --mute:#5F617E; --line:#D9DBE8; --soft:#ECEEF7; --paper:#F5F6FB; --dark:#2415BA; --acc:#03FF6B; --deep:#0D0E2B;
   --fd:'Exo 2',sans-serif; --fb:'Exo 2',sans-serif; --fl:'Exo 2',sans-serif; --ease:cubic-bezier(.32,.72,0,1);
-  --disp:84px; --h1:64px; --h2:56px; --h2s:44px; --h3:30px; --h4:24px; --lead:18px; --body:16px; --small:14px; --cap:12px;
+  --disp:84px; --h1:64px; --h2:56px; --h2s:44px; --h3:30px; --h4:24px; --card:22px; --lead:18px; --body:16px; --small:14px; --cap:12px;
   --r-card:28px; --r-card-in:22px; --r-panel:36px; --r-panel-in:28px; --r-row:22px;
   --tray:rgba(36,21,186,.06); --tray-ring:inset 0 0 0 1px rgba(36,21,186,.10); --halo:0 0 0 6px rgba(36,21,186,.06), 0 0 0 7px rgba(36,21,186,.08);
   --sec:80px; --gut:72px;
@@ -147,7 +147,7 @@
 
 /* Material flow */
 .flow { padding:var(--sec) 0; background:var(--paper); }
-.flow-head { display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:48px; padding:0 var(--gut); align-items:center; }
+.flow-head { display:grid; grid-template-columns:minmax(0,1fr) 440px; gap:56px; padding:0 var(--gut); align-items:end; }
 .railwrap { margin-top:52px; overflow:hidden; }
 .track { position:relative; display:flex; width:max-content; gap:20px; padding:0 var(--gut); animation:railpan 30s cubic-bezier(.65,0,.35,1) infinite alternate; }
 @keyframes railpan { 0%, 14% { transform:translateX(0); } 86%, 100% { transform:translateX(calc(1440px - 100%)); } }
@@ -227,7 +227,7 @@
 .w2-c h3 { white-space:nowrap; }
 .w2-c p { max-width:340px; }
 .w2-cert { margin-top:28px; padding:24px 36px; background:#fff; display:flex; justify-content:space-between; align-items:center; gap:32px; }
-.wv .wc b { display:block; font-family:var(--fd); font-weight:700; font-size:20px; color:var(--dark); }
+.wv .wc b { display:block; font-family:var(--fd); font-weight:700; font-size:var(--card); color:var(--dark); }
 .wv .wc span { font-size:15px; color:var(--ink2); }
 
 /* 80 %: existing factories, floor plan */
@@ -243,7 +243,7 @@
 /* drop zone in one row (icon left, text right) so the 80 % section fits one screen (Olli 17.11.) */
 .fpz-drop { border-radius:var(--r-panel-in); border:1.5px dashed rgba(36,21,186,.32); background:rgba(36,21,186,.03); padding:18px 22px; display:grid; grid-template-columns:52px 1fr; column-gap:18px; row-gap:2px; align-items:center; text-align:left; }
 .fpz-ic { width:52px; height:52px; border-radius:50%; background:var(--dark); color:#fff; display:grid; place-items:center; grid-row:span 2; }
-.fpz-drop b { font-family:var(--fd); font-weight:700; font-size:20px; color:var(--ink); align-self:end; }
+.fpz-drop b { font-family:var(--fd); font-weight:700; font-size:var(--card); color:var(--ink); align-self:end; }
 .fpz-drop span { font-size:var(--small); color:var(--ink2); align-self:start; }
 /* the title and hint may come wrapped in one span (Spare Parts): stack them next to the icon */
 .fpz-drop > span:not(.fpz-ic) { grid-row:span 2; display:flex; flex-direction:column; gap:2px; align-self:center; }
@@ -338,7 +338,7 @@
 .fb2 .word svg { display:block; width:100%; height:auto; fill:var(--dark); }
 
 /* ===== Mobile 390 ===== */
-.fm.m { --disp:52px; --h1:32px; --h2:32px; --h2s:28px; --h3:24px; --h4:21px; --lead:16px; --body:15px; --sec:56px; --gut:20px; --r-panel:28px; --r-panel-in:22px; --r-row:18px; width:390px; font-size:16px; }
+.fm.m { --disp:52px; --h1:32px; --h2:32px; --h2s:28px; --h3:24px; --h4:21px; --card:18px; --lead:16px; --body:15px; --sec:56px; --gut:20px; --r-panel:28px; --r-panel-in:22px; --r-row:18px; width:390px; font-size:16px; }
 .fm.m .btn:not(.mq) { width:100%; justify-content:space-between; }
 .fm.m .btn.ghost { justify-content:center; }
 .fm.m .chip { height:44px; }
@@ -369,11 +369,11 @@
 .fm.m .rw-ar svg { width:24px; height:24px; }
 .fm.m .rw-t b { font-size:24px; white-space:normal; }
 .fm.m .rw-num { font-size:52px; }
-.fm.m .rw-n .rw-t b { font-size:20px; }
+.fm.m .rw-n .rw-t b { font-size:var(--h4); }
 .fm.m .rw small { margin-bottom:6px; }
 .fm.m .logos { margin-top:36px; }
 .fm.m .logos .ltrack div { width:150px; height:80px; padding:16px 20px; }
-.fm.m .flow-head { grid-template-columns:1fr; gap:16px; }
+.fm.m .flow-head { grid-template-columns:1fr; gap:24px; }
 .fm.m .railwrap { margin-top:32px; }
 .fm.m .track { gap:12px; animation:railpanm 22s cubic-bezier(.65,0,.35,1) infinite alternate; }
 @keyframes railpanm { 0%, 12% { transform:translateX(0); } 88%, 100% { transform:translateX(calc(390px - 100%)); } }
@@ -388,7 +388,7 @@
 .fm.m .seg span { font-size:13px; line-height:1.15; padding:0 6px; min-height:48px; display:grid; place-items:center; border-radius:18px; }
 .fm.m .level { margin-top:28px; }
 .fm.m .level div b { font-size:var(--small); }
-.fm.m .level div small { font-size:11px; }
+.fm.m .level div small { font-size:var(--cap); letter-spacing:.06em; }
 .fm.m .pf .ctas { flex-direction:column; align-items:stretch; gap:10px; }
 .fm.m .bezel .in { min-height:300px; }
 .fm.m .w2-wrap { margin-top:28px; grid-template-columns:1fr; gap:20px; }
@@ -421,7 +421,7 @@
 .fm.m .sheet .top { flex-direction:column; align-items:flex-start; gap:6px; }
 .fm.m .sheet .top b { font-size:20px; }
 .fm.m .sheet table { table-layout:fixed; }
-.fm.m .sheet td:first-child { width:42%; letter-spacing:.04em; font-size:11px; line-height:1.35; word-break:break-word; }
+.fm.m .sheet td:first-child { width:42%; letter-spacing:.04em; font-size:var(--cap); line-height:1.35; word-break:break-word; }
 .fm.m .sheet .dl { flex-wrap:wrap; }
 .fm.m .cb { grid-template-columns:1fr; gap:32px; }
 .fm.m .cb .ppl { margin-top:28px; gap:12px; }
@@ -461,8 +461,8 @@
 .l3d img { display:block; width:100%; height:auto; }
 .l3d .l3d-tag { position:absolute; top:24px; right:var(--gut); display:inline-flex; align-items:center; gap:10px; height:36px; padding:0 16px; border-radius:999px; background:var(--deep); color:#fff; font-size:13px; font-weight:600; }
 .l3d .l3d-tag i { width:8px; height:8px; border-radius:50%; background:var(--acc); }
-.case-head { display:grid; grid-template-columns:minmax(0,1fr) 440px; gap:48px; align-items:end; margin-bottom:48px; }
-.case-head h2 { margin-top:18px; }
+.case-head { display:grid; grid-template-columns:minmax(0,1fr) 440px; gap:56px; align-items:end; margin-bottom:48px; }
+.case-head h2 { margin-top:22px; }
 .case-head .lead { display:grid; gap:14px; justify-items:start; }
 .c-quote blockquote.ph { color:rgba(255,255,255,.72); }
 .case-facts { margin-top:40px; display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); }
@@ -482,7 +482,7 @@
 .eqs .eq-tabs { margin-top:34px; display:grid; gap:4px; padding:5px; border-radius:var(--r-row); background:var(--paper); box-shadow:inset 0 0 0 1px var(--line); max-width:520px; }
 .eqs .eq-tab { position:relative; display:flex; align-items:center; min-height:72px; padding:12px 22px; border-radius:calc(var(--r-row) - 4px); cursor:pointer; transition:background .3s var(--ease); }
 .eqs .eq-tab input { position:absolute; opacity:0; pointer-events:none; }
-.eqs .eq-tab b { display:block; font-family:var(--fd); font-size:20px; font-weight:700; letter-spacing:-0.005em; line-height:1.2; color:var(--ink); }
+.eqs .eq-tab b { display:block; font-family:var(--fd); font-size:var(--card); font-weight:700; letter-spacing:-0.005em; line-height:1.2; color:var(--ink); }
 .eqs .eq-tab small { display:block; margin-top:3px; font-size:var(--small); color:var(--mute); }
 .eqs .eq-tab:hover { background:rgba(36,21,186,.06); }
 .eqs .eq-tab:has(input:checked) { background:var(--dark); }
@@ -509,7 +509,7 @@
 .fm.m .eqs .eq-txt > .btn { order:3; margin-top:28px; }
 .fm.m .eqs .eq-tabs { margin-top:24px; }
 .fm.m .eqs .eq-tab { min-height:64px; padding:10px 16px; }
-.fm.m .eqs .eq-tab b { font-size:17px; }
+
 .fm.m .eqs .eq-tab small { font-size:13px; }
 .fm.m .eqs .eq-note { flex-direction:column; align-items:flex-start; gap:10px; }
 .fm.m .rw-ph { width:56px; height:56px; }
@@ -519,7 +519,7 @@
 .fm.m .logos.fixed .ltrack div:nth-child(even) { border-left:1px solid var(--line); }
 .fm.m .logos.fixed .ltrack div:nth-child(-n+2) { border-bottom:1px solid var(--line); }
 .fm.m .l3d .l3d-tag { top:auto; bottom:16px; left:var(--gut); right:var(--gut); height:auto; padding:10px 14px; font-size:12px; line-height:1.3; }
-.fm.m .case-head { grid-template-columns:1fr; gap:16px; margin-bottom:28px; }
+.fm.m .case-head { grid-template-columns:1fr; gap:24px; margin-bottom:28px; }
 .fm.m .case-facts { grid-template-columns:1fr 1fr; margin-top:24px; }
 .fm.m .case-facts > div { padding:18px 12px 18px 0; border-bottom:1px solid var(--line); }
 .fm.m .case-facts > div + div { padding-left:0; border-left:0; }
@@ -547,7 +547,7 @@
 /* Tokens: colour, type, radius, surface, rhythm. Mobile overrides at the bottom. */
 .fm { --ink:#0D0E2B; --ink2:#3A3C5C; --mute:#5F617E; --line:#D9DBE8; --soft:#ECEEF7; --paper:#F5F6FB; --dark:#2415BA; --acc:#03FF6B; --deep:#0D0E2B;
   --fd:'Exo 2',sans-serif; --fb:'Exo 2',sans-serif; --fl:'Exo 2',sans-serif; --ease:cubic-bezier(.32,.72,0,1);
-  --disp:84px; --h1:64px; --h2:56px; --h2s:44px; --h3:30px; --h4:24px; --lead:18px; --body:16px; --small:14px; --cap:12px;
+  --disp:84px; --h1:64px; --h2:56px; --h2s:44px; --h3:30px; --h4:24px; --card:22px; --lead:18px; --body:16px; --small:14px; --cap:12px;
   --r-card:28px; --r-card-in:22px; --r-panel:36px; --r-panel-in:28px; --r-row:22px;
   --tray:rgba(36,21,186,.06); --tray-ring:inset 0 0 0 1px rgba(36,21,186,.10); --halo:0 0 0 6px rgba(36,21,186,.06), 0 0 0 7px rgba(36,21,186,.08);
   --sec:80px; --gut:72px;
@@ -610,6 +610,7 @@
 /* ===== Pet Food page additions (ui/work/scripts/petfood_page.py, 16.11.2026). Base above = live homepage stylesheet. ===== */
 /* homepage gains grid is 12 columns with four gains (span 3); here three raw materials, so span 4 like the numbers */
 /* Pet Food page: mobile */
+
 
 /* ===== Industry pages Meat and Poultry (ui/work/industry/scripts/industry_page.py, 19.11.2026). Above: homepage stylesheet + Pet Food page additions. ===== */
 /* flow stations with a line rendering on white: show the whole machine, not a crop */
@@ -633,7 +634,7 @@
 /* Tokens: colour, type, radius, surface, rhythm. Mobile overrides at the bottom. */
 .fm { --ink:#0D0E2B; --ink2:#3A3C5C; --mute:#5F617E; --line:#D9DBE8; --soft:#ECEEF7; --paper:#F5F6FB; --dark:#2415BA; --acc:#03FF6B; --deep:#0D0E2B;
   --fd:'Exo 2',sans-serif; --fb:'Exo 2',sans-serif; --fl:'Exo 2',sans-serif; --ease:cubic-bezier(.32,.72,0,1);
-  --disp:84px; --h1:64px; --h2:56px; --h2s:44px; --h3:30px; --h4:24px; --lead:18px; --body:16px; --small:14px; --cap:12px;
+  --disp:84px; --h1:64px; --h2:56px; --h2s:44px; --h3:30px; --h4:24px; --card:22px; --lead:18px; --body:16px; --small:14px; --cap:12px;
   --r-card:28px; --r-card-in:22px; --r-panel:36px; --r-panel-in:28px; --r-row:22px;
   --tray:rgba(36,21,186,.06); --tray-ring:inset 0 0 0 1px rgba(36,21,186,.10); --halo:0 0 0 6px rgba(36,21,186,.06), 0 0 0 7px rgba(36,21,186,.08);
   --sec:80px; --gut:72px;
@@ -765,7 +766,7 @@
 
 /* Material flow */
 .flow { padding:var(--sec) 0; background:var(--paper); }
-.flow-head { display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:48px; padding:0 var(--gut); align-items:center; }
+.flow-head { display:grid; grid-template-columns:minmax(0,1fr) 440px; gap:56px; padding:0 var(--gut); align-items:end; }
 .railwrap { margin-top:52px; overflow:hidden; }
 .track { position:relative; display:flex; width:max-content; gap:20px; padding:0 var(--gut); animation:railpan 30s cubic-bezier(.65,0,.35,1) infinite alternate; }
 @keyframes railpan { 0%, 14% { transform:translateX(0); } 86%, 100% { transform:translateX(calc(1440px - 100%)); } }
@@ -845,7 +846,7 @@
 .w2-c h3 { white-space:nowrap; }
 .w2-c p { max-width:340px; }
 .w2-cert { margin-top:28px; padding:24px 36px; background:#fff; display:flex; justify-content:space-between; align-items:center; gap:32px; }
-.wv .wc b { display:block; font-family:var(--fd); font-weight:700; font-size:20px; color:var(--dark); }
+.wv .wc b { display:block; font-family:var(--fd); font-weight:700; font-size:var(--card); color:var(--dark); }
 .wv .wc span { font-size:15px; color:var(--ink2); }
 
 /* 80 %: existing factories, floor plan */
@@ -861,7 +862,7 @@
 /* drop zone in one row (icon left, text right) so the 80 % section fits one screen (Olli 17.11.) */
 .fpz-drop { border-radius:var(--r-panel-in); border:1.5px dashed rgba(36,21,186,.32); background:rgba(36,21,186,.03); padding:18px 22px; display:grid; grid-template-columns:52px 1fr; column-gap:18px; row-gap:2px; align-items:center; text-align:left; }
 .fpz-ic { width:52px; height:52px; border-radius:50%; background:var(--dark); color:#fff; display:grid; place-items:center; grid-row:span 2; }
-.fpz-drop b { font-family:var(--fd); font-weight:700; font-size:20px; color:var(--ink); align-self:end; }
+.fpz-drop b { font-family:var(--fd); font-weight:700; font-size:var(--card); color:var(--ink); align-self:end; }
 .fpz-drop span { font-size:var(--small); color:var(--ink2); align-self:start; }
 /* the title and hint may come wrapped in one span (Spare Parts): stack them next to the icon */
 .fpz-drop > span:not(.fpz-ic) { grid-row:span 2; display:flex; flex-direction:column; gap:2px; align-self:center; }
@@ -956,7 +957,7 @@
 .fb2 .word svg { display:block; width:100%; height:auto; fill:var(--dark); }
 
 /* ===== Mobile 390 ===== */
-.fm.m { --disp:52px; --h1:32px; --h2:32px; --h2s:28px; --h3:24px; --h4:21px; --lead:16px; --body:15px; --sec:56px; --gut:20px; --r-panel:28px; --r-panel-in:22px; --r-row:18px; width:390px; font-size:16px; }
+.fm.m { --disp:52px; --h1:32px; --h2:32px; --h2s:28px; --h3:24px; --h4:21px; --card:18px; --lead:16px; --body:15px; --sec:56px; --gut:20px; --r-panel:28px; --r-panel-in:22px; --r-row:18px; width:390px; font-size:16px; }
 .fm.m .btn:not(.mq) { width:100%; justify-content:space-between; }
 .fm.m .btn.ghost { justify-content:center; }
 .fm.m .chip { height:44px; }
@@ -987,11 +988,11 @@
 .fm.m .rw-ar svg { width:24px; height:24px; }
 .fm.m .rw-t b { font-size:24px; white-space:normal; }
 .fm.m .rw-num { font-size:52px; }
-.fm.m .rw-n .rw-t b { font-size:20px; }
+.fm.m .rw-n .rw-t b { font-size:var(--h4); }
 .fm.m .rw small { margin-bottom:6px; }
 .fm.m .logos { margin-top:36px; }
 .fm.m .logos .ltrack div { width:150px; height:80px; padding:16px 20px; }
-.fm.m .flow-head { grid-template-columns:1fr; gap:16px; }
+.fm.m .flow-head { grid-template-columns:1fr; gap:24px; }
 .fm.m .railwrap { margin-top:32px; }
 .fm.m .track { gap:12px; animation:railpanm 22s cubic-bezier(.65,0,.35,1) infinite alternate; }
 @keyframes railpanm { 0%, 12% { transform:translateX(0); } 88%, 100% { transform:translateX(calc(390px - 100%)); } }
@@ -1006,7 +1007,7 @@
 .fm.m .seg span { font-size:13px; line-height:1.15; padding:0 6px; min-height:48px; display:grid; place-items:center; border-radius:18px; }
 .fm.m .level { margin-top:28px; }
 .fm.m .level div b { font-size:var(--small); }
-.fm.m .level div small { font-size:11px; }
+.fm.m .level div small { font-size:var(--cap); letter-spacing:.06em; }
 .fm.m .pf .ctas { flex-direction:column; align-items:stretch; gap:10px; }
 .fm.m .bezel .in { min-height:300px; }
 .fm.m .w2-wrap { margin-top:28px; grid-template-columns:1fr; gap:20px; }
@@ -1039,7 +1040,7 @@
 .fm.m .sheet .top { flex-direction:column; align-items:flex-start; gap:6px; }
 .fm.m .sheet .top b { font-size:20px; }
 .fm.m .sheet table { table-layout:fixed; }
-.fm.m .sheet td:first-child { width:42%; letter-spacing:.04em; font-size:11px; line-height:1.35; word-break:break-word; }
+.fm.m .sheet td:first-child { width:42%; letter-spacing:.04em; font-size:var(--cap); line-height:1.35; word-break:break-word; }
 .fm.m .sheet .dl { flex-wrap:wrap; }
 .fm.m .cb { grid-template-columns:1fr; gap:32px; }
 .fm.m .cb .ppl { margin-top:28px; gap:12px; }
@@ -1079,8 +1080,8 @@
 .l3d img { display:block; width:100%; height:auto; }
 .l3d .l3d-tag { position:absolute; top:24px; right:var(--gut); display:inline-flex; align-items:center; gap:10px; height:36px; padding:0 16px; border-radius:999px; background:var(--deep); color:#fff; font-size:13px; font-weight:600; }
 .l3d .l3d-tag i { width:8px; height:8px; border-radius:50%; background:var(--acc); }
-.case-head { display:grid; grid-template-columns:minmax(0,1fr) 440px; gap:48px; align-items:end; margin-bottom:48px; }
-.case-head h2 { margin-top:18px; }
+.case-head { display:grid; grid-template-columns:minmax(0,1fr) 440px; gap:56px; align-items:end; margin-bottom:48px; }
+.case-head h2 { margin-top:22px; }
 .case-head .lead { display:grid; gap:14px; justify-items:start; }
 .c-quote blockquote.ph { color:rgba(255,255,255,.72); }
 .case-facts { margin-top:40px; display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); }
@@ -1100,7 +1101,7 @@
 .eqs .eq-tabs { margin-top:34px; display:grid; gap:4px; padding:5px; border-radius:var(--r-row); background:var(--paper); box-shadow:inset 0 0 0 1px var(--line); max-width:520px; }
 .eqs .eq-tab { position:relative; display:flex; align-items:center; min-height:72px; padding:12px 22px; border-radius:calc(var(--r-row) - 4px); cursor:pointer; transition:background .3s var(--ease); }
 .eqs .eq-tab input { position:absolute; opacity:0; pointer-events:none; }
-.eqs .eq-tab b { display:block; font-family:var(--fd); font-size:20px; font-weight:700; letter-spacing:-0.005em; line-height:1.2; color:var(--ink); }
+.eqs .eq-tab b { display:block; font-family:var(--fd); font-size:var(--card); font-weight:700; letter-spacing:-0.005em; line-height:1.2; color:var(--ink); }
 .eqs .eq-tab small { display:block; margin-top:3px; font-size:var(--small); color:var(--mute); }
 .eqs .eq-tab:hover { background:rgba(36,21,186,.06); }
 .eqs .eq-tab:has(input:checked) { background:var(--dark); }
@@ -1127,7 +1128,7 @@
 .fm.m .eqs .eq-txt > .btn { order:3; margin-top:28px; }
 .fm.m .eqs .eq-tabs { margin-top:24px; }
 .fm.m .eqs .eq-tab { min-height:64px; padding:10px 16px; }
-.fm.m .eqs .eq-tab b { font-size:17px; }
+
 .fm.m .eqs .eq-tab small { font-size:13px; }
 .fm.m .eqs .eq-note { flex-direction:column; align-items:flex-start; gap:10px; }
 .fm.m .rw-ph { width:56px; height:56px; }
@@ -1137,7 +1138,7 @@
 .fm.m .logos.fixed .ltrack div:nth-child(even) { border-left:1px solid var(--line); }
 .fm.m .logos.fixed .ltrack div:nth-child(-n+2) { border-bottom:1px solid var(--line); }
 .fm.m .l3d .l3d-tag { top:auto; bottom:16px; left:var(--gut); right:var(--gut); height:auto; padding:10px 14px; font-size:12px; line-height:1.3; }
-.fm.m .case-head { grid-template-columns:1fr; gap:16px; margin-bottom:28px; }
+.fm.m .case-head { grid-template-columns:1fr; gap:24px; margin-bottom:28px; }
 .fm.m .case-facts { grid-template-columns:1fr 1fr; margin-top:24px; }
 .fm.m .case-facts > div { padding:18px 12px 18px 0; border-bottom:1px solid var(--line); }
 .fm.m .case-facts > div + div { padding-left:0; border-left:0; }
@@ -1165,7 +1166,7 @@
 /* Tokens: colour, type, radius, surface, rhythm. Mobile overrides at the bottom. */
 .fm { --ink:#0D0E2B; --ink2:#3A3C5C; --mute:#5F617E; --line:#D9DBE8; --soft:#ECEEF7; --paper:#F5F6FB; --dark:#2415BA; --acc:#03FF6B; --deep:#0D0E2B;
   --fd:'Exo 2',sans-serif; --fb:'Exo 2',sans-serif; --fl:'Exo 2',sans-serif; --ease:cubic-bezier(.32,.72,0,1);
-  --disp:84px; --h1:64px; --h2:56px; --h2s:44px; --h3:30px; --h4:24px; --lead:18px; --body:16px; --small:14px; --cap:12px;
+  --disp:84px; --h1:64px; --h2:56px; --h2s:44px; --h3:30px; --h4:24px; --card:22px; --lead:18px; --body:16px; --small:14px; --cap:12px;
   --r-card:28px; --r-card-in:22px; --r-panel:36px; --r-panel-in:28px; --r-row:22px;
   --tray:rgba(36,21,186,.06); --tray-ring:inset 0 0 0 1px rgba(36,21,186,.10); --halo:0 0 0 6px rgba(36,21,186,.06), 0 0 0 7px rgba(36,21,186,.08);
   --sec:80px; --gut:72px;
@@ -1228,6 +1229,7 @@
 /* ===== Pet Food page additions (ui/work/scripts/petfood_page.py, 16.11.2026). Base above = live homepage stylesheet. ===== */
 /* homepage gains grid is 12 columns with four gains (span 3); here three raw materials, so span 4 like the numbers */
 /* Pet Food page: mobile */
+
 
 /* ===== Industry pages Meat and Poultry (ui/work/industry/scripts/industry_page.py, 19.11.2026). Above: homepage stylesheet + Pet Food page additions. ===== */
 /* flow stations with a line rendering on white: show the whole machine, not a crop */
@@ -1333,7 +1335,7 @@ body{overflow-x:hidden}
   <section class="eng eqs eqs-poultry">
     <div class="eq-txt">
       <span class="eyebrow">For engineering firms and EPCs</span>
-      <h2>Machine specs for your poultry line.</h2>
+      <h2 class="s">Machine specs for your poultry line.</h2>
       <p class="lead">Capacities, loads and utilities in plain HTML, datasheets and CAD models to download, and a named application engineer when something is unclear.</p>
       <div class="eq-tabs" role="radiogroup" aria-label="Machines"><label class="eq-tab"><input type="radio" name="eq-d" value="cmxp" checked><span><b>CMXP 3000</b><small>Closed mixer with pump</small></span></label><label class="eq-tab"><input type="radio" name="eq-d" value="cmx"><span><b>CMX 3000</b><small>Closed cooling mixer</small></span></label><label class="eq-tab"><input type="radio" name="eq-d" value="titan"><span><b>CombiBreaker Mini Titan</b><small>Crusher for frozen blocks and bones</small></span></label></div>
       <a class="btn pri" href="products.html">All products <i><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a>
@@ -1533,7 +1535,7 @@ body{overflow-x:hidden}
   <section class="eng eqs eqs-poultry">
     <div class="eq-txt">
       <span class="eyebrow">For engineering firms and EPCs</span>
-      <h2>Machine specs for your poultry line.</h2>
+      <h2 class="s">Machine specs for your poultry line.</h2>
       <p class="lead">Capacities, loads and utilities in plain HTML, datasheets and CAD models to download, and a named application engineer when something is unclear.</p>
       <div class="eq-tabs" role="radiogroup" aria-label="Machines"><label class="eq-tab"><input type="radio" name="eq-m" value="cmxp" checked><span><b>CMXP 3000</b><small>Closed mixer with pump</small></span></label><label class="eq-tab"><input type="radio" name="eq-m" value="cmx"><span><b>CMX 3000</b><small>Closed cooling mixer</small></span></label><label class="eq-tab"><input type="radio" name="eq-m" value="titan"><span><b>CombiBreaker Mini Titan</b><small>Crusher for frozen blocks and bones</small></span></label></div>
       <a class="btn pri" href="products.html">All products <i><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a>

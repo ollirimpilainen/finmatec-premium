@@ -15,7 +15,7 @@
 /* Tokens: colour, type, radius, surface, rhythm. Mobile overrides at the bottom. */
 .fm { --ink:#0D0E2B; --ink2:#3A3C5C; --mute:#5F617E; --line:#D9DBE8; --soft:#ECEEF7; --paper:#F5F6FB; --dark:#2415BA; --acc:#03FF6B; --deep:#0D0E2B;
   --fd:'Exo 2',sans-serif; --fb:'Exo 2',sans-serif; --fl:'Exo 2',sans-serif; --ease:cubic-bezier(.32,.72,0,1);
-  --disp:84px; --h1:64px; --h2:56px; --h2s:44px; --h3:30px; --h4:24px; --lead:18px; --body:16px; --small:14px; --cap:12px;
+  --disp:84px; --h1:64px; --h2:56px; --h2s:44px; --h3:30px; --h4:24px; --card:22px; --lead:18px; --body:16px; --small:14px; --cap:12px;
   --r-card:28px; --r-card-in:22px; --r-panel:36px; --r-panel-in:28px; --r-row:22px;
   --tray:rgba(36,21,186,.06); --tray-ring:inset 0 0 0 1px rgba(36,21,186,.10); --halo:0 0 0 6px rgba(36,21,186,.06), 0 0 0 7px rgba(36,21,186,.08);
   --sec:80px; --gut:72px;
@@ -147,7 +147,7 @@
 
 /* Material flow */
 .flow { padding:var(--sec) 0; background:var(--paper); }
-.flow-head { display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:48px; padding:0 var(--gut); align-items:center; }
+.flow-head { display:grid; grid-template-columns:minmax(0,1fr) 440px; gap:56px; padding:0 var(--gut); align-items:end; }
 .railwrap { margin-top:52px; overflow:hidden; }
 .track { position:relative; display:flex; width:max-content; gap:20px; padding:0 var(--gut); animation:railpan 30s cubic-bezier(.65,0,.35,1) infinite alternate; }
 @keyframes railpan { 0%, 14% { transform:translateX(0); } 86%, 100% { transform:translateX(calc(1440px - 100%)); } }
@@ -227,7 +227,7 @@
 .w2-c h3 { white-space:nowrap; }
 .w2-c p { max-width:340px; }
 .w2-cert { margin-top:28px; padding:24px 36px; background:#fff; display:flex; justify-content:space-between; align-items:center; gap:32px; }
-.wv .wc b { display:block; font-family:var(--fd); font-weight:700; font-size:20px; color:var(--dark); }
+.wv .wc b { display:block; font-family:var(--fd); font-weight:700; font-size:var(--card); color:var(--dark); }
 .wv .wc span { font-size:15px; color:var(--ink2); }
 
 /* 80 %: existing factories, floor plan */
@@ -243,7 +243,7 @@
 /* drop zone in one row (icon left, text right) so the 80 % section fits one screen (Olli 17.11.) */
 .fpz-drop { border-radius:var(--r-panel-in); border:1.5px dashed rgba(36,21,186,.32); background:rgba(36,21,186,.03); padding:18px 22px; display:grid; grid-template-columns:52px 1fr; column-gap:18px; row-gap:2px; align-items:center; text-align:left; }
 .fpz-ic { width:52px; height:52px; border-radius:50%; background:var(--dark); color:#fff; display:grid; place-items:center; grid-row:span 2; }
-.fpz-drop b { font-family:var(--fd); font-weight:700; font-size:20px; color:var(--ink); align-self:end; }
+.fpz-drop b { font-family:var(--fd); font-weight:700; font-size:var(--card); color:var(--ink); align-self:end; }
 .fpz-drop span { font-size:var(--small); color:var(--ink2); align-self:start; }
 /* the title and hint may come wrapped in one span (Spare Parts): stack them next to the icon */
 .fpz-drop > span:not(.fpz-ic) { grid-row:span 2; display:flex; flex-direction:column; gap:2px; align-self:center; }
@@ -341,7 +341,7 @@
 .fb2 .word svg { display:block; width:100%; height:auto; fill:var(--dark); }
 
 /* ===== Mobile 390 ===== */
-.fm.m { --disp:52px; --h1:32px; --h2:32px; --h2s:28px; --h3:24px; --h4:21px; --lead:16px; --body:15px; --sec:56px; --gut:20px; --r-panel:28px; --r-panel-in:22px; --r-row:18px; width:390px; font-size:16px; }
+.fm.m { --disp:52px; --h1:32px; --h2:32px; --h2s:28px; --h3:24px; --h4:21px; --card:18px; --lead:16px; --body:15px; --sec:56px; --gut:20px; --r-panel:28px; --r-panel-in:22px; --r-row:18px; width:390px; font-size:16px; }
 .fm.m .btn:not(.mq) { width:100%; justify-content:space-between; }
 .fm.m .btn.ghost { justify-content:center; }
 .fm.m .chip { height:44px; }
@@ -372,11 +372,11 @@
 .fm.m .rw-ar svg { width:24px; height:24px; }
 .fm.m .rw-t b { font-size:24px; white-space:normal; }
 .fm.m .rw-num { font-size:52px; }
-.fm.m .rw-n .rw-t b { font-size:20px; }
+.fm.m .rw-n .rw-t b { font-size:var(--h4); }
 .fm.m .rw small { margin-bottom:6px; }
 .fm.m .logos { margin-top:36px; }
 .fm.m .logos .ltrack div { width:150px; height:80px; padding:16px 20px; }
-.fm.m .flow-head { grid-template-columns:1fr; gap:16px; }
+.fm.m .flow-head { grid-template-columns:1fr; gap:24px; }
 .fm.m .railwrap { margin-top:32px; }
 .fm.m .track { gap:12px; animation:railpanm 22s cubic-bezier(.65,0,.35,1) infinite alternate; }
 @keyframes railpanm { 0%, 12% { transform:translateX(0); } 88%, 100% { transform:translateX(calc(390px - 100%)); } }
@@ -391,7 +391,7 @@
 .fm.m .seg span { font-size:13px; line-height:1.15; padding:0 6px; min-height:48px; display:grid; place-items:center; border-radius:18px; }
 .fm.m .level { margin-top:28px; }
 .fm.m .level div b { font-size:var(--small); }
-.fm.m .level div small { font-size:11px; }
+.fm.m .level div small { font-size:var(--cap); letter-spacing:.06em; }
 .fm.m .pf .ctas { flex-direction:column; align-items:stretch; gap:10px; }
 .fm.m .bezel .in { min-height:300px; }
 .fm.m .w2-wrap { margin-top:28px; grid-template-columns:1fr; gap:20px; }
@@ -424,7 +424,7 @@
 .fm.m .sheet .top { flex-direction:column; align-items:flex-start; gap:6px; }
 .fm.m .sheet .top b { font-size:20px; }
 .fm.m .sheet table { table-layout:fixed; }
-.fm.m .sheet td:first-child { width:42%; letter-spacing:.04em; font-size:11px; line-height:1.35; word-break:break-word; }
+.fm.m .sheet td:first-child { width:42%; letter-spacing:.04em; font-size:var(--cap); line-height:1.35; word-break:break-word; }
 .fm.m .sheet .dl { flex-wrap:wrap; }
 .fm.m .cb { grid-template-columns:1fr; gap:32px; }
 .fm.m .cb .ppl { margin-top:28px; gap:12px; }
@@ -461,7 +461,7 @@
 .ph-shot .tag { position:absolute; z-index:2; left:20px; bottom:20px; display:inline-flex; align-items:center; gap:8px; background:rgba(0,0,0,.5); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:#fff; border-radius:999px; padding:8px 14px; font-size:13px; }
 .fm .dlrow { display:flex; justify-content:space-between; align-items:center; gap:20px; min-height:88px; padding:16px 22px 16px 28px; border-radius:var(--r-row); background:#fff; box-shadow:inset 0 0 0 1px var(--line); transition:box-shadow .4s var(--ease); }
 .fm .dlrow:hover { box-shadow:inset 0 0 0 1.5px var(--dark); }
-.dlrow b { display:block; font-family:var(--fd); font-size:20px; font-weight:700; line-height:1.2; }
+.dlrow b { display:block; font-family:var(--fd); font-size:var(--card); font-weight:700; line-height:1.2; }
 .dlrow .mono { display:block; margin-top:6px; color:var(--mute); }
 .dlrow i { width:44px; height:44px; border-radius:50%; display:grid; place-items:center; flex:none; background:var(--dark); color:#fff; }
 .dlrow i svg { width:20px; height:20px; }
@@ -477,8 +477,8 @@
 .fm.m .ph-ctas { margin-top:28px; flex-direction:column; align-items:stretch; gap:10px; }
 .fm.m .ph-shot .in { height:320px; }
 .fm.m .dlrow { min-height:76px; padding:14px 14px 14px 20px; }
-.fm.m .dlrow b { font-size:17px; }
-.fm.m .dlrow .mono { font-size:11px; letter-spacing:.08em; }
+
+.fm.m .dlrow .mono { font-size:var(--cap); letter-spacing:.08em; }
 .fm.m .dlrow i { width:40px; height:40px; }
 /* ===== Service & Spare Parts (17.11.2026): page additions on the homepage system. Tokens and components from shared CSS. ===== */
 .fm .svhero { height:760px; }
@@ -491,9 +491,9 @@
 .svhero .media::after { background:linear-gradient(180deg, rgba(10,10,10,.55) 0%, rgba(10,10,10,.25) 28%, rgba(10,10,10,.55) 52%, rgba(10,10,10,.92) 100%); }
 /* Section head shared by these pages */
 .sx { padding:var(--sec) var(--gut); background:#fff; }
-.sx-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:72px; align-items:end; }
+.sx-head { display:grid; grid-template-columns:minmax(0,1fr) 440px; gap:56px; align-items:end; }
 .sx-head h2 { margin-top:22px; }
-.sx-head .lead { max-width:520px; }
+
 /* Maintenance & support: photo + open hairline grid */
 .mnt { background:var(--paper); }
 .mnt .w2-wrap { margin-top:48px; }
@@ -521,7 +521,7 @@
 .fm.m .svhero .hero-copy .eyebrow { margin-bottom:16px; }
 .fm.m .svhero h1 em { background-size:100% 6px; }
 .fm.m .svhero .hero-copy .lead { margin-top:16px; }
-.fm.m .sx-head { grid-template-columns:1fr; gap:16px; }
+.fm.m .sx-head { grid-template-columns:1fr; gap:24px; }
 .fm.m .mnt .w2-wrap { margin-top:28px; }
 .fm.m .mnt .w2-ph { min-height:300px; }
 .fm.m .svc.upg { padding-top:var(--sec); }
@@ -551,7 +551,7 @@
 
 /* Download rows (.dlrow): two per row on desktop. Text styles: h-row name, cap meta. */
 .dlgrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-content:start; }
-.fm .dlgrid .dlrow b { font-size:19px; }
+.fm .dlgrid .dlrow b { font-size:var(--card); }
 
 /* ===== mobile 390 ===== */
 .fm.m .rs-chips { margin-top:24px; }
@@ -561,7 +561,7 @@
 .fm.m .rx-h h3 { font-size:var(--h4); }
 .fm.m .rx-h .tlink { margin-top:4px; }
 .fm.m .dlgrid { grid-template-columns:1fr; gap:10px; }
-.fm.m .dlgrid .dlrow b { font-size:17px; }
+
 </style>
 <style media="(max-width:760px)">
 
@@ -569,7 +569,7 @@
 /* Tokens: colour, type, radius, surface, rhythm. Mobile overrides at the bottom. */
 .fm { --ink:#0D0E2B; --ink2:#3A3C5C; --mute:#5F617E; --line:#D9DBE8; --soft:#ECEEF7; --paper:#F5F6FB; --dark:#2415BA; --acc:#03FF6B; --deep:#0D0E2B;
   --fd:'Exo 2',sans-serif; --fb:'Exo 2',sans-serif; --fl:'Exo 2',sans-serif; --ease:cubic-bezier(.32,.72,0,1);
-  --disp:84px; --h1:64px; --h2:56px; --h2s:44px; --h3:30px; --h4:24px; --lead:18px; --body:16px; --small:14px; --cap:12px;
+  --disp:84px; --h1:64px; --h2:56px; --h2s:44px; --h3:30px; --h4:24px; --card:22px; --lead:18px; --body:16px; --small:14px; --cap:12px;
   --r-card:28px; --r-card-in:22px; --r-panel:36px; --r-panel-in:28px; --r-row:22px;
   --tray:rgba(36,21,186,.06); --tray-ring:inset 0 0 0 1px rgba(36,21,186,.10); --halo:0 0 0 6px rgba(36,21,186,.06), 0 0 0 7px rgba(36,21,186,.08);
   --sec:80px; --gut:72px;
@@ -701,7 +701,7 @@
 
 /* Material flow */
 .flow { padding:var(--sec) 0; background:var(--paper); }
-.flow-head { display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:48px; padding:0 var(--gut); align-items:center; }
+.flow-head { display:grid; grid-template-columns:minmax(0,1fr) 440px; gap:56px; padding:0 var(--gut); align-items:end; }
 .railwrap { margin-top:52px; overflow:hidden; }
 .track { position:relative; display:flex; width:max-content; gap:20px; padding:0 var(--gut); animation:railpan 30s cubic-bezier(.65,0,.35,1) infinite alternate; }
 @keyframes railpan { 0%, 14% { transform:translateX(0); } 86%, 100% { transform:translateX(calc(1440px - 100%)); } }
@@ -781,7 +781,7 @@
 .w2-c h3 { white-space:nowrap; }
 .w2-c p { max-width:340px; }
 .w2-cert { margin-top:28px; padding:24px 36px; background:#fff; display:flex; justify-content:space-between; align-items:center; gap:32px; }
-.wv .wc b { display:block; font-family:var(--fd); font-weight:700; font-size:20px; color:var(--dark); }
+.wv .wc b { display:block; font-family:var(--fd); font-weight:700; font-size:var(--card); color:var(--dark); }
 .wv .wc span { font-size:15px; color:var(--ink2); }
 
 /* 80 %: existing factories, floor plan */
@@ -797,7 +797,7 @@
 /* drop zone in one row (icon left, text right) so the 80 % section fits one screen (Olli 17.11.) */
 .fpz-drop { border-radius:var(--r-panel-in); border:1.5px dashed rgba(36,21,186,.32); background:rgba(36,21,186,.03); padding:18px 22px; display:grid; grid-template-columns:52px 1fr; column-gap:18px; row-gap:2px; align-items:center; text-align:left; }
 .fpz-ic { width:52px; height:52px; border-radius:50%; background:var(--dark); color:#fff; display:grid; place-items:center; grid-row:span 2; }
-.fpz-drop b { font-family:var(--fd); font-weight:700; font-size:20px; color:var(--ink); align-self:end; }
+.fpz-drop b { font-family:var(--fd); font-weight:700; font-size:var(--card); color:var(--ink); align-self:end; }
 .fpz-drop span { font-size:var(--small); color:var(--ink2); align-self:start; }
 /* the title and hint may come wrapped in one span (Spare Parts): stack them next to the icon */
 .fpz-drop > span:not(.fpz-ic) { grid-row:span 2; display:flex; flex-direction:column; gap:2px; align-self:center; }
@@ -895,7 +895,7 @@
 .fb2 .word svg { display:block; width:100%; height:auto; fill:var(--dark); }
 
 /* ===== Mobile 390 ===== */
-.fm.m { --disp:52px; --h1:32px; --h2:32px; --h2s:28px; --h3:24px; --h4:21px; --lead:16px; --body:15px; --sec:56px; --gut:20px; --r-panel:28px; --r-panel-in:22px; --r-row:18px; width:390px; font-size:16px; }
+.fm.m { --disp:52px; --h1:32px; --h2:32px; --h2s:28px; --h3:24px; --h4:21px; --card:18px; --lead:16px; --body:15px; --sec:56px; --gut:20px; --r-panel:28px; --r-panel-in:22px; --r-row:18px; width:390px; font-size:16px; }
 .fm.m .btn:not(.mq) { width:100%; justify-content:space-between; }
 .fm.m .btn.ghost { justify-content:center; }
 .fm.m .chip { height:44px; }
@@ -926,11 +926,11 @@
 .fm.m .rw-ar svg { width:24px; height:24px; }
 .fm.m .rw-t b { font-size:24px; white-space:normal; }
 .fm.m .rw-num { font-size:52px; }
-.fm.m .rw-n .rw-t b { font-size:20px; }
+.fm.m .rw-n .rw-t b { font-size:var(--h4); }
 .fm.m .rw small { margin-bottom:6px; }
 .fm.m .logos { margin-top:36px; }
 .fm.m .logos .ltrack div { width:150px; height:80px; padding:16px 20px; }
-.fm.m .flow-head { grid-template-columns:1fr; gap:16px; }
+.fm.m .flow-head { grid-template-columns:1fr; gap:24px; }
 .fm.m .railwrap { margin-top:32px; }
 .fm.m .track { gap:12px; animation:railpanm 22s cubic-bezier(.65,0,.35,1) infinite alternate; }
 @keyframes railpanm { 0%, 12% { transform:translateX(0); } 88%, 100% { transform:translateX(calc(390px - 100%)); } }
@@ -945,7 +945,7 @@
 .fm.m .seg span { font-size:13px; line-height:1.15; padding:0 6px; min-height:48px; display:grid; place-items:center; border-radius:18px; }
 .fm.m .level { margin-top:28px; }
 .fm.m .level div b { font-size:var(--small); }
-.fm.m .level div small { font-size:11px; }
+.fm.m .level div small { font-size:var(--cap); letter-spacing:.06em; }
 .fm.m .pf .ctas { flex-direction:column; align-items:stretch; gap:10px; }
 .fm.m .bezel .in { min-height:300px; }
 .fm.m .w2-wrap { margin-top:28px; grid-template-columns:1fr; gap:20px; }
@@ -978,7 +978,7 @@
 .fm.m .sheet .top { flex-direction:column; align-items:flex-start; gap:6px; }
 .fm.m .sheet .top b { font-size:20px; }
 .fm.m .sheet table { table-layout:fixed; }
-.fm.m .sheet td:first-child { width:42%; letter-spacing:.04em; font-size:11px; line-height:1.35; word-break:break-word; }
+.fm.m .sheet td:first-child { width:42%; letter-spacing:.04em; font-size:var(--cap); line-height:1.35; word-break:break-word; }
 .fm.m .sheet .dl { flex-wrap:wrap; }
 .fm.m .cb { grid-template-columns:1fr; gap:32px; }
 .fm.m .cb .ppl { margin-top:28px; gap:12px; }
@@ -1015,7 +1015,7 @@
 .ph-shot .tag { position:absolute; z-index:2; left:20px; bottom:20px; display:inline-flex; align-items:center; gap:8px; background:rgba(0,0,0,.5); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:#fff; border-radius:999px; padding:8px 14px; font-size:13px; }
 .fm .dlrow { display:flex; justify-content:space-between; align-items:center; gap:20px; min-height:88px; padding:16px 22px 16px 28px; border-radius:var(--r-row); background:#fff; box-shadow:inset 0 0 0 1px var(--line); transition:box-shadow .4s var(--ease); }
 .fm .dlrow:hover { box-shadow:inset 0 0 0 1.5px var(--dark); }
-.dlrow b { display:block; font-family:var(--fd); font-size:20px; font-weight:700; line-height:1.2; }
+.dlrow b { display:block; font-family:var(--fd); font-size:var(--card); font-weight:700; line-height:1.2; }
 .dlrow .mono { display:block; margin-top:6px; color:var(--mute); }
 .dlrow i { width:44px; height:44px; border-radius:50%; display:grid; place-items:center; flex:none; background:var(--dark); color:#fff; }
 .dlrow i svg { width:20px; height:20px; }
@@ -1031,8 +1031,8 @@
 .fm.m .ph-ctas { margin-top:28px; flex-direction:column; align-items:stretch; gap:10px; }
 .fm.m .ph-shot .in { height:320px; }
 .fm.m .dlrow { min-height:76px; padding:14px 14px 14px 20px; }
-.fm.m .dlrow b { font-size:17px; }
-.fm.m .dlrow .mono { font-size:11px; letter-spacing:.08em; }
+
+.fm.m .dlrow .mono { font-size:var(--cap); letter-spacing:.08em; }
 .fm.m .dlrow i { width:40px; height:40px; }
 /* ===== Service & Spare Parts (17.11.2026): page additions on the homepage system. Tokens and components from shared CSS. ===== */
 .fm .svhero { height:760px; }
@@ -1045,9 +1045,9 @@
 .svhero .media::after { background:linear-gradient(180deg, rgba(10,10,10,.55) 0%, rgba(10,10,10,.25) 28%, rgba(10,10,10,.55) 52%, rgba(10,10,10,.92) 100%); }
 /* Section head shared by these pages */
 .sx { padding:var(--sec) var(--gut); background:#fff; }
-.sx-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:72px; align-items:end; }
+.sx-head { display:grid; grid-template-columns:minmax(0,1fr) 440px; gap:56px; align-items:end; }
 .sx-head h2 { margin-top:22px; }
-.sx-head .lead { max-width:520px; }
+
 /* Maintenance & support: photo + open hairline grid */
 .mnt { background:var(--paper); }
 .mnt .w2-wrap { margin-top:48px; }
@@ -1075,7 +1075,7 @@
 .fm.m .svhero .hero-copy .eyebrow { margin-bottom:16px; }
 .fm.m .svhero h1 em { background-size:100% 6px; }
 .fm.m .svhero .hero-copy .lead { margin-top:16px; }
-.fm.m .sx-head { grid-template-columns:1fr; gap:16px; }
+.fm.m .sx-head { grid-template-columns:1fr; gap:24px; }
 .fm.m .mnt .w2-wrap { margin-top:28px; }
 .fm.m .mnt .w2-ph { min-height:300px; }
 .fm.m .svc.upg { padding-top:var(--sec); }
@@ -1105,7 +1105,7 @@
 
 /* Download rows (.dlrow): two per row on desktop. Text styles: h-row name, cap meta. */
 .dlgrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-content:start; }
-.fm .dlgrid .dlrow b { font-size:19px; }
+.fm .dlgrid .dlrow b { font-size:var(--card); }
 
 /* ===== mobile 390 ===== */
 .fm.m .rs-chips { margin-top:24px; }
@@ -1115,7 +1115,7 @@
 .fm.m .rx-h h3 { font-size:var(--h4); }
 .fm.m .rx-h .tlink { margin-top:4px; }
 .fm.m .dlgrid { grid-template-columns:1fr; gap:10px; }
-.fm.m .dlgrid .dlrow b { font-size:17px; }
+
 </style>
 <style>
 html,body{margin:0;background:#fff}
