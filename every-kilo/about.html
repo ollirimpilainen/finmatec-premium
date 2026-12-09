@@ -571,17 +571,19 @@
 /* About: valkoinen tausta, koska seuraava osio (history) on paper */
 .ipo.w { background:#fff; }
 /* About: sama raide seitsemällä vaiheella (Olli 9.12.) */
-.rl.r7 { --g:12px; --cw:calc((100% - 6 * var(--g)) / 7); grid-template-columns:repeat(7,minmax(0,1fr)); grid-template-rows:auto 196px; }
+.rl.r7 { --g:12px; --cw:calc((100% - 6 * var(--g)) / 7); grid-template-columns:repeat(7,minmax(0,1fr)); }
 .rl.r7 .ph { height:auto; min-height:128px; padding:22px 14px 22px 16px; }
 .rl.r7 .ph h3 { min-height:0; margin-top:auto; font-size:20px; line-height:1.15; }
 .rl.r7 .rail { grid-column:1 / 8; }
 .rl.r7 .belt { left:calc(var(--cw) / 2); right:10px; }
 .rl.r7 .stn { left:calc(var(--cw) * var(--i) + var(--cw) / 2 + var(--g) * var(--i)); }
-.rl.r7 .ho { width:340px; left:calc(var(--cw) * 2.5 + var(--g) * 2 - 170px); }
-.rl.r7 .ho p, .rlv.r7 .ho p { font-size:var(--body); line-height:1.55; color:var(--ink2); }
-.rl.r7 .ho p b, .rlv.r7 .ho p b { color:var(--ink); font-weight:600; }
+.rl.r7 { grid-template-rows:auto 66px auto; }
+.rl.r7 .ds { grid-row:3; grid-column:var(--col); margin:0; padding:0 4px; font-size:var(--small); line-height:1.5; color:var(--ink2); }
+.rlv.r7 .ph { display:block; }
+.rlv.r7 .ph .hl2 { display:flex; align-items:baseline; gap:16px; }
+.rlv.r7 .ph p { margin-top:8px; font-size:var(--small); line-height:1.5; color:rgba(255,255,255,.86); }
 .ipo-end { margin-top:8px; display:flex; justify-content:flex-end; }
-.rlv.r7 .ph { display:flex; align-items:baseline; gap:16px; padding:18px 22px; }
+.rlv.r7 .ph { padding:18px 22px; }
 .rlv.r7 .ph h3 { margin-top:0; font-size:20px; }
 .rlv.r7 .lnk { height:28px; }
 .fm.m .ipo-end { margin-top:32px; justify-content:flex-start; }
@@ -1224,17 +1226,19 @@
 /* About: valkoinen tausta, koska seuraava osio (history) on paper */
 .ipo.w { background:#fff; }
 /* About: sama raide seitsemällä vaiheella (Olli 9.12.) */
-.rl.r7 { --g:12px; --cw:calc((100% - 6 * var(--g)) / 7); grid-template-columns:repeat(7,minmax(0,1fr)); grid-template-rows:auto 196px; }
+.rl.r7 { --g:12px; --cw:calc((100% - 6 * var(--g)) / 7); grid-template-columns:repeat(7,minmax(0,1fr)); }
 .rl.r7 .ph { height:auto; min-height:128px; padding:22px 14px 22px 16px; }
 .rl.r7 .ph h3 { min-height:0; margin-top:auto; font-size:20px; line-height:1.15; }
 .rl.r7 .rail { grid-column:1 / 8; }
 .rl.r7 .belt { left:calc(var(--cw) / 2); right:10px; }
 .rl.r7 .stn { left:calc(var(--cw) * var(--i) + var(--cw) / 2 + var(--g) * var(--i)); }
-.rl.r7 .ho { width:340px; left:calc(var(--cw) * 2.5 + var(--g) * 2 - 170px); }
-.rl.r7 .ho p, .rlv.r7 .ho p { font-size:var(--body); line-height:1.55; color:var(--ink2); }
-.rl.r7 .ho p b, .rlv.r7 .ho p b { color:var(--ink); font-weight:600; }
+.rl.r7 { grid-template-rows:auto 66px auto; }
+.rl.r7 .ds { grid-row:3; grid-column:var(--col); margin:0; padding:0 4px; font-size:var(--small); line-height:1.5; color:var(--ink2); }
+.rlv.r7 .ph { display:block; }
+.rlv.r7 .ph .hl2 { display:flex; align-items:baseline; gap:16px; }
+.rlv.r7 .ph p { margin-top:8px; font-size:var(--small); line-height:1.5; color:rgba(255,255,255,.86); }
 .ipo-end { margin-top:8px; display:flex; justify-content:flex-end; }
-.rlv.r7 .ph { display:flex; align-items:baseline; gap:16px; padding:18px 22px; }
+.rlv.r7 .ph { padding:18px 22px; }
 .rlv.r7 .ph h3 { margin-top:0; font-size:20px; }
 .rlv.r7 .lnk { height:28px; }
 .fm.m .ipo-end { margin-top:32px; justify-content:flex-start; }
@@ -1461,11 +1465,11 @@ body{overflow-x:hidden}
       <div class="ph-shot"><div class="in"><img loading="lazy" decoding="async" src="media/k10.jpg" alt="Finmatec mixing line with conveyors and service platforms in a food plant"><span class="tag">Finmatec line in a customer plant</span></div></div>
     </div>
   </section>
-  <!-- Prosessi: How We Deliverin raidevisuaali, Aboutin oma sisältö (Olli 9.12.: "pidä sisältö kuitenkin samana"). Vaiheet v2, Jackstone fakta 28. -->
+  <!-- Prosessi: How We Deliverin raidevisuaali, Aboutin oma sisältö (Olli 9.12.: "pidä sisältö kuitenkin samana"). Vaiheet v2, Vaihekuvaukset 9.12. (canvas-ketju 6d46d68e), Jackstone-kortti poistettu. -->
   <section class="ipo w" id="scope">
     <div class="hd"><div><span class="eyebrow">What we do</span><h2>From the first drawing to service.</h2></div>
       <p>We combine our own engineering with machines from carefully selected partners. We plan, build and automate complete processing lines, plate freezing systems and BinStacker installations ourselves.</p></div>
-    <div class="rl r7" aria-label="From the first drawing to service"><div class="ph" style="--col:1"><span class="lab">01</span><h3>Design</h3></div><div class="ph" style="--col:2"><span class="lab">02</span><h3>Risk assessment</h3></div><div class="ph" style="--col:3"><span class="lab">03</span><h3>Manufacturing</h3></div><div class="ph" style="--col:4"><span class="lab">04</span><h3>FAT</h3></div><div class="ph" style="--col:5"><span class="lab">05</span><h3>Installation</h3></div><div class="ph" style="--col:6"><span class="lab">06</span><h3>Commissioning</h3></div><div class="ph" style="--col:7"><span class="lab">07</span><h3>Service</h3></div><div class="rail"><div class="belt" aria-hidden="true"></div><span class="stn" style="--i:0" aria-hidden="true"></span><span class="stn" style="--i:1" aria-hidden="true"></span><span class="stn" style="--i:2" aria-hidden="true"></span><span class="stn" style="--i:3" aria-hidden="true"></span><span class="stn" style="--i:4" aria-hidden="true"></span><span class="stn" style="--i:5" aria-hidden="true"></span><span class="stn" style="--i:6" aria-hidden="true"></span><div class="cell ho"><div class="core"><p>The plate freezers are made by our partner <b>Jackstone Freezing Systems</b>. We automate everything around them.</p></div></div></div></div>
+    <div class="rl r7" aria-label="From the first drawing to service"><div class="ph" style="--col:1"><span class="lab">01</span><h3>Design</h3></div><div class="ph" style="--col:2"><span class="lab">02</span><h3>Risk assessment</h3></div><div class="ph" style="--col:3"><span class="lab">03</span><h3>Manufacturing</h3></div><div class="ph" style="--col:4"><span class="lab">04</span><h3>FAT</h3></div><div class="ph" style="--col:5"><span class="lab">05</span><h3>Installation</h3></div><div class="ph" style="--col:6"><span class="lab">06</span><h3>Commissioning</h3></div><div class="ph" style="--col:7"><span class="lab">07</span><h3>Service</h3></div><div class="rail"><div class="belt" aria-hidden="true"></div><span class="stn" style="--i:0" aria-hidden="true"></span><span class="stn" style="--i:1" aria-hidden="true"></span><span class="stn" style="--i:2" aria-hidden="true"></span><span class="stn" style="--i:3" aria-hidden="true"></span><span class="stn" style="--i:4" aria-hidden="true"></span><span class="stn" style="--i:5" aria-hidden="true"></span><span class="stn" style="--i:6" aria-hidden="true"></span></div><p class="ds" style="--col:1">We start from your 2D drawings and model the whole process in 3D to fit your hall. Mechanical design, electrical design and automation are done in-house.</p><p class="ds" style="--col:2">Every delivery is risk-assessed and CE-marked. Mechanical and electrical guards are designed in, because the line is washed every day.</p><p class="ds" style="--col:3">We build the line in our own production in Kokkola.</p><p class="ds" style="--col:4">The whole line is tested at our premises before delivery.</p><p class="ds" style="--col:5">Our team installs the line in your plant, or your own or a local crew does it under our supervisor.</p><p class="ds" style="--col:6">We start the line up and train your team, so the line produces from day one.</p><p class="ds" style="--col:7">After handover, the same team supports your line with service and maintenance whenever you need it.</p></div>
     <div class="ipo-end"><a class="tlink" href="how-we-deliver.html">How we deliver <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></div>
   </section>
   <!-- 4 Since 1989: Johannan copy B; virstanpylväät faktat 1, 53 to 57; avoimet 82 ja 83 -->
@@ -1555,11 +1559,11 @@ body{overflow-x:hidden}
       <div class="ph-shot"><div class="in"><img loading="lazy" decoding="async" src="media/k10.jpg" alt="Finmatec mixing line with conveyors and service platforms in a food plant"><span class="tag">Finmatec line in a customer plant</span></div></div>
     </div>
   </section>
-  <!-- Prosessi: How We Deliverin raidevisuaali, Aboutin oma sisältö (Olli 9.12.: "pidä sisältö kuitenkin samana"). Vaiheet v2, Jackstone fakta 28. -->
+  <!-- Prosessi: How We Deliverin raidevisuaali, Aboutin oma sisältö (Olli 9.12.: "pidä sisältö kuitenkin samana"). Vaiheet v2, Vaihekuvaukset 9.12. (canvas-ketju 6d46d68e), Jackstone-kortti poistettu. -->
   <section class="ipo w" id="scope">
     <div class="hd"><div><span class="eyebrow">What we do</span><h2>From the first drawing to service.</h2></div>
       <p>We combine our own engineering with machines from carefully selected partners. We plan, build and automate complete processing lines, plate freezing systems and BinStacker installations ourselves.</p></div>
-    <div class="rlv r7"><div class="ph"><span class="lab">01</span><h3>Design</h3></div><span class="lnk" aria-hidden="true"></span><div class="ph"><span class="lab">02</span><h3>Risk assessment</h3></div><span class="lnk" aria-hidden="true"></span><div class="ph"><span class="lab">03</span><h3>Manufacturing</h3></div><span class="lnk" aria-hidden="true"></span><div class="cell ho"><div class="core"><p>The plate freezers are made by our partner <b>Jackstone Freezing Systems</b>. We automate everything around them.</p></div></div><span class="lnk" aria-hidden="true"></span><div class="ph"><span class="lab">04</span><h3>FAT</h3></div><span class="lnk" aria-hidden="true"></span><div class="ph"><span class="lab">05</span><h3>Installation</h3></div><span class="lnk" aria-hidden="true"></span><div class="ph"><span class="lab">06</span><h3>Commissioning</h3></div><span class="lnk" aria-hidden="true"></span><div class="ph"><span class="lab">07</span><h3>Service</h3></div></div>
+    <div class="rlv r7"><div class="ph"><div class="hl2"><span class="lab">01</span><h3>Design</h3></div><p>We start from your 2D drawings and model the whole process in 3D to fit your hall. Mechanical design, electrical design and automation are done in-house.</p></div><span class="lnk" aria-hidden="true"></span><div class="ph"><div class="hl2"><span class="lab">02</span><h3>Risk assessment</h3></div><p>Every delivery is risk-assessed and CE-marked. Mechanical and electrical guards are designed in, because the line is washed every day.</p></div><span class="lnk" aria-hidden="true"></span><div class="ph"><div class="hl2"><span class="lab">03</span><h3>Manufacturing</h3></div><p>We build the line in our own production in Kokkola.</p></div><span class="lnk" aria-hidden="true"></span><div class="ph"><div class="hl2"><span class="lab">04</span><h3>FAT</h3></div><p>The whole line is tested at our premises before delivery.</p></div><span class="lnk" aria-hidden="true"></span><div class="ph"><div class="hl2"><span class="lab">05</span><h3>Installation</h3></div><p>Our team installs the line in your plant, or your own or a local crew does it under our supervisor.</p></div><span class="lnk" aria-hidden="true"></span><div class="ph"><div class="hl2"><span class="lab">06</span><h3>Commissioning</h3></div><p>We start the line up and train your team, so the line produces from day one.</p></div><span class="lnk" aria-hidden="true"></span><div class="ph"><div class="hl2"><span class="lab">07</span><h3>Service</h3></div><p>After handover, the same team supports your line with service and maintenance whenever you need it.</p></div></div>
     <div class="ipo-end"><a class="tlink" href="how-we-deliver.html">How we deliver <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></div>
   </section>
   <!-- 4 Since 1989: Johannan copy B; virstanpylväät faktat 1, 53 to 57; avoimet 82 ja 83 -->
