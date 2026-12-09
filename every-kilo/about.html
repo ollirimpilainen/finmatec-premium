@@ -570,10 +570,21 @@
 .ipo-foot { margin-top:48px; display:flex; justify-content:space-between; align-items:center; gap:32px; padding-top:28px; border-top:1px solid var(--line); font-size:var(--lead); color:var(--ink); }
 /* About: valkoinen tausta, koska seuraava osio (history) on paper */
 .ipo.w { background:#fff; }
-.ipo.w .rl { grid-template-rows:auto 290px; } /* luovutuskortit mahtuvat ennen alariviä */
-.ipo-foot p { max-width:720px; color:var(--ink2); }
-.ipo-foot p b { color:var(--ink); font-weight:600; }
-.fm.m .ipo-foot { margin-top:32px; flex-direction:column; align-items:flex-start; gap:16px; font-size:var(--body); }
+/* About: sama raide seitsemällä vaiheella (Olli 9.12.) */
+.rl.r7 { --g:12px; --cw:calc((100% - 6 * var(--g)) / 7); grid-template-columns:repeat(7,minmax(0,1fr)); grid-template-rows:auto 196px; }
+.rl.r7 .ph { height:auto; min-height:128px; padding:22px 14px 22px 16px; }
+.rl.r7 .ph h3 { min-height:0; margin-top:auto; font-size:20px; line-height:1.15; }
+.rl.r7 .rail { grid-column:1 / 8; }
+.rl.r7 .belt { left:calc(var(--cw) / 2); right:10px; }
+.rl.r7 .stn { left:calc(var(--cw) * var(--i) + var(--cw) / 2 + var(--g) * var(--i)); }
+.rl.r7 .ho { width:340px; left:calc(var(--cw) * 2.5 + var(--g) * 2 - 170px); }
+.rl.r7 .ho p, .rlv.r7 .ho p { font-size:var(--body); line-height:1.55; color:var(--ink2); }
+.rl.r7 .ho p b, .rlv.r7 .ho p b { color:var(--ink); font-weight:600; }
+.ipo-end { margin-top:8px; display:flex; justify-content:flex-end; }
+.rlv.r7 .ph { display:flex; align-items:baseline; gap:16px; padding:18px 22px; }
+.rlv.r7 .ph h3 { margin-top:0; font-size:20px; }
+.rlv.r7 .lnk { height:28px; }
+.fm.m .ipo-end { margin-top:32px; justify-content:flex-start; }
 
 /* Since 1989: timeline on a hairline with dots */
 .tl { list-style:none; margin:64px 0 0; padding:0; position:relative; display:grid; grid-template-columns:repeat(3,1fr); }
@@ -1212,10 +1223,21 @@
 .ipo-foot { margin-top:48px; display:flex; justify-content:space-between; align-items:center; gap:32px; padding-top:28px; border-top:1px solid var(--line); font-size:var(--lead); color:var(--ink); }
 /* About: valkoinen tausta, koska seuraava osio (history) on paper */
 .ipo.w { background:#fff; }
-.ipo.w .rl { grid-template-rows:auto 290px; } /* luovutuskortit mahtuvat ennen alariviä */
-.ipo-foot p { max-width:720px; color:var(--ink2); }
-.ipo-foot p b { color:var(--ink); font-weight:600; }
-.fm.m .ipo-foot { margin-top:32px; flex-direction:column; align-items:flex-start; gap:16px; font-size:var(--body); }
+/* About: sama raide seitsemällä vaiheella (Olli 9.12.) */
+.rl.r7 { --g:12px; --cw:calc((100% - 6 * var(--g)) / 7); grid-template-columns:repeat(7,minmax(0,1fr)); grid-template-rows:auto 196px; }
+.rl.r7 .ph { height:auto; min-height:128px; padding:22px 14px 22px 16px; }
+.rl.r7 .ph h3 { min-height:0; margin-top:auto; font-size:20px; line-height:1.15; }
+.rl.r7 .rail { grid-column:1 / 8; }
+.rl.r7 .belt { left:calc(var(--cw) / 2); right:10px; }
+.rl.r7 .stn { left:calc(var(--cw) * var(--i) + var(--cw) / 2 + var(--g) * var(--i)); }
+.rl.r7 .ho { width:340px; left:calc(var(--cw) * 2.5 + var(--g) * 2 - 170px); }
+.rl.r7 .ho p, .rlv.r7 .ho p { font-size:var(--body); line-height:1.55; color:var(--ink2); }
+.rl.r7 .ho p b, .rlv.r7 .ho p b { color:var(--ink); font-weight:600; }
+.ipo-end { margin-top:8px; display:flex; justify-content:flex-end; }
+.rlv.r7 .ph { display:flex; align-items:baseline; gap:16px; padding:18px 22px; }
+.rlv.r7 .ph h3 { margin-top:0; font-size:20px; }
+.rlv.r7 .lnk { height:28px; }
+.fm.m .ipo-end { margin-top:32px; justify-content:flex-start; }
 
 /* Since 1989: timeline on a hairline with dots */
 .tl { list-style:none; margin:64px 0 0; padding:0; position:relative; display:grid; grid-template-columns:repeat(3,1fr); }
@@ -1381,7 +1403,7 @@
 /* Mobile: the same rail, vertical */
 
 /* About: valkoinen tausta, koska seuraava osio (history) on paper */
-.ipo.w .rl { grid-template-rows:auto 290px; } /* luovutuskortit mahtuvat ennen alariviä */
+/* About: sama raide seitsemällä vaiheella (Olli 9.12.) */
 
 /* Since 1989: timeline on a hairline with dots */
 
@@ -1439,12 +1461,12 @@ body{overflow-x:hidden}
       <div class="ph-shot"><div class="in"><img loading="lazy" decoding="async" src="media/k10.jpg" alt="Finmatec mixing line with conveyors and service platforms in a food plant"><span class="tag">Finmatec line in a customer plant</span></div></div>
     </div>
   </section>
-  <!-- Prosessi: How We Deliverin raideblokki (Olli 9.12.: "käytä samankaltaista blokkia kuin how we deliver sivulla on"; What we don't do poistettu, päätös 255). Sisältö sama kuin HWD #phases. -->
+  <!-- Prosessi: How We Deliverin raidevisuaali, Aboutin oma sisältö (Olli 9.12.: "pidä sisältö kuitenkin samana"). Vaiheet v2, Jackstone fakta 28. -->
   <section class="ipo w" id="scope">
     <div class="hd"><div><span class="eyebrow">What we do</span><h2>From the first drawing to service.</h2></div>
       <p>We combine our own engineering with machines from carefully selected partners. We plan, build and automate complete processing lines, plate freezing systems and BinStacker installations ourselves.</p></div>
-    <div class="rl"><div class="endw"><div class="cell end"><div class="core"><span class="lab">You bring</span><ul><li>2D drawings of your hall</li><li>Your raw material and volumes</li></ul></div></div></div><div class="ph" style="--col:2"><span class="lab">Phase 01</span><h3>Understanding your needs</h3><ol><li>Listening</li><li>Planning</li><li>Proposal</li><li>Contract</li></ol></div><div class="ph" style="--col:3"><span class="lab">Phase 02</span><h3>Developing the project</h3><ol><li>Designing</li><li>Engineering</li><li>Manufacturing</li><li>Testing</li></ol></div><div class="ph" style="--col:4"><span class="lab">Phase 03</span><h3>Delivering the solution</h3><ol><li>Delivery</li><li>Installation</li><li>Training</li><li>Support</li></ol></div><div class="endw e2"><div class="cell end"><div class="core"><span class="lab">You get</span><ul><li>A turnkey line that produces from day one</li><li>A trained team</li><li>Support after handover</li></ul></div></div></div><div class="rail" aria-hidden="false"><div class="belt" aria-hidden="true"></div><span class="stn s1" aria-hidden="true"></span><span class="stn s2" aria-hidden="true"></span><span class="stn s3" aria-hidden="true"></span><div class="cell ho h1x"><div class="core"><span class="lab">Handover</span><ul><li>3D model of the process in your hall</li><li>Proposal and contract</li></ul></div></div><div class="cell ho h2x"><div class="core"><span class="lab">Handover</span><ul><li>Risk assessment and CE marking</li><li>Line tested in a FAT at our premises before delivery</li></ul></div></div></div></div>
-    <div class="ipo-foot"><p>The plate freezers are made by our partner <b>Jackstone Freezing Systems</b>. We automate everything around them.</p><a class="tlink" href="how-we-deliver.html">How we deliver <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></div>
+    <div class="rl r7" aria-label="From the first drawing to service"><div class="ph" style="--col:1"><span class="lab">01</span><h3>Design</h3></div><div class="ph" style="--col:2"><span class="lab">02</span><h3>Risk assessment</h3></div><div class="ph" style="--col:3"><span class="lab">03</span><h3>Manufacturing</h3></div><div class="ph" style="--col:4"><span class="lab">04</span><h3>FAT</h3></div><div class="ph" style="--col:5"><span class="lab">05</span><h3>Installation</h3></div><div class="ph" style="--col:6"><span class="lab">06</span><h3>Commissioning</h3></div><div class="ph" style="--col:7"><span class="lab">07</span><h3>Service</h3></div><div class="rail"><div class="belt" aria-hidden="true"></div><span class="stn" style="--i:0" aria-hidden="true"></span><span class="stn" style="--i:1" aria-hidden="true"></span><span class="stn" style="--i:2" aria-hidden="true"></span><span class="stn" style="--i:3" aria-hidden="true"></span><span class="stn" style="--i:4" aria-hidden="true"></span><span class="stn" style="--i:5" aria-hidden="true"></span><span class="stn" style="--i:6" aria-hidden="true"></span><div class="cell ho"><div class="core"><p>The plate freezers are made by our partner <b>Jackstone Freezing Systems</b>. We automate everything around them.</p></div></div></div></div>
+    <div class="ipo-end"><a class="tlink" href="how-we-deliver.html">How we deliver <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></div>
   </section>
   <!-- 4 Since 1989: Johannan copy B; virstanpylväät faktat 1, 53 to 57; avoimet 82 ja 83 -->
   <section class="sec paper" id="history">
@@ -1533,12 +1555,12 @@ body{overflow-x:hidden}
       <div class="ph-shot"><div class="in"><img loading="lazy" decoding="async" src="media/k10.jpg" alt="Finmatec mixing line with conveyors and service platforms in a food plant"><span class="tag">Finmatec line in a customer plant</span></div></div>
     </div>
   </section>
-  <!-- Prosessi: How We Deliverin raideblokki (Olli 9.12.: "käytä samankaltaista blokkia kuin how we deliver sivulla on"; What we don't do poistettu, päätös 255). Sisältö sama kuin HWD #phases. -->
+  <!-- Prosessi: How We Deliverin raidevisuaali, Aboutin oma sisältö (Olli 9.12.: "pidä sisältö kuitenkin samana"). Vaiheet v2, Jackstone fakta 28. -->
   <section class="ipo w" id="scope">
     <div class="hd"><div><span class="eyebrow">What we do</span><h2>From the first drawing to service.</h2></div>
       <p>We combine our own engineering with machines from carefully selected partners. We plan, build and automate complete processing lines, plate freezing systems and BinStacker installations ourselves.</p></div>
-    <div class="rlv"><div class="cell end"><div class="core"><span class="lab">You bring</span><ul><li>2D drawings of your hall</li><li>Your raw material and volumes</li></ul></div></div><span class="lnk" aria-hidden="true"></span><div class="ph"><span class="lab">Phase 01</span><h3>Understanding your needs</h3><ol><li>Listening</li><li>Planning</li><li>Proposal</li><li>Contract</li></ol></div><span class="lnk" aria-hidden="true"></span><div class="cell ho"><div class="core"><span class="lab">Handover</span><ul><li>3D model of the process in your hall</li><li>Proposal and contract</li></ul></div></div><span class="lnk" aria-hidden="true"></span><div class="ph"><span class="lab">Phase 02</span><h3>Developing the project</h3><ol><li>Designing</li><li>Engineering</li><li>Manufacturing</li><li>Testing</li></ol></div><span class="lnk" aria-hidden="true"></span><div class="cell ho"><div class="core"><span class="lab">Handover</span><ul><li>Risk assessment and CE marking</li><li>Line tested in a FAT at our premises before delivery</li></ul></div></div><span class="lnk" aria-hidden="true"></span><div class="ph"><span class="lab">Phase 03</span><h3>Delivering the solution</h3><ol><li>Delivery</li><li>Installation</li><li>Training</li><li>Support</li></ol></div><span class="lnk last" aria-hidden="true"></span><div class="cell end"><div class="core"><span class="lab">You get</span><ul><li>A turnkey line that produces from day one</li><li>A trained team</li><li>Support after handover</li></ul></div></div></div>
-    <div class="ipo-foot"><p>The plate freezers are made by our partner <b>Jackstone Freezing Systems</b>. We automate everything around them.</p><a class="tlink" href="how-we-deliver.html">How we deliver <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></div>
+    <div class="rlv r7"><div class="ph"><span class="lab">01</span><h3>Design</h3></div><span class="lnk" aria-hidden="true"></span><div class="ph"><span class="lab">02</span><h3>Risk assessment</h3></div><span class="lnk" aria-hidden="true"></span><div class="ph"><span class="lab">03</span><h3>Manufacturing</h3></div><span class="lnk" aria-hidden="true"></span><div class="cell ho"><div class="core"><p>The plate freezers are made by our partner <b>Jackstone Freezing Systems</b>. We automate everything around them.</p></div></div><span class="lnk" aria-hidden="true"></span><div class="ph"><span class="lab">04</span><h3>FAT</h3></div><span class="lnk" aria-hidden="true"></span><div class="ph"><span class="lab">05</span><h3>Installation</h3></div><span class="lnk" aria-hidden="true"></span><div class="ph"><span class="lab">06</span><h3>Commissioning</h3></div><span class="lnk" aria-hidden="true"></span><div class="ph"><span class="lab">07</span><h3>Service</h3></div></div>
+    <div class="ipo-end"><a class="tlink" href="how-we-deliver.html">How we deliver <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></div>
   </section>
   <!-- 4 Since 1989: Johannan copy B; virstanpylväät faktat 1, 53 to 57; avoimet 82 ja 83 -->
   <section class="sec paper" id="history">
