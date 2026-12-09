@@ -582,9 +582,8 @@
 .rl .endw.e2 { grid-column:5; }
 .rl .endw > .end { position:absolute; left:0; right:0; top:var(--ry); transform:translateY(-50%); }
 .rl .end .core { background:#fff; padding:30px 28px 30px; display:flex; flex-direction:column; gap:18px; }
-.rl .end ul { list-style:none; margin:0; padding:0; display:grid; gap:16px; }
-.rl .end li { font-size:var(--body); line-height:1.55; color:var(--ink); padding-top:12px; border-top:1px solid var(--line); }
-.rl .end li:first-child { border-top:0; padding-top:0; }
+.rl .end ul { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+.rl .end li { position:relative; padding-left:16px; font-size:var(--body); line-height:1.55; color:var(--ink); }
 .rl .end .lab { display:flex; align-items:center; gap:10px; color:var(--dark); }
 .rl .end .lab::before { content:""; width:10px; height:10px; border-radius:50%; background:var(--acc); box-shadow:0 0 0 3px rgba(3,255,107,.2); }
 /* phases: blue panels standing on the rail */
@@ -608,8 +607,8 @@
 .rl .ho { position:absolute; top:62px; width:228px; }
 .rl .ho .core { background:#fff; padding:18px 20px 20px; display:grid; gap:8px; }
 .rl .ho ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
-.rl .ho li { font-size:var(--body); line-height:1.55; color:var(--ink); padding-top:10px; border-top:1px solid var(--line); }
-.rl .ho li:first-child { border-top:0; padding-top:0; } /* erottimet kuten You bring -kortissa (Olli 9.12.: bulletit vaikea erottaa) */
+.rl .ho li { position:relative; padding-left:16px; font-size:var(--body); line-height:1.55; color:var(--ink); }
+.rl .ho li::before, .rl .end li::before { content:""; position:absolute; left:0; top:calc(.775em - 3px); width:6px; height:6px; border-radius:50%; background:var(--dark); }
 .rl .h1x { left:calc(var(--c) * 2 + var(--g) * 1.5 - 114px); }
 .rl .h2x { left:calc(var(--c) * 3 + var(--g) * 2.5 - 114px); }
 .rl .ho::before { content:""; position:absolute; left:50%; top:-26px; width:2px; height:26px; background:rgba(36,21,186,.35); }
@@ -618,21 +617,21 @@
 .rlv { margin-top:32px; display:flex; flex-direction:column; align-items:stretch; }
 .rlv .lab { font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink2); }
 .rlv .end .core { background:#fff; padding:22px 22px 24px; display:grid; gap:14px; }
-.rlv .end ul { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
-.rlv .end li { font-size:var(--body); line-height:1.55; color:var(--ink); padding-top:10px; border-top:1px solid var(--line); }
-.rlv .end li:first-child { border-top:0; padding-top:0; }
+.rlv .end ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.rlv .end li { position:relative; padding-left:16px; font-size:var(--body); line-height:1.55; color:var(--ink); }
 .rlv .end .lab { display:flex; align-items:center; gap:10px; color:var(--dark); }
 .rlv .end .lab::before { content:""; width:10px; height:10px; border-radius:50%; background:var(--acc); box-shadow:0 0 0 3px rgba(3,255,107,.2); }
 .rlv .ph { border-radius:var(--r-panel); background:var(--dark); color:#fff; padding:22px 22px 22px; }
 .rlv .ph .lab { color:var(--acc); }
 .rlv .ph h3 { margin-top:8px; font-size:var(--h4); line-height:1.1; color:#fff; }
 .rlv .ph ol { list-style:none; margin:14px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px 16px; }
-.rlv .ph li { font-size:var(--body); color:rgba(255,255,255,.86); }
+.rlv .ph li { position:relative; padding-left:14px; font-size:var(--body); line-height:1.55; color:rgba(255,255,255,.86); }
+.rlv .ph li::before { content:""; position:absolute; left:0; top:calc(.775em - 3px); width:6px; height:6px; border-radius:50%; background:var(--acc); }
 .rlv .ho { margin:0 22px; }
 .rlv .ho .core { background:#fff; padding:16px 18px 18px; display:grid; gap:8px; }
 .rlv .ho ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
-.rlv .ho li { font-size:var(--body); line-height:1.55; color:var(--ink); padding-top:10px; border-top:1px solid var(--line); }
-.rlv .ho li:first-child { border-top:0; padding-top:0; }
+.rlv .ho li { position:relative; padding-left:16px; font-size:var(--body); line-height:1.55; color:var(--ink); }
+.rlv .ho li::before, .rlv .end li::before { content:""; position:absolute; left:0; top:calc(.775em - 3px); width:6px; height:6px; border-radius:50%; background:var(--dark); }
 .rlv .lnk { position:relative; align-self:center; width:4px; height:40px; border-radius:2px; background:repeating-linear-gradient(180deg, var(--acc) 0 12px, rgba(3,255,107,.25) 12px 20px); background-size:4px 20px; animation:belty 1.2s linear infinite; }
 @keyframes belty { from { background-position:0 0; } to { background-position:0 20px; } }
 .rlv .lnk.last::after { content:""; position:absolute; left:50%; bottom:-4px; width:10px; height:10px; border-right:3px solid var(--acc); border-bottom:3px solid var(--acc); transform:translateX(-50%) rotate(45deg); }
@@ -1210,9 +1209,8 @@
 .rl .endw.e2 { grid-column:5; }
 .rl .endw > .end { position:absolute; left:0; right:0; top:var(--ry); transform:translateY(-50%); }
 .rl .end .core { background:#fff; padding:30px 28px 30px; display:flex; flex-direction:column; gap:18px; }
-.rl .end ul { list-style:none; margin:0; padding:0; display:grid; gap:16px; }
-.rl .end li { font-size:var(--body); line-height:1.55; color:var(--ink); padding-top:12px; border-top:1px solid var(--line); }
-.rl .end li:first-child { border-top:0; padding-top:0; }
+.rl .end ul { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+.rl .end li { position:relative; padding-left:16px; font-size:var(--body); line-height:1.55; color:var(--ink); }
 .rl .end .lab { display:flex; align-items:center; gap:10px; color:var(--dark); }
 .rl .end .lab::before { content:""; width:10px; height:10px; border-radius:50%; background:var(--acc); box-shadow:0 0 0 3px rgba(3,255,107,.2); }
 /* phases: blue panels standing on the rail */
@@ -1236,8 +1234,8 @@
 .rl .ho { position:absolute; top:62px; width:228px; }
 .rl .ho .core { background:#fff; padding:18px 20px 20px; display:grid; gap:8px; }
 .rl .ho ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
-.rl .ho li { font-size:var(--body); line-height:1.55; color:var(--ink); padding-top:10px; border-top:1px solid var(--line); }
-.rl .ho li:first-child { border-top:0; padding-top:0; } /* erottimet kuten You bring -kortissa (Olli 9.12.: bulletit vaikea erottaa) */
+.rl .ho li { position:relative; padding-left:16px; font-size:var(--body); line-height:1.55; color:var(--ink); }
+.rl .ho li::before, .rl .end li::before { content:""; position:absolute; left:0; top:calc(.775em - 3px); width:6px; height:6px; border-radius:50%; background:var(--dark); }
 .rl .h1x { left:calc(var(--c) * 2 + var(--g) * 1.5 - 114px); }
 .rl .h2x { left:calc(var(--c) * 3 + var(--g) * 2.5 - 114px); }
 .rl .ho::before { content:""; position:absolute; left:50%; top:-26px; width:2px; height:26px; background:rgba(36,21,186,.35); }
@@ -1246,21 +1244,21 @@
 .rlv { margin-top:32px; display:flex; flex-direction:column; align-items:stretch; }
 .rlv .lab { font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink2); }
 .rlv .end .core { background:#fff; padding:22px 22px 24px; display:grid; gap:14px; }
-.rlv .end ul { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
-.rlv .end li { font-size:var(--body); line-height:1.55; color:var(--ink); padding-top:10px; border-top:1px solid var(--line); }
-.rlv .end li:first-child { border-top:0; padding-top:0; }
+.rlv .end ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.rlv .end li { position:relative; padding-left:16px; font-size:var(--body); line-height:1.55; color:var(--ink); }
 .rlv .end .lab { display:flex; align-items:center; gap:10px; color:var(--dark); }
 .rlv .end .lab::before { content:""; width:10px; height:10px; border-radius:50%; background:var(--acc); box-shadow:0 0 0 3px rgba(3,255,107,.2); }
 .rlv .ph { border-radius:var(--r-panel); background:var(--dark); color:#fff; padding:22px 22px 22px; }
 .rlv .ph .lab { color:var(--acc); }
 .rlv .ph h3 { margin-top:8px; font-size:var(--h4); line-height:1.1; color:#fff; }
 .rlv .ph ol { list-style:none; margin:14px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px 16px; }
-.rlv .ph li { font-size:var(--body); color:rgba(255,255,255,.86); }
+.rlv .ph li { position:relative; padding-left:14px; font-size:var(--body); line-height:1.55; color:rgba(255,255,255,.86); }
+.rlv .ph li::before { content:""; position:absolute; left:0; top:calc(.775em - 3px); width:6px; height:6px; border-radius:50%; background:var(--acc); }
 .rlv .ho { margin:0 22px; }
 .rlv .ho .core { background:#fff; padding:16px 18px 18px; display:grid; gap:8px; }
 .rlv .ho ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
-.rlv .ho li { font-size:var(--body); line-height:1.55; color:var(--ink); padding-top:10px; border-top:1px solid var(--line); }
-.rlv .ho li:first-child { border-top:0; padding-top:0; }
+.rlv .ho li { position:relative; padding-left:16px; font-size:var(--body); line-height:1.55; color:var(--ink); }
+.rlv .ho li::before, .rlv .end li::before { content:""; position:absolute; left:0; top:calc(.775em - 3px); width:6px; height:6px; border-radius:50%; background:var(--dark); }
 .rlv .lnk { position:relative; align-self:center; width:4px; height:40px; border-radius:2px; background:repeating-linear-gradient(180deg, var(--acc) 0 12px, rgba(3,255,107,.25) 12px 20px); background-size:4px 20px; animation:belty 1.2s linear infinite; }
 @keyframes belty { from { background-position:0 0; } to { background-position:0 20px; } }
 .rlv .lnk.last::after { content:""; position:absolute; left:50%; bottom:-4px; width:10px; height:10px; border-right:3px solid var(--acc); border-bottom:3px solid var(--acc); transform:translateX(-50%) rotate(45deg); }
@@ -1366,11 +1364,7 @@
 /* phases: blue panels standing on the rail */
 /* the rail row */
 /* handovers: cards riding the rail between two phases */
-.rl .ho ul { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
-.rl .ho li { font-size:var(--body); line-height:1.55; color:var(--ink); }
 /* Mobile: the same rail, vertical */
-.rlv .ho ul { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
-.rlv .ho li { font-size:var(--body); line-height:1.55; color:var(--ink); }
 
 
 </style>
