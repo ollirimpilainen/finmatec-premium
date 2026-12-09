@@ -499,94 +499,48 @@
 
 
 /* One team, full scope: seven steps in one hairline row, then the line where our scope ends */
+/* About: prosessi yhtenä kuljetinlinjana. Sama kieli kuin How We Deliverin raide (sininen, vihreä hihna, asemat),
+   mutta yksi pinta seitsemän laatikon sijaan: vaiheet lippuina hihnan ylä- ja alapuolella (Olli 9.12.) */
 .ipo { background:var(--paper); padding:var(--sec) var(--gut); }
-.ipo .hd { display:grid; grid-template-columns:minmax(0,1fr) 440px; gap:56px; align-items:end; }
-.ipo h2 { margin-top:22px; }
-.ipo .hd p { font-size:var(--lead); color:var(--ink2); }
-.rl { --g:40px; --c:calc((1296px - 4 * var(--g)) / 5); position:relative; margin-top:64px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:auto 214px; column-gap:var(--g); }
-.rl .lab { font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink2); }
-/* ends: biggest weight, span both rows */
-/* ends: content height, centred on the rail line (rail at --ry from the top of the map) */
-.rl { --ph:320px; --ry:calc(var(--ph) + 36px); }
-.rl .endw { grid-row:1 / 3; grid-column:1; position:relative; }
-.rl .endw.e2 { grid-column:5; }
-.rl .endw > .end { position:absolute; left:0; right:0; top:var(--ry); transform:translateY(-50%); }
-.rl .end .core { background:#fff; padding:30px 28px 30px; display:flex; flex-direction:column; gap:18px; }
-.rl .end ul { list-style:none; margin:0; padding:0; display:grid; gap:16px; }
-.rl .end li { font-size:var(--body); line-height:1.55; color:var(--ink); padding-top:12px; border-top:1px solid var(--line); }
-.rl .end li:first-child { border-top:0; padding-top:0; }
-.rl .end .lab { display:flex; align-items:center; gap:10px; color:var(--dark); }
-.rl .end .lab::before { content:""; width:10px; height:10px; border-radius:50%; background:var(--acc); box-shadow:0 0 0 3px rgba(3,255,107,.2); }
-/* phases: blue panels standing on the rail */
-.rl .ph { grid-row:1; grid-column:var(--col); height:var(--ph); border-radius:var(--r-panel); background:var(--dark); color:#fff; padding:26px 24px 26px; display:flex; flex-direction:column; }
-.rl .ph .lab { color:var(--acc); }
-.rl .ph h3 { margin-top:10px; font-size:var(--h4); line-height:1.1; color:#fff; min-height:2.3em; }
-.rl .ph ol { list-style:none; margin:18px 0 0; padding:0; border-top:1px solid rgba(255,255,255,.18); }
-.rl .ph li { padding:9px 0; border-bottom:1px solid rgba(255,255,255,.12); font-size:var(--body); color:rgba(255,255,255,.86); }
-.rl .ph li:last-child { border-bottom:0; padding-bottom:0; }
-/* the rail row */
-.rl .rail { grid-column:1 / 6; grid-row:2; position:relative; }
-.rl .belt { position:absolute; left:var(--c); right:var(--c); top:34px; height:4px; border-radius:2px; background:repeating-linear-gradient(90deg, var(--acc) 0 14px, rgba(3,255,107,.25) 14px 24px); background-size:24px 4px; animation:beltx 1.2s linear infinite; }
-@keyframes beltx { from { background-position:0 0; } to { background-position:24px 0; } }
-.rl .belt::after { content:""; position:absolute; right:-2px; top:50%; width:12px; height:12px; border-right:3px solid var(--acc); border-top:3px solid var(--acc); transform:translateY(-50%) rotate(45deg); }
-.rl .stn { position:absolute; top:0; width:2px; height:34px; background:rgba(36,21,186,.35); transform:translateX(-1px); }
-.rl .stn::after { content:""; position:absolute; left:50%; bottom:-9px; width:18px; height:18px; border-radius:50%; background:var(--dark); box-shadow:inset 0 0 0 4px var(--acc); transform:translateX(-50%); }
-.rl .s1 { left:calc(var(--c) * 1.5 + var(--g)); }
-.rl .s2 { left:calc(var(--c) * 2.5 + var(--g) * 2); }
-.rl .s3 { left:calc(var(--c) * 3.5 + var(--g) * 3); }
-/* handovers: cards riding the rail between two phases */
-.rl .ho { position:absolute; top:62px; width:228px; }
-.rl .ho .core { background:#fff; padding:18px 20px 20px; display:grid; gap:8px; }
-.rl .ho ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
-.rl .ho li { font-size:var(--body); line-height:1.55; color:var(--ink); padding-top:10px; border-top:1px solid var(--line); }
-.rl .ho li:first-child { border-top:0; padding-top:0; } /* erottimet kuten You bring -kortissa (Olli 9.12.: bulletit vaikea erottaa) */
-.rl .h1x { left:calc(var(--c) * 2 + var(--g) * 1.5 - 114px); }
-.rl .h2x { left:calc(var(--c) * 3 + var(--g) * 2.5 - 114px); }
-.rl .ho::before { content:""; position:absolute; left:50%; top:-26px; width:2px; height:26px; background:rgba(36,21,186,.35); }
-/* Mobile: the same rail, vertical */
-.fm.m .ipo .hd { grid-template-columns:1fr; gap:16px; }
-.rlv { margin-top:32px; display:flex; flex-direction:column; align-items:stretch; }
-.rlv .lab { font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink2); }
-.rlv .end .core { background:#fff; padding:22px 22px 24px; display:grid; gap:14px; }
-.rlv .end ul { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
-.rlv .end li { font-size:var(--body); line-height:1.55; color:var(--ink); padding-top:10px; border-top:1px solid var(--line); }
-.rlv .end li:first-child { border-top:0; padding-top:0; }
-.rlv .end .lab { display:flex; align-items:center; gap:10px; color:var(--dark); }
-.rlv .end .lab::before { content:""; width:10px; height:10px; border-radius:50%; background:var(--acc); box-shadow:0 0 0 3px rgba(3,255,107,.2); }
-.rlv .ph { border-radius:var(--r-panel); background:var(--dark); color:#fff; padding:22px 22px 22px; }
-.rlv .ph .lab { color:var(--acc); }
-.rlv .ph h3 { margin-top:8px; font-size:var(--h4); line-height:1.1; color:#fff; }
-.rlv .ph ol { list-style:none; margin:14px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px 16px; }
-.rlv .ph li { font-size:var(--body); color:rgba(255,255,255,.86); }
-.rlv .ho { margin:0 22px; }
-.rlv .ho .core { background:#fff; padding:16px 18px 18px; display:grid; gap:8px; }
-.rlv .ho ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
-.rlv .ho li { font-size:var(--body); line-height:1.55; color:var(--ink); padding-top:10px; border-top:1px solid var(--line); }
-.rlv .ho li:first-child { border-top:0; padding-top:0; }
-.rlv .lnk { position:relative; align-self:center; width:4px; height:40px; border-radius:2px; background:repeating-linear-gradient(180deg, var(--acc) 0 12px, rgba(3,255,107,.25) 12px 20px); background-size:4px 20px; animation:belty 1.2s linear infinite; }
-@keyframes belty { from { background-position:0 0; } to { background-position:0 20px; } }
-.rlv .lnk.last::after { content:""; position:absolute; left:50%; bottom:-4px; width:10px; height:10px; border-right:3px solid var(--acc); border-bottom:3px solid var(--acc); transform:translateX(-50%) rotate(45deg); }
-
-.ipo-foot { margin-top:48px; display:flex; justify-content:space-between; align-items:center; gap:32px; padding-top:28px; border-top:1px solid var(--line); font-size:var(--lead); color:var(--ink); }
-/* About: valkoinen tausta, koska seuraava osio (history) on paper */
 .ipo.w { background:#fff; }
-/* About: sama raide seitsemällä vaiheella (Olli 9.12.) */
-.rl.r7 { --g:12px; --cw:calc((100% - 6 * var(--g)) / 7); grid-template-columns:repeat(7,minmax(0,1fr)); }
-.rl.r7 .ph { height:auto; min-height:128px; padding:22px 14px 22px 16px; }
-.rl.r7 .ph h3 { min-height:0; margin-top:auto; font-size:20px; line-height:1.15; }
-.rl.r7 .rail { grid-column:1 / 8; }
-.rl.r7 .belt { left:calc(var(--cw) / 2); right:10px; }
-.rl.r7 .stn { left:calc(var(--cw) * var(--i) + var(--cw) / 2 + var(--g) * var(--i)); }
-.rl.r7 { grid-template-rows:auto 66px auto; }
-.rl.r7 .ds { grid-row:3; grid-column:var(--col); margin:0; padding:0 4px; font-size:var(--small); line-height:1.5; color:var(--ink2); }
-.rlv.r7 .ph { display:block; }
-.rlv.r7 .ph .hl2 { display:flex; align-items:baseline; gap:16px; }
-.rlv.r7 .ph p { margin-top:8px; font-size:var(--small); line-height:1.5; color:rgba(255,255,255,.86); }
-.ipo-end { margin-top:8px; display:flex; justify-content:flex-end; }
-.rlv.r7 .ph { padding:18px 22px; }
-.rlv.r7 .ph h3 { margin-top:0; font-size:20px; }
-.rlv.r7 .lnk { height:28px; }
-.fm.m .ipo-end { margin-top:32px; justify-content:flex-start; }
+.ipo .hd { display:grid; grid-template-columns:minmax(0,1fr) 440px; gap:56px; align-items:end; }
+.ipo h2 { margin-top:22px; max-width:15ch; }
+.ipo .hd p { font-size:var(--lead); color:var(--ink2); }
+.pl { --belt:64px; position:relative; margin-top:64px; border-radius:var(--r-panel); background:var(--dark); color:#fff; padding:60px 56px 64px; }
+.pl-g { position:relative; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); grid-template-rows:auto var(--belt) auto; }
+.pl-s { position:relative; padding:0 32px 40px 24px; }
+.pl-s.up { grid-row:1; }
+.pl-s.dn { grid-row:3; padding:40px 32px 0 24px; }
+.pl-s::before { content:""; position:absolute; left:0; width:1px; background:rgba(255,255,255,.32); }
+.pl-s.up::before { top:4px; bottom:calc(var(--belt) / -2); }
+.pl-s.dn::before { bottom:4px; top:calc(var(--belt) / -2); }
+.pl-s::after { content:""; position:absolute; z-index:2; left:-9px; width:18px; height:18px; border-radius:50%; background:var(--dark); box-shadow:inset 0 0 0 4px var(--acc); }
+.pl-s.up::after { bottom:calc(var(--belt) / -2 - 9px); }
+.pl-s.dn::after { top:calc(var(--belt) / -2 - 9px); }
+.pl-n { display:block; font-family:var(--fd); font-weight:700; font-size:var(--h2s); line-height:.9; letter-spacing:-0.01em; color:var(--acc); }
+.pl-s h3 { margin-top:16px; font-size:var(--h4); line-height:1.1; color:#fff; }
+.pl-s p { margin-top:10px; font-size:var(--body); line-height:1.5; color:rgba(255,255,255,.84); }
+.pl-belt { grid-row:2; grid-column:1 / -1; position:relative; }
+.pl-belt::before { content:""; position:absolute; left:0; right:6px; top:50%; height:4px; margin-top:-2px; border-radius:2px; background:repeating-linear-gradient(90deg, var(--acc) 0 14px, rgba(3,255,107,.25) 14px 24px); background-size:24px 4px; animation:beltx 1.2s linear infinite; }
+.pl-belt::after { content:""; position:absolute; right:6px; top:50%; width:12px; height:12px; border-right:3px solid var(--acc); border-top:3px solid var(--acc); transform:translateY(-50%) rotate(45deg); }
+@keyframes beltx { from { background-position:0 0; } to { background-position:24px 0; } }
+@keyframes belty { from { background-position:0 0; } to { background-position:0 20px; } }
+.fm .pl .tlink { position:absolute; right:56px; bottom:64px; color:#fff; }
+/* Mobile: sama linja pystyssä, hihna vasemmalla */
+.fm.m .ipo .hd { grid-template-columns:1fr; gap:16px; }
+.fm.m .pl { margin-top:32px; padding:36px 24px 40px; }
+.fm.m .pl-g { display:block; padding-left:38px; }
+.fm.m .pl-s, .fm.m .pl-s.dn { padding:0 0 34px; }
+.fm.m .pl-s.last { padding-bottom:0; }
+.fm.m .pl-s::before { display:none; }
+.fm.m .pl-s.up::after, .fm.m .pl-s.dn::after { left:-38px; top:3px; bottom:auto; }
+.fm.m .pl-s h3 { margin-top:12px; }
+.fm.m .pl-s p { margin-top:8px; }
+.fm.m .pl-belt { position:absolute; left:7px; top:8px; bottom:0; width:4px; }
+.fm.m .pl-belt::before { left:0; right:0; top:0; bottom:10px; height:auto; margin:0; background:repeating-linear-gradient(180deg, var(--acc) 0 12px, rgba(3,255,107,.25) 12px 20px); background-size:4px 20px; animation:belty 1.2s linear infinite; }
+.fm.m .pl-belt::after { right:auto; left:50%; top:auto; bottom:6px; width:10px; height:10px; border-top:0; border-right:3px solid var(--acc); border-bottom:3px solid var(--acc); transform:translateX(-50%) rotate(45deg); }
+.fm.m .pl .tlink { position:static; margin-top:32px; }
+@media (prefers-reduced-motion:reduce) { .pl-belt::before, .fm.m .pl-belt::before { animation:none; } }
 
 /* Since 1989: timeline on a hairline with dots */
 .tl { list-style:none; margin:64px 0 0; padding:0; position:relative; display:grid; grid-template-columns:repeat(3,1fr); }
@@ -1154,94 +1108,48 @@
 
 
 /* One team, full scope: seven steps in one hairline row, then the line where our scope ends */
+/* About: prosessi yhtenä kuljetinlinjana. Sama kieli kuin How We Deliverin raide (sininen, vihreä hihna, asemat),
+   mutta yksi pinta seitsemän laatikon sijaan: vaiheet lippuina hihnan ylä- ja alapuolella (Olli 9.12.) */
 .ipo { background:var(--paper); padding:var(--sec) var(--gut); }
-.ipo .hd { display:grid; grid-template-columns:minmax(0,1fr) 440px; gap:56px; align-items:end; }
-.ipo h2 { margin-top:22px; }
-.ipo .hd p { font-size:var(--lead); color:var(--ink2); }
-.rl { --g:40px; --c:calc((1296px - 4 * var(--g)) / 5); position:relative; margin-top:64px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:auto 214px; column-gap:var(--g); }
-.rl .lab { font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink2); }
-/* ends: biggest weight, span both rows */
-/* ends: content height, centred on the rail line (rail at --ry from the top of the map) */
-.rl { --ph:320px; --ry:calc(var(--ph) + 36px); }
-.rl .endw { grid-row:1 / 3; grid-column:1; position:relative; }
-.rl .endw.e2 { grid-column:5; }
-.rl .endw > .end { position:absolute; left:0; right:0; top:var(--ry); transform:translateY(-50%); }
-.rl .end .core { background:#fff; padding:30px 28px 30px; display:flex; flex-direction:column; gap:18px; }
-.rl .end ul { list-style:none; margin:0; padding:0; display:grid; gap:16px; }
-.rl .end li { font-size:var(--body); line-height:1.55; color:var(--ink); padding-top:12px; border-top:1px solid var(--line); }
-.rl .end li:first-child { border-top:0; padding-top:0; }
-.rl .end .lab { display:flex; align-items:center; gap:10px; color:var(--dark); }
-.rl .end .lab::before { content:""; width:10px; height:10px; border-radius:50%; background:var(--acc); box-shadow:0 0 0 3px rgba(3,255,107,.2); }
-/* phases: blue panels standing on the rail */
-.rl .ph { grid-row:1; grid-column:var(--col); height:var(--ph); border-radius:var(--r-panel); background:var(--dark); color:#fff; padding:26px 24px 26px; display:flex; flex-direction:column; }
-.rl .ph .lab { color:var(--acc); }
-.rl .ph h3 { margin-top:10px; font-size:var(--h4); line-height:1.1; color:#fff; min-height:2.3em; }
-.rl .ph ol { list-style:none; margin:18px 0 0; padding:0; border-top:1px solid rgba(255,255,255,.18); }
-.rl .ph li { padding:9px 0; border-bottom:1px solid rgba(255,255,255,.12); font-size:var(--body); color:rgba(255,255,255,.86); }
-.rl .ph li:last-child { border-bottom:0; padding-bottom:0; }
-/* the rail row */
-.rl .rail { grid-column:1 / 6; grid-row:2; position:relative; }
-.rl .belt { position:absolute; left:var(--c); right:var(--c); top:34px; height:4px; border-radius:2px; background:repeating-linear-gradient(90deg, var(--acc) 0 14px, rgba(3,255,107,.25) 14px 24px); background-size:24px 4px; animation:beltx 1.2s linear infinite; }
-@keyframes beltx { from { background-position:0 0; } to { background-position:24px 0; } }
-.rl .belt::after { content:""; position:absolute; right:-2px; top:50%; width:12px; height:12px; border-right:3px solid var(--acc); border-top:3px solid var(--acc); transform:translateY(-50%) rotate(45deg); }
-.rl .stn { position:absolute; top:0; width:2px; height:34px; background:rgba(36,21,186,.35); transform:translateX(-1px); }
-.rl .stn::after { content:""; position:absolute; left:50%; bottom:-9px; width:18px; height:18px; border-radius:50%; background:var(--dark); box-shadow:inset 0 0 0 4px var(--acc); transform:translateX(-50%); }
-.rl .s1 { left:calc(var(--c) * 1.5 + var(--g)); }
-.rl .s2 { left:calc(var(--c) * 2.5 + var(--g) * 2); }
-.rl .s3 { left:calc(var(--c) * 3.5 + var(--g) * 3); }
-/* handovers: cards riding the rail between two phases */
-.rl .ho { position:absolute; top:62px; width:228px; }
-.rl .ho .core { background:#fff; padding:18px 20px 20px; display:grid; gap:8px; }
-.rl .ho ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
-.rl .ho li { font-size:var(--body); line-height:1.55; color:var(--ink); padding-top:10px; border-top:1px solid var(--line); }
-.rl .ho li:first-child { border-top:0; padding-top:0; } /* erottimet kuten You bring -kortissa (Olli 9.12.: bulletit vaikea erottaa) */
-.rl .h1x { left:calc(var(--c) * 2 + var(--g) * 1.5 - 114px); }
-.rl .h2x { left:calc(var(--c) * 3 + var(--g) * 2.5 - 114px); }
-.rl .ho::before { content:""; position:absolute; left:50%; top:-26px; width:2px; height:26px; background:rgba(36,21,186,.35); }
-/* Mobile: the same rail, vertical */
-.fm.m .ipo .hd { grid-template-columns:1fr; gap:16px; }
-.rlv { margin-top:32px; display:flex; flex-direction:column; align-items:stretch; }
-.rlv .lab { font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink2); }
-.rlv .end .core { background:#fff; padding:22px 22px 24px; display:grid; gap:14px; }
-.rlv .end ul { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
-.rlv .end li { font-size:var(--body); line-height:1.55; color:var(--ink); padding-top:10px; border-top:1px solid var(--line); }
-.rlv .end li:first-child { border-top:0; padding-top:0; }
-.rlv .end .lab { display:flex; align-items:center; gap:10px; color:var(--dark); }
-.rlv .end .lab::before { content:""; width:10px; height:10px; border-radius:50%; background:var(--acc); box-shadow:0 0 0 3px rgba(3,255,107,.2); }
-.rlv .ph { border-radius:var(--r-panel); background:var(--dark); color:#fff; padding:22px 22px 22px; }
-.rlv .ph .lab { color:var(--acc); }
-.rlv .ph h3 { margin-top:8px; font-size:var(--h4); line-height:1.1; color:#fff; }
-.rlv .ph ol { list-style:none; margin:14px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px 16px; }
-.rlv .ph li { font-size:var(--body); color:rgba(255,255,255,.86); }
-.rlv .ho { margin:0 22px; }
-.rlv .ho .core { background:#fff; padding:16px 18px 18px; display:grid; gap:8px; }
-.rlv .ho ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
-.rlv .ho li { font-size:var(--body); line-height:1.55; color:var(--ink); padding-top:10px; border-top:1px solid var(--line); }
-.rlv .ho li:first-child { border-top:0; padding-top:0; }
-.rlv .lnk { position:relative; align-self:center; width:4px; height:40px; border-radius:2px; background:repeating-linear-gradient(180deg, var(--acc) 0 12px, rgba(3,255,107,.25) 12px 20px); background-size:4px 20px; animation:belty 1.2s linear infinite; }
-@keyframes belty { from { background-position:0 0; } to { background-position:0 20px; } }
-.rlv .lnk.last::after { content:""; position:absolute; left:50%; bottom:-4px; width:10px; height:10px; border-right:3px solid var(--acc); border-bottom:3px solid var(--acc); transform:translateX(-50%) rotate(45deg); }
-
-.ipo-foot { margin-top:48px; display:flex; justify-content:space-between; align-items:center; gap:32px; padding-top:28px; border-top:1px solid var(--line); font-size:var(--lead); color:var(--ink); }
-/* About: valkoinen tausta, koska seuraava osio (history) on paper */
 .ipo.w { background:#fff; }
-/* About: sama raide seitsemällä vaiheella (Olli 9.12.) */
-.rl.r7 { --g:12px; --cw:calc((100% - 6 * var(--g)) / 7); grid-template-columns:repeat(7,minmax(0,1fr)); }
-.rl.r7 .ph { height:auto; min-height:128px; padding:22px 14px 22px 16px; }
-.rl.r7 .ph h3 { min-height:0; margin-top:auto; font-size:20px; line-height:1.15; }
-.rl.r7 .rail { grid-column:1 / 8; }
-.rl.r7 .belt { left:calc(var(--cw) / 2); right:10px; }
-.rl.r7 .stn { left:calc(var(--cw) * var(--i) + var(--cw) / 2 + var(--g) * var(--i)); }
-.rl.r7 { grid-template-rows:auto 66px auto; }
-.rl.r7 .ds { grid-row:3; grid-column:var(--col); margin:0; padding:0 4px; font-size:var(--small); line-height:1.5; color:var(--ink2); }
-.rlv.r7 .ph { display:block; }
-.rlv.r7 .ph .hl2 { display:flex; align-items:baseline; gap:16px; }
-.rlv.r7 .ph p { margin-top:8px; font-size:var(--small); line-height:1.5; color:rgba(255,255,255,.86); }
-.ipo-end { margin-top:8px; display:flex; justify-content:flex-end; }
-.rlv.r7 .ph { padding:18px 22px; }
-.rlv.r7 .ph h3 { margin-top:0; font-size:20px; }
-.rlv.r7 .lnk { height:28px; }
-.fm.m .ipo-end { margin-top:32px; justify-content:flex-start; }
+.ipo .hd { display:grid; grid-template-columns:minmax(0,1fr) 440px; gap:56px; align-items:end; }
+.ipo h2 { margin-top:22px; max-width:15ch; }
+.ipo .hd p { font-size:var(--lead); color:var(--ink2); }
+.pl { --belt:64px; position:relative; margin-top:64px; border-radius:var(--r-panel); background:var(--dark); color:#fff; padding:60px 56px 64px; }
+.pl-g { position:relative; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); grid-template-rows:auto var(--belt) auto; }
+.pl-s { position:relative; padding:0 32px 40px 24px; }
+.pl-s.up { grid-row:1; }
+.pl-s.dn { grid-row:3; padding:40px 32px 0 24px; }
+.pl-s::before { content:""; position:absolute; left:0; width:1px; background:rgba(255,255,255,.32); }
+.pl-s.up::before { top:4px; bottom:calc(var(--belt) / -2); }
+.pl-s.dn::before { bottom:4px; top:calc(var(--belt) / -2); }
+.pl-s::after { content:""; position:absolute; z-index:2; left:-9px; width:18px; height:18px; border-radius:50%; background:var(--dark); box-shadow:inset 0 0 0 4px var(--acc); }
+.pl-s.up::after { bottom:calc(var(--belt) / -2 - 9px); }
+.pl-s.dn::after { top:calc(var(--belt) / -2 - 9px); }
+.pl-n { display:block; font-family:var(--fd); font-weight:700; font-size:var(--h2s); line-height:.9; letter-spacing:-0.01em; color:var(--acc); }
+.pl-s h3 { margin-top:16px; font-size:var(--h4); line-height:1.1; color:#fff; }
+.pl-s p { margin-top:10px; font-size:var(--body); line-height:1.5; color:rgba(255,255,255,.84); }
+.pl-belt { grid-row:2; grid-column:1 / -1; position:relative; }
+.pl-belt::before { content:""; position:absolute; left:0; right:6px; top:50%; height:4px; margin-top:-2px; border-radius:2px; background:repeating-linear-gradient(90deg, var(--acc) 0 14px, rgba(3,255,107,.25) 14px 24px); background-size:24px 4px; animation:beltx 1.2s linear infinite; }
+.pl-belt::after { content:""; position:absolute; right:6px; top:50%; width:12px; height:12px; border-right:3px solid var(--acc); border-top:3px solid var(--acc); transform:translateY(-50%) rotate(45deg); }
+@keyframes beltx { from { background-position:0 0; } to { background-position:24px 0; } }
+@keyframes belty { from { background-position:0 0; } to { background-position:0 20px; } }
+.fm .pl .tlink { position:absolute; right:56px; bottom:64px; color:#fff; }
+/* Mobile: sama linja pystyssä, hihna vasemmalla */
+.fm.m .ipo .hd { grid-template-columns:1fr; gap:16px; }
+.fm.m .pl { margin-top:32px; padding:36px 24px 40px; }
+.fm.m .pl-g { display:block; padding-left:38px; }
+.fm.m .pl-s, .fm.m .pl-s.dn { padding:0 0 34px; }
+.fm.m .pl-s.last { padding-bottom:0; }
+.fm.m .pl-s::before { display:none; }
+.fm.m .pl-s.up::after, .fm.m .pl-s.dn::after { left:-38px; top:3px; bottom:auto; }
+.fm.m .pl-s h3 { margin-top:12px; }
+.fm.m .pl-s p { margin-top:8px; }
+.fm.m .pl-belt { position:absolute; left:7px; top:8px; bottom:0; width:4px; }
+.fm.m .pl-belt::before { left:0; right:0; top:0; bottom:10px; height:auto; margin:0; background:repeating-linear-gradient(180deg, var(--acc) 0 12px, rgba(3,255,107,.25) 12px 20px); background-size:4px 20px; animation:belty 1.2s linear infinite; }
+.fm.m .pl-belt::after { right:auto; left:50%; top:auto; bottom:6px; width:10px; height:10px; border-top:0; border-right:3px solid var(--acc); border-bottom:3px solid var(--acc); transform:translateX(-50%) rotate(45deg); }
+.fm.m .pl .tlink { position:static; margin-top:32px; }
+@media (prefers-reduced-motion:reduce) { .pl-belt::before, .fm.m .pl-belt::before { animation:none; } }
 
 /* Since 1989: timeline on a hairline with dots */
 .tl { list-style:none; margin:64px 0 0; padding:0; position:relative; display:grid; grid-template-columns:repeat(3,1fr); }
@@ -1398,16 +1306,9 @@
 
 
 /* One team, full scope: seven steps in one hairline row, then the line where our scope ends */
-/* ends: biggest weight, span both rows */
-/* ends: content height, centred on the rail line (rail at --ry from the top of the map) */
-/* phases: blue panels standing on the rail */
-/* the rail row */
-/* handovers: cards riding the rail between two phases */
-.rl .ho li:first-child { border-top:0; padding-top:0; } /* erottimet kuten You bring -kortissa (Olli 9.12.: bulletit vaikea erottaa) */
-/* Mobile: the same rail, vertical */
-
-/* About: valkoinen tausta, koska seuraava osio (history) on paper */
-/* About: sama raide seitsemällä vaiheella (Olli 9.12.) */
+/* About: prosessi yhtenä kuljetinlinjana. Sama kieli kuin How We Deliverin raide (sininen, vihreä hihna, asemat),
+   mutta yksi pinta seitsemän laatikon sijaan: vaiheet lippuina hihnan ylä- ja alapuolella (Olli 9.12.) */
+/* Mobile: sama linja pystyssä, hihna vasemmalla */
 
 /* Since 1989: timeline on a hairline with dots */
 
@@ -1465,12 +1366,11 @@ body{overflow-x:hidden}
       <div class="ph-shot"><div class="in"><img loading="lazy" decoding="async" src="media/k10.jpg" alt="Finmatec mixing line with conveyors and service platforms in a food plant"><span class="tag">Finmatec line in a customer plant</span></div></div>
     </div>
   </section>
-  <!-- Prosessi: How We Deliverin raidevisuaali, Aboutin oma sisältö (Olli 9.12.: "pidä sisältö kuitenkin samana"). Vaiheet v2, Vaihekuvaukset 9.12. (canvas-ketju 6d46d68e), Jackstone-kortti poistettu. -->
+  <!-- Prosessi yhtenä kuljetinlinjana (Olli 9.12.: "ihan hirveä tyyli" seitsemästä laatikosta). Sisältö ennallaan: vaiheet v2, kuvaukset päätös 267. -->
   <section class="ipo w" id="scope">
     <div class="hd"><div><span class="eyebrow">What we do</span><h2>From the first drawing to service.</h2></div>
       <p>We combine our own engineering with machines from carefully selected partners. We plan, build and automate complete processing lines, plate freezing systems and BinStacker installations ourselves.</p></div>
-    <div class="rl r7" aria-label="From the first drawing to service"><div class="ph" style="--col:1"><span class="lab">01</span><h3>Design</h3></div><div class="ph" style="--col:2"><span class="lab">02</span><h3>Risk assessment</h3></div><div class="ph" style="--col:3"><span class="lab">03</span><h3>Manufacturing</h3></div><div class="ph" style="--col:4"><span class="lab">04</span><h3>FAT</h3></div><div class="ph" style="--col:5"><span class="lab">05</span><h3>Installation</h3></div><div class="ph" style="--col:6"><span class="lab">06</span><h3>Commissioning</h3></div><div class="ph" style="--col:7"><span class="lab">07</span><h3>Service</h3></div><div class="rail"><div class="belt" aria-hidden="true"></div><span class="stn" style="--i:0" aria-hidden="true"></span><span class="stn" style="--i:1" aria-hidden="true"></span><span class="stn" style="--i:2" aria-hidden="true"></span><span class="stn" style="--i:3" aria-hidden="true"></span><span class="stn" style="--i:4" aria-hidden="true"></span><span class="stn" style="--i:5" aria-hidden="true"></span><span class="stn" style="--i:6" aria-hidden="true"></span></div><p class="ds" style="--col:1">We start from your 2D drawings and model the whole process in 3D to fit your hall. Mechanical design, electrical design and automation are done in-house.</p><p class="ds" style="--col:2">Every delivery is risk-assessed and CE-marked. Mechanical and electrical guards are designed in, because the line is washed every day.</p><p class="ds" style="--col:3">We build the line in our own production in Kokkola.</p><p class="ds" style="--col:4">The whole line is tested at our premises before delivery.</p><p class="ds" style="--col:5">Our team installs the line in your plant, or your own or a local crew does it under our supervisor.</p><p class="ds" style="--col:6">We start the line up and train your team, so the line produces from day one.</p><p class="ds" style="--col:7">After handover, the same team supports your line with service and maintenance whenever you need it.</p></div>
-    <div class="ipo-end"><a class="tlink" href="how-we-deliver.html">How we deliver <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></div>
+    <div class="pl"><div class="pl-g" role="list" aria-label="From the first drawing to service"><div class="pl-belt" aria-hidden="true"></div><div class="pl-s up" role="listitem" style="grid-column:1 / span 2"><span class="pl-n">01</span><h3>Design</h3><p>We start from your 2D drawings and model the whole process in 3D to fit your hall. Mechanical design, electrical design and automation are done in-house.</p></div><div class="pl-s dn" role="listitem" style="grid-column:2 / span 2"><span class="pl-n">02</span><h3>Risk assessment</h3><p>Every delivery is risk-assessed and CE-marked. Mechanical and electrical guards are designed in, because the line is washed every day.</p></div><div class="pl-s up" role="listitem" style="grid-column:3 / span 2"><span class="pl-n">03</span><h3>Manufacturing</h3><p>We build the line in our own production in Kokkola.</p></div><div class="pl-s dn" role="listitem" style="grid-column:4 / span 2"><span class="pl-n">04</span><h3>FAT</h3><p>The whole line is tested at our premises before delivery.</p></div><div class="pl-s up" role="listitem" style="grid-column:5 / span 2"><span class="pl-n">05</span><h3>Installation</h3><p>Our team installs the line in your plant, or your own or a local crew does it under our supervisor.</p></div><div class="pl-s dn" role="listitem" style="grid-column:6 / span 2"><span class="pl-n">06</span><h3>Commissioning</h3><p>We start the line up and train your team, so the line produces from day one.</p></div><div class="pl-s up last" role="listitem" style="grid-column:7 / span 2"><span class="pl-n">07</span><h3>Service</h3><p>After handover, the same team supports your line with service and maintenance whenever you need it.</p></div></div><a class="tlink" href="how-we-deliver.html">How we deliver <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></div>
   </section>
   <!-- 4 Since 1989: Johannan copy B; virstanpylväät faktat 1, 53 to 57; avoimet 82 ja 83 -->
   <section class="sec paper" id="history">
@@ -1559,12 +1459,11 @@ body{overflow-x:hidden}
       <div class="ph-shot"><div class="in"><img loading="lazy" decoding="async" src="media/k10.jpg" alt="Finmatec mixing line with conveyors and service platforms in a food plant"><span class="tag">Finmatec line in a customer plant</span></div></div>
     </div>
   </section>
-  <!-- Prosessi: How We Deliverin raidevisuaali, Aboutin oma sisältö (Olli 9.12.: "pidä sisältö kuitenkin samana"). Vaiheet v2, Vaihekuvaukset 9.12. (canvas-ketju 6d46d68e), Jackstone-kortti poistettu. -->
+  <!-- Prosessi yhtenä kuljetinlinjana (Olli 9.12.: "ihan hirveä tyyli" seitsemästä laatikosta). Sisältö ennallaan: vaiheet v2, kuvaukset päätös 267. -->
   <section class="ipo w" id="scope">
     <div class="hd"><div><span class="eyebrow">What we do</span><h2>From the first drawing to service.</h2></div>
       <p>We combine our own engineering with machines from carefully selected partners. We plan, build and automate complete processing lines, plate freezing systems and BinStacker installations ourselves.</p></div>
-    <div class="rlv r7"><div class="ph"><div class="hl2"><span class="lab">01</span><h3>Design</h3></div><p>We start from your 2D drawings and model the whole process in 3D to fit your hall. Mechanical design, electrical design and automation are done in-house.</p></div><span class="lnk" aria-hidden="true"></span><div class="ph"><div class="hl2"><span class="lab">02</span><h3>Risk assessment</h3></div><p>Every delivery is risk-assessed and CE-marked. Mechanical and electrical guards are designed in, because the line is washed every day.</p></div><span class="lnk" aria-hidden="true"></span><div class="ph"><div class="hl2"><span class="lab">03</span><h3>Manufacturing</h3></div><p>We build the line in our own production in Kokkola.</p></div><span class="lnk" aria-hidden="true"></span><div class="ph"><div class="hl2"><span class="lab">04</span><h3>FAT</h3></div><p>The whole line is tested at our premises before delivery.</p></div><span class="lnk" aria-hidden="true"></span><div class="ph"><div class="hl2"><span class="lab">05</span><h3>Installation</h3></div><p>Our team installs the line in your plant, or your own or a local crew does it under our supervisor.</p></div><span class="lnk" aria-hidden="true"></span><div class="ph"><div class="hl2"><span class="lab">06</span><h3>Commissioning</h3></div><p>We start the line up and train your team, so the line produces from day one.</p></div><span class="lnk" aria-hidden="true"></span><div class="ph"><div class="hl2"><span class="lab">07</span><h3>Service</h3></div><p>After handover, the same team supports your line with service and maintenance whenever you need it.</p></div></div>
-    <div class="ipo-end"><a class="tlink" href="how-we-deliver.html">How we deliver <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></div>
+    <div class="pl"><div class="pl-g" role="list" aria-label="From the first drawing to service"><div class="pl-belt" aria-hidden="true"></div><div class="pl-s up" role="listitem" style="grid-column:1 / span 2"><span class="pl-n">01</span><h3>Design</h3><p>We start from your 2D drawings and model the whole process in 3D to fit your hall. Mechanical design, electrical design and automation are done in-house.</p></div><div class="pl-s dn" role="listitem" style="grid-column:2 / span 2"><span class="pl-n">02</span><h3>Risk assessment</h3><p>Every delivery is risk-assessed and CE-marked. Mechanical and electrical guards are designed in, because the line is washed every day.</p></div><div class="pl-s up" role="listitem" style="grid-column:3 / span 2"><span class="pl-n">03</span><h3>Manufacturing</h3><p>We build the line in our own production in Kokkola.</p></div><div class="pl-s dn" role="listitem" style="grid-column:4 / span 2"><span class="pl-n">04</span><h3>FAT</h3><p>The whole line is tested at our premises before delivery.</p></div><div class="pl-s up" role="listitem" style="grid-column:5 / span 2"><span class="pl-n">05</span><h3>Installation</h3><p>Our team installs the line in your plant, or your own or a local crew does it under our supervisor.</p></div><div class="pl-s dn" role="listitem" style="grid-column:6 / span 2"><span class="pl-n">06</span><h3>Commissioning</h3><p>We start the line up and train your team, so the line produces from day one.</p></div><div class="pl-s up last" role="listitem" style="grid-column:7 / span 2"><span class="pl-n">07</span><h3>Service</h3><p>After handover, the same team supports your line with service and maintenance whenever you need it.</p></div></div><a class="tlink" href="how-we-deliver.html">How we deliver <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></div>
   </section>
   <!-- 4 Since 1989: Johannan copy B; virstanpylväät faktat 1, 53 to 57; avoimet 82 ja 83 -->
   <section class="sec paper" id="history">
