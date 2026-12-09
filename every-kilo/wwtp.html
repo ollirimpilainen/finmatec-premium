@@ -948,13 +948,13 @@
    Tekstityylit design systemin asteikosta: title (h3), body-s 400 ja 600, cap (12 px, 700, 0.12em, isot kirjaimet).
    Rivivälit: otsikot 1.1, leipä ja cap 1.55. */
 
-/* Mallit: osio, hakemisto (3, 4 tai 5 saraketta), mallilohko */
+/* Mallit: osio, hakemisto (3, 4 tai 5 saraketta), mallilohko. Hakemiston kohdat ovat kortteja ilman hiusviivaa (variantti A, päätös 288). */
 .ao { padding:var(--sec) var(--gut) 32px; background:#fff; }
 .ao-s { padding:64px 0 88px; border-top:1px solid var(--line); scroll-margin-top:96px; }
-.ao-idx { list-style:none; margin:48px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 48px; }
-.ao-idx.c4 { grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 40px; }
-.ao-idx.c5 { grid-template-columns:repeat(5,minmax(0,1fr)); gap:0 32px; }
-.ao-idx li { display:grid; justify-items:start; align-content:start; gap:10px; padding:20px 0 4px; border-top:1.5px solid var(--ink); font-size:var(--body); line-height:1.55; color:var(--ink2); }
+.ao-idx { list-style:none; margin:48px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.ao-idx.c4 { grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.ao-idx.c5 { grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; }
+.ao-idx li { display:grid; justify-items:start; align-content:start; gap:10px; padding:28px 28px 30px; background:var(--paper); border-radius:var(--r-row); font-size:var(--body); line-height:1.55; color:var(--ink2); }
 .ao-idx b { font-weight:600; color:var(--ink); }
 .ao-idx .tlink { font-size:var(--body); }
 .ao-idx + .ao-s { margin-top:72px; }
@@ -1023,9 +1023,8 @@
 .fm.m .ao { padding:var(--sec) var(--gut) 24px; }
 .fm.m .ao.cont { padding-top:var(--sec); }
 .fm.m .ao.cont > .ao-s:first-child { border-top:0; padding-top:0; }
-.fm.m .ao-idx, .fm.m .ao-idx.c4, .fm.m .ao-idx.c5 { grid-template-columns:minmax(0,1fr); gap:0; margin-top:32px; }
-.fm.m .ao-idx li { gap:6px; padding:16px 0 18px; border-top:1px solid var(--line); }
-.fm.m .ao-idx li:first-child { border-top:1.5px solid var(--ink); }
+.fm.m .ao-idx, .fm.m .ao-idx.c4, .fm.m .ao-idx.c5 { grid-template-columns:minmax(0,1fr); gap:8px; margin-top:32px; }
+.fm.m .ao-idx li { gap:6px; padding:20px 20px 22px; }
 .fm.m .ao-idx + .ao-s { margin-top:32px; }
 .fm.m .ao > .sec-head + .ao-s { margin-top:28px; }
 .fm.m .ao-s { padding:40px 0 48px; scroll-margin-top:72px; }
@@ -2074,13 +2073,13 @@
    Tekstityylit design systemin asteikosta: title (h3), body-s 400 ja 600, cap (12 px, 700, 0.12em, isot kirjaimet).
    Rivivälit: otsikot 1.1, leipä ja cap 1.55. */
 
-/* Mallit: osio, hakemisto (3, 4 tai 5 saraketta), mallilohko */
+/* Mallit: osio, hakemisto (3, 4 tai 5 saraketta), mallilohko. Hakemiston kohdat ovat kortteja ilman hiusviivaa (variantti A, päätös 288). */
 .ao { padding:var(--sec) var(--gut) 32px; background:#fff; }
 .ao-s { padding:64px 0 88px; border-top:1px solid var(--line); scroll-margin-top:96px; }
-.ao-idx { list-style:none; margin:48px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 48px; }
-.ao-idx.c4 { grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 40px; }
-.ao-idx.c5 { grid-template-columns:repeat(5,minmax(0,1fr)); gap:0 32px; }
-.ao-idx li { display:grid; justify-items:start; align-content:start; gap:10px; padding:20px 0 4px; border-top:1.5px solid var(--ink); font-size:var(--body); line-height:1.55; color:var(--ink2); }
+.ao-idx { list-style:none; margin:48px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.ao-idx.c4 { grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.ao-idx.c5 { grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; }
+.ao-idx li { display:grid; justify-items:start; align-content:start; gap:10px; padding:28px 28px 30px; background:var(--paper); border-radius:var(--r-row); font-size:var(--body); line-height:1.55; color:var(--ink2); }
 .ao-idx b { font-weight:600; color:var(--ink); }
 .ao-idx .tlink { font-size:var(--body); }
 .ao-idx + .ao-s { margin-top:72px; }
@@ -2149,9 +2148,8 @@
 .fm.m .ao { padding:var(--sec) var(--gut) 24px; }
 .fm.m .ao.cont { padding-top:var(--sec); }
 .fm.m .ao.cont > .ao-s:first-child { border-top:0; padding-top:0; }
-.fm.m .ao-idx, .fm.m .ao-idx.c4, .fm.m .ao-idx.c5 { grid-template-columns:minmax(0,1fr); gap:0; margin-top:32px; }
-.fm.m .ao-idx li { gap:6px; padding:16px 0 18px; border-top:1px solid var(--line); }
-.fm.m .ao-idx li:first-child { border-top:1.5px solid var(--ink); }
+.fm.m .ao-idx, .fm.m .ao-idx.c4, .fm.m .ao-idx.c5 { grid-template-columns:minmax(0,1fr); gap:8px; margin-top:32px; }
+.fm.m .ao-idx li { gap:6px; padding:20px 20px 22px; }
 .fm.m .ao-idx + .ao-s { margin-top:32px; }
 .fm.m .ao > .sec-head + .ao-s { margin-top:28px; }
 .fm.m .ao-s { padding:40px 0 48px; scroll-margin-top:72px; }
@@ -2365,7 +2363,7 @@
    Tekstityylit design systemin asteikosta: title (h3), body-s 400 ja 600, cap (12 px, 700, 0.12em, isot kirjaimet).
    Rivivälit: otsikot 1.1, leipä ja cap 1.55. */
 
-/* Mallit: osio, hakemisto (3, 4 tai 5 saraketta), mallilohko */
+/* Mallit: osio, hakemisto (3, 4 tai 5 saraketta), mallilohko. Hakemiston kohdat ovat kortteja ilman hiusviivaa (variantti A, päätös 288). */
 
 /* Mallin tiedot: nimiö (cap) ja arvo (body-s) */
 
