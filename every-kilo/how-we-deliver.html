@@ -647,6 +647,16 @@
 /* P298 korjausajo 10.12.: tietosuojarivi lomakkeen alla */
 .fm .priv { margin-top:14px; font-size:var(--small); line-height:1.5; color:var(--ink2); font-weight:400; letter-spacing:0; text-transform:none; }
 .fm .priv a { color:inherit; text-decoration:underline; text-underline-offset:.2em; }
+
+/* 3D-linjan CAD-malli (päätös 293): still-kuva ensin, interaktiivinen malli latautuu klikkauksesta. */
+.cad3d { margin:48px 0 0; }
+.cad3d .fig { position:relative; aspect-ratio:16/9; border-radius:var(--r-card); overflow:hidden; background:var(--deep); }
+.cad3d .fig img, .cad3d .fig iframe { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border:0; display:block; }
+.cad3d .fig .btn { position:absolute; left:24px; bottom:24px; }
+.cad3d .cap { margin-top:16px; font-size:var(--small); line-height:1.45; color:var(--ink2); font-weight:400; letter-spacing:0; text-transform:none; }
+.fm.m .cad3d { margin-top:28px; }
+.fm.m .cad3d .fig { aspect-ratio:7/6; border-radius:var(--r-card-in); }
+.fm.m .cad3d .fig .btn { left:16px; right:auto; bottom:16px; width:auto; }
 </style>
 <style media="(max-width:760px)">
 /* ===== Finmatec homepage stylesheet: the base for every page (shared by all 4 homepage artboards, unified 16.11.2026) ===== */
@@ -1281,6 +1291,16 @@
 .fm .rw .stmt em, .fm .flow h2 .hl { color:inherit; }
 .fm .flow h2 .hl { background:linear-gradient(var(--acc),var(--acc)) 0 92%/100% 9px no-repeat; }
 
+/* 3D-linjan CAD-malli (päätös 293): still-kuva ensin, interaktiivinen malli latautuu klikkauksesta. */
+.cad3d { margin:48px 0 0; }
+.cad3d .fig { position:relative; aspect-ratio:16/9; border-radius:var(--r-card); overflow:hidden; background:var(--deep); }
+.cad3d .fig img, .cad3d .fig iframe { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border:0; display:block; }
+.cad3d .fig .btn { position:absolute; left:24px; bottom:24px; }
+.cad3d .cap { margin-top:16px; font-size:var(--small); line-height:1.45; color:var(--ink2); font-weight:400; letter-spacing:0; text-transform:none; }
+.fm.m .cad3d { margin-top:28px; }
+.fm.m .cad3d .fig { aspect-ratio:7/6; border-radius:var(--r-card-in); }
+.fm.m .cad3d .fig .btn { left:16px; right:auto; bottom:16px; width:auto; }
+
 
 /* ===== Finmatec homepage stylesheet: the base for every page (shared by all 4 homepage artboards, unified 16.11.2026) ===== */
 /* Tokens: colour, type, radius, surface, rhythm. Mobile overrides at the bottom. */
@@ -1429,6 +1449,7 @@ body{overflow-x:hidden}
     <div class="sec-head"><div><h2 class="ne">We respect your existing process lines.</h2></div>
       <div><p class="lead">We start from your 2D drawings and model the whole process in 3D, to fit your ceiling height, pillars, floor drains and the machines you want to keep.</p>
       <p class="note">Building a new factory? Talk to us before it is built.</p></div></div>
+    <div class="cad3d" data-cad3d><div class="fig"><img loading="lazy" decoding="async" src="media/linja3d-still.jpg" alt="3D model of a minced poultry line: conveyors, screw conveyors, hoppers and service platforms with stairs, behind safety fencing" loading="lazy"><a class="btn sec s" href="../3d-linja/" target="_blank" rel="noopener">Turn the line in 3D <i><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div><p class="cap">A minced poultry line we designed, modelled in 3D.</p></div>
   </section>
   <!-- Vaiheblokki: yksi rata (Olli hyväksyi 17.11.). Ostaja tuo ja saa isoimmalla painolla, luovutukset radalla vaiheiden välissä,
        jokainen asia kerran. Lähteet: [N] 12 askelta, tarjous, sopimus, koulutus, tuki; [J] 2D ja 3D, from day one; [F] riskikartoitus ja CE; [P 19, 33] FAT -->
@@ -1485,6 +1506,7 @@ body{overflow-x:hidden}
     <div class="sec-head"><div><h2 class="ne">We respect your existing process lines.</h2></div>
       <div><p class="lead">We start from your 2D drawings and model the whole process in 3D, to fit your ceiling height, pillars, floor drains and the machines you want to keep.</p>
       <p class="note">Building a new factory? Talk to us before it is built.</p></div></div>
+    <div class="cad3d" data-cad3d><div class="fig"><img loading="lazy" decoding="async" src="media/linja3d-still-m.jpg" alt="3D model of a minced poultry line: conveyors, screw conveyors, hoppers and service platforms with stairs, behind safety fencing" loading="lazy"><a class="btn sec s" href="../3d-linja/" target="_blank" rel="noopener">Turn the line in 3D <i><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div><p class="cap">A minced poultry line we designed, modelled in 3D.</p></div>
   </section>
   <!-- Vaiheblokki: yksi rata (Olli hyväksyi 17.11.). Ostaja tuo ja saa isoimmalla painolla, luovutukset radalla vaiheiden välissä,
        jokainen asia kerran. Lähteet: [N] 12 askelta, tarjous, sopimus, koulutus, tuki; [J] 2D ja 3D, from day one; [F] riskikartoitus ja CE; [P 19, 33] FAT -->
@@ -1579,6 +1601,18 @@ window.DCLogic=function(){};
   if(el && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     (function step(){var half=el.scrollWidth/2;if(half>0)el.style.transform='translateX('+(-((Date.now()/1000*45)%half))+'px)';requestAnimationFrame(step);})();
   }
+  /* 3D-linjan CAD-malli (päätös 293): still-kuva ensin; klikkaus vaihtaa sen saman katselimen (3d-linja/) iframeen.
+     Mobiilissa ja kosketuslaitteella karkea malli, työpöydällä keski (päätös 170). */
+  [].forEach.call(document.querySelectorAll('[data-cad3d] .fig .btn'),function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var fig=a.parentNode, kevyt=fm.classList.contains('m')||window.matchMedia('(pointer: coarse)').matches;
+      var f=document.createElement('iframe');
+      f.src=a.getAttribute('href').split('?')[0]+'?embed=1&q='+(kevyt?'karkea':'keski');
+      f.title='3D model of a minced poultry line'; f.setAttribute('allow','fullscreen');
+      fig.innerHTML=''; fig.appendChild(f); f.focus();
+    });
+  });
 })();
 document.querySelectorAll('.bezel video:not([loop])').forEach(function (v) {
   function again() { if (!v.getAttribute('src')) return; v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }

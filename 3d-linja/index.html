@@ -66,6 +66,10 @@
     font-size:12px; letter-spacing:.02em; pointer-events:none;
   }
   .scale b{color:var(--paper); font-weight:500;}
+  /* Upotustila (?embed=1): sivujen How We Deliver ja Poultry Processing kehys, ei otsikkoriviä eikä mittoja. */
+  body.emb header, body.emb .scale{display:none;}
+  body.emb .hint{bottom:16px;}
+  body.still .hint, body.still .bar{display:none;}
   @media (max-width:720px){
     header{padding:13px 16px; gap:10px;}
     h1{font-size:15px;}
@@ -101,9 +105,15 @@ const stats = document.getElementById('stats');
 const scale = document.getElementById('scale');
 const picker = document.getElementById('picker');
 const fi = n => n.toLocaleString('fi-FI');
-hint.textContent = matchMedia('(pointer: coarse)').matches
-  ? 'Vedä pyörittääksesi, nipistä zoomataksesi'
-  : 'Vedä pyörittääksesi, rullaa zoomataksesi';
+const qs = new URLSearchParams(location.search);
+const emb = qs.has('embed');
+const still = qs.has('still');
+if (emb) { document.body.classList.add('emb'); document.documentElement.lang = 'en'; mv.setAttribute('camera-orbit', '38deg 68deg ' + ((innerWidth || 1280) < 720 ? '86%' : '74%')); }
+if (still) { document.body.classList.add('still'); mv.removeAttribute('auto-rotate'); }
+const coarse = matchMedia('(pointer: coarse)').matches;
+hint.textContent = emb
+  ? (coarse ? 'Drag to turn, pinch to zoom' : 'Drag to turn, scroll to zoom')
+  : (coarse ? 'Vedä pyörittääksesi, nipistä zoomataksesi' : 'Vedä pyörittääksesi, rullaa zoomataksesi');
 
 const presets = await fetch('report.json').then(r => r.json()).catch(() => []);
 let active = null;
@@ -124,7 +134,7 @@ function load(p, btn) {
 // saa tulkita kapeaksi ruuduksi.
 const leveys = innerWidth || document.documentElement.clientWidth || 1280;
 const kevyt = matchMedia('(pointer: coarse)').matches || leveys < 720;
-const haluttu = kevyt ? 'karkea' : 'keski';
+const haluttu = ['karkea','keski','tarkka'].includes(qs.get('q')) ? qs.get('q') : (kevyt ? 'karkea' : 'keski');
 const oletus = presets.findIndex(p => p.preset === haluttu);
 presets.forEach((p, i) => {
   const b = document.createElement('button');
@@ -141,6 +151,7 @@ mv.addEventListener('progress', e => {
   if (t === 1) setTimeout(() => bar.style.opacity = '0', 300);
 });
 mv.addEventListener('load', () => {
+  if (still) setTimeout(() => { window.__ready = true; }, 1500);
   const d = mv.getDimensions();
   const f = v => v.toFixed(1).replace('.', ',');
   scale.innerHTML = `<b>${f(d.x)} × ${f(d.z)} m</b> pohja, <b>${f(d.y)} m</b> korkea`;

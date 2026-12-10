@@ -548,6 +548,16 @@
 .fm .rw .stmt em, .fm .flow h2 .hl { color:inherit; }
 .fm .flow h2 .hl { background:linear-gradient(var(--acc),var(--acc)) 0 92%/100% 9px no-repeat; }
 
+/* 3D-linjan CAD-malli (päätös 293): still-kuva ensin, interaktiivinen malli latautuu klikkauksesta. */
+.cad3d { margin:48px 0 0; }
+.cad3d .fig { position:relative; aspect-ratio:16/9; border-radius:var(--r-card); overflow:hidden; background:var(--deep); }
+.cad3d .fig img, .cad3d .fig iframe { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border:0; display:block; }
+.cad3d .fig .btn { position:absolute; left:24px; bottom:24px; }
+.cad3d .cap { margin-top:16px; font-size:var(--small); line-height:1.45; color:var(--ink2); font-weight:400; letter-spacing:0; text-transform:none; }
+.fm.m .cad3d { margin-top:28px; }
+.fm.m .cad3d .fig { aspect-ratio:7/6; border-radius:var(--r-card-in); }
+.fm.m .cad3d .fig .btn { left:16px; right:auto; bottom:16px; width:auto; }
+
 
 
 /* ===== Finmatec homepage stylesheet: the base for every page (shared by all 4 homepage artboards, unified 16.11.2026) ===== */
@@ -1177,6 +1187,16 @@
 .fm .rw .stmt em, .fm .flow h2 .hl { color:inherit; }
 .fm .flow h2 .hl { background:linear-gradient(var(--acc),var(--acc)) 0 92%/100% 9px no-repeat; }
 
+/* 3D-linjan CAD-malli (päätös 293): still-kuva ensin, interaktiivinen malli latautuu klikkauksesta. */
+.cad3d { margin:48px 0 0; }
+.cad3d .fig { position:relative; aspect-ratio:16/9; border-radius:var(--r-card); overflow:hidden; background:var(--deep); }
+.cad3d .fig img, .cad3d .fig iframe { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border:0; display:block; }
+.cad3d .fig .btn { position:absolute; left:24px; bottom:24px; }
+.cad3d .cap { margin-top:16px; font-size:var(--small); line-height:1.45; color:var(--ink2); font-weight:400; letter-spacing:0; text-transform:none; }
+.fm.m .cad3d { margin-top:28px; }
+.fm.m .cad3d .fig { aspect-ratio:7/6; border-radius:var(--r-card-in); }
+.fm.m .cad3d .fig .btn { left:16px; right:auto; bottom:16px; width:auto; }
+
 
 
 /* ===== Finmatec homepage stylesheet: the base for every page (shared by all 4 homepage artboards, unified 16.11.2026) ===== */
@@ -1333,6 +1353,12 @@ body{overflow-x:hidden}
   <!-- 4 The line in 3D, pinned scrollytelling, 5 stations. First frame shown here; interactive artboards PoultryLinja3D / PoultryLinja3DMobile; proto: ui/poultry-3d/proto-embed.html -->
   <section class="l3d" id="line">
     <div class="pz3d-proto"><div data-emb-slot="0"></div></div>
+  </section>
+  <!-- cad3d: 3D-linjan CAD-malli (päätös 293) -->
+  <section class="wv w2" id="line-model">
+    <h2 class="ne">From drawing to a real line.</h2>
+    <p class="lead w2-lead">The drawing explains each step. This is the 3D model of a minced poultry line we designed. Turn it and zoom in.</p>
+    <div class="cad3d" data-cad3d><div class="fig"><img loading="lazy" decoding="async" src="media/linja3d-still.jpg" alt="3D model of a minced poultry line: conveyors, screw conveyors, hoppers and service platforms with stairs, behind safety fencing" loading="lazy"><a class="btn sec s" href="../3d-linja/" target="_blank" rel="noopener">Turn the line in 3D <i><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></div>
   </section>
 
 
@@ -1534,6 +1560,12 @@ body{overflow-x:hidden}
   <!-- 4 The line in 3D, pinned scrollytelling, 5 stations. First frame shown here; interactive artboards PoultryLinja3D / PoultryLinja3DMobile; proto: ui/poultry-3d/proto-embed.html -->
   <section class="l3d" id="line">
     <div class="pz3d-proto"><div data-emb-slot="0"></div></div>
+  </section>
+  <!-- cad3d: 3D-linjan CAD-malli (päätös 293) -->
+  <section class="wv w2" id="line-model">
+    <h2 class="ne">From drawing to a real line.</h2>
+    <p class="lead w2-lead">The drawing explains each step. This is the 3D model of a minced poultry line we designed. Turn it and zoom in.</p>
+    <div class="cad3d" data-cad3d><div class="fig"><img loading="lazy" decoding="async" src="media/linja3d-still-m.jpg" alt="3D model of a minced poultry line: conveyors, screw conveyors, hoppers and service platforms with stairs, behind safety fencing" loading="lazy"><a class="btn sec s" href="../3d-linja/" target="_blank" rel="noopener">Turn the line in 3D <i><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></div>
   </section>
 
 
@@ -2289,6 +2321,18 @@ document.addEventListener("DOMContentLoaded", function () { var el = document.qu
   if(el && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     (function step(){var half=el.scrollWidth/2;if(half>0)el.style.transform='translateX('+(-((Date.now()/1000*45)%half))+'px)';requestAnimationFrame(step);})();
   }
+  /* 3D-linjan CAD-malli (päätös 293): still-kuva ensin; klikkaus vaihtaa sen saman katselimen (3d-linja/) iframeen.
+     Mobiilissa ja kosketuslaitteella karkea malli, työpöydällä keski (päätös 170). */
+  [].forEach.call(document.querySelectorAll('[data-cad3d] .fig .btn'),function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var fig=a.parentNode, kevyt=fm.classList.contains('m')||window.matchMedia('(pointer: coarse)').matches;
+      var f=document.createElement('iframe');
+      f.src=a.getAttribute('href').split('?')[0]+'?embed=1&q='+(kevyt?'karkea':'keski');
+      f.title='3D model of a minced poultry line'; f.setAttribute('allow','fullscreen');
+      fig.innerHTML=''; fig.appendChild(f); f.focus();
+    });
+  });
 })();
 document.querySelectorAll('.bezel video:not([loop])').forEach(function (v) {
   function again() { if (!v.getAttribute('src')) return; v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
