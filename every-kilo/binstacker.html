@@ -1248,6 +1248,22 @@
 /* B-B21 korjausajo 11.12.: lomakkeen esitäytetyn tuotekentän nimiö Product näkyviin (oli vain ruudunlukijalle) */
 .fm label.f:has(input[data-prefill]) { gap:16px; }
 .fm label.f:has(input[data-prefill]) .sr { position:static; width:auto; height:auto; overflow:visible; clip:auto; flex:none; font-family:var(--fl); font-size:var(--cap); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink2); }
+/* K378 korjausajo 14.12.: kelluva nimiö, alaviivakenttä säilyy (päätökset 378 ja 68) */
+.fm label.f, .fm label.ta { position:relative; }
+.fm label.f > .fl, .fm label.ta > .fl { position:absolute; left:2px; top:15px; max-width:calc(100% - 4px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--mute); font-size:var(--body); line-height:22px; font-weight:400; letter-spacing:0; text-transform:none; pointer-events:none; transition:top .16s var(--ease), font-size .16s var(--ease), line-height .16s var(--ease); }
+.fm label.f input { padding-top:14px; }
+.fm label.ta { padding-top:30px; }
+.fm label.ta > .fl { top:22px; }
+.fm label.f input::placeholder, .fm label.ta textarea::placeholder { color:transparent; }
+.fm label.f:focus-within input::placeholder, .fm label.ta:focus-within textarea::placeholder { color:var(--mute); }
+.fm label.f:focus-within > .fl, .fm label.ta:focus-within > .fl, .fm label.f:has(input:not(:placeholder-shown)) > .fl, .fm label.ta:has(textarea:not(:placeholder-shown)) > .fl { top:2px; font-size:var(--small); line-height:18px; }
+.fm .rform label.ta.grow { padding-top:22px; }
+.fm .rform label.ta.grow > .fl { top:15px; }
+.fm .rform label.ta.grow:focus-within > .fl, .fm .rform label.ta.grow:has(textarea:not(:placeholder-shown)) > .fl { top:2px; }
+@media (prefers-reduced-motion: reduce) { .fm label.f > .fl, .fm label.ta > .fl { transition:none; } }
+/* K378B korjausajo 14.12.: tekstialueen nimiö rivittyy levossa eikä katkea, kelluessa yhdellä rivillä (päätökset 378 ja 397, auditti) */
+.fm label.ta > .fl { white-space:normal; text-overflow:clip; }
+.fm label.ta:focus-within > .fl, .fm label.ta:has(textarea:not(:placeholder-shown)) > .fl { white-space:nowrap; text-overflow:ellipsis; }
 </style>
 <style media="(max-width:760px)">
 /* ===== Finmatec homepage stylesheet: the base for every page (shared by all 4 homepage artboards, unified 16.11.2026) ===== */
@@ -2351,6 +2367,19 @@
 .fm .st:not(.star) .body h3, .fm .ao-tx h3, .fm .ao-s.cols > h3, .fm .sc .card h3, .fm .lcard h3, .fm .lcat h3, .fm .lwhy h3, .fm .crow .info h3, .fm .cert b { color:var(--dark); }
 /* A-S14 korjausajo 11.12.: mobiilin tekstilinkin alleviivaus tekstin levyinen ja tekstin alla (ei 44 px:n laatikon alareunassa) */
 .fm.m .tlink { border-bottom-color:transparent; text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:4px; }
+/* K388 korjausajo 14.12.: mobiilin tekstilinkit painoon 600 kuten desktopissa (päätös 388) */
+.fm.m .tlink { font-size:var(--btn); font-weight:600; }
+.fm.m .ao-idx .tlink, .fm.m .rx-h .tlink, .fm.m .ptn-grid .tlink, .fm.m .ncard .tlink, .fm.m .pl-tr .tlink, .fm.m .jobs .row .tlink { font-size:var(--body); font-weight:400; }
+/* K397 korjausajo 14.12.: samat tekstit kuin desktopissa, mobiilin asettelu mahduttaa ne (päätös 397) */
+.fm.m .nav { padding-left:14px; gap:8px; }
+.fm.m .nav .btn.mq { padding-left:14px; padding-right:6px; gap:8px; }
+.fm.m .burger { flex:0 0 44px; }
+.fm.m .ao-acts .btn { max-width:100%; white-space:normal; text-align:left; text-wrap:balance; line-height:1.25; min-height:52px; height:auto; padding-top:8px; padding-bottom:8px; }
+/* K430J korjausajo 14.12.: mobiilin On this page avaa saman ankkurilistan kuin desktopin ankkuripalkki (päätös 430) */
+.fm.m .anc .jl { position:absolute; left:var(--gut); right:var(--gut); top:60px; z-index:4; margin:0; padding:8px; list-style:none; display:grid; gap:2px; background:#fff; border-radius:24px; box-shadow:0 0 0 1px var(--line), 0 24px 48px -18px rgba(13,14,43,.28); }
+.fm.m .anc .jl[hidden] { display:none; }
+.fm.m .anc .jl a { display:flex; align-items:center; min-height:48px; padding:0 16px; border-radius:16px; font-size:var(--btn); font-weight:600; line-height:1.2; letter-spacing:0; text-transform:none; color:var(--ink); text-decoration:none; }
+.fm.m .anc .jl a[aria-current] { background:var(--soft); color:var(--dark); }
 
 
 /* ===== Finmatec homepage stylesheet: the base for every page (shared by all 4 homepage artboards, unified 16.11.2026) ===== */
@@ -2489,6 +2518,7 @@
 /* R1-38 korjausajo 11.12.: mobiilin vertailukorteissa arvot rivin alalinjaan, kun tunniste rivittyy */
 .fm.m .ao-mc dl > div { display:flex; flex-direction:column; }
 .fm.m .ao-mc dl > div > dd { margin-top:auto; padding-top:4px; }
+/* K388 korjausajo 14.12.: mobiilin tekstilinkit painoon 600 kuten desktopissa (päätös 388) */
 
 
 /* ===== Finmatec homepage stylesheet: the base for every page (shared by all 4 homepage artboards, unified 16.11.2026) ===== */
@@ -2625,6 +2655,22 @@
 .fm.m .fb2 .grid > div:last-child:nth-child(even) { grid-column:span 2; }
 /* F3-D-S1 korjausajo 11.12.: mobiilissa puhelin- ja sähköpostilinkkien kosketusalue 44 px (padding ja negatiivinen marginaali, asettelu ennallaan) */
 .fm.m a[href^="tel:"], .fm.m a[href^="mailto:"] { display:inline-block; padding:14px 0; margin:-14px 0; }
+/* K378 korjausajo 14.12.: kelluva nimiö, alaviivakenttä säilyy (päätökset 378 ja 68) */
+.fm label.f, .fm label.ta { position:relative; }
+.fm label.f > .fl, .fm label.ta > .fl { position:absolute; left:2px; top:15px; max-width:calc(100% - 4px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--mute); font-size:var(--body); line-height:22px; font-weight:400; letter-spacing:0; text-transform:none; pointer-events:none; transition:top .16s var(--ease), font-size .16s var(--ease), line-height .16s var(--ease); }
+.fm label.f input { padding-top:14px; }
+.fm label.ta { padding-top:30px; }
+.fm label.ta > .fl { top:22px; }
+.fm label.f input::placeholder, .fm label.ta textarea::placeholder { color:transparent; }
+.fm label.f:focus-within input::placeholder, .fm label.ta:focus-within textarea::placeholder { color:var(--mute); }
+.fm label.f:focus-within > .fl, .fm label.ta:focus-within > .fl, .fm label.f:has(input:not(:placeholder-shown)) > .fl, .fm label.ta:has(textarea:not(:placeholder-shown)) > .fl { top:2px; font-size:var(--small); line-height:18px; }
+.fm .rform label.ta.grow { padding-top:22px; }
+.fm .rform label.ta.grow > .fl { top:15px; }
+.fm .rform label.ta.grow:focus-within > .fl, .fm .rform label.ta.grow:has(textarea:not(:placeholder-shown)) > .fl { top:2px; }
+@media (prefers-reduced-motion: reduce) { .fm label.f > .fl, .fm label.ta > .fl { transition:none; } }
+/* K378B korjausajo 14.12.: tekstialueen nimiö rivittyy levossa eikä katkea, kelluessa yhdellä rivillä (päätökset 378 ja 397, auditti) */
+.fm label.ta > .fl { white-space:normal; text-overflow:clip; }
+.fm label.ta:focus-within > .fl, .fm label.ta:has(textarea:not(:placeholder-shown)) > .fl { white-space:nowrap; text-overflow:ellipsis; }
 </style>
 <style>
 html,body{margin:0;background:#fff}
@@ -2661,7 +2707,7 @@ body{overflow-x:hidden}
         
         <h1 class="ne">Bin storage that builds&nbsp;<em>upwards</em>.</h1>
         <p class="lead">BinStacker stores full and empty 200&nbsp;l Euro bins, Dolavs and stainless steel containers automatically, on as many floors as your ceiling height allows. With weighing and RFID or barcode at the infeed, every bin is traceable.</p>
-        <div class="ph-keys"><div><b>5</b><span class="mono">Models</span></div><div><b>2&nbsp;450</b><span class="mono">Bins in the largest</span></div><div><b>8</b><span class="mono">Floors in the largest</span></div></div>
+        <div class="ph-keys"><div><b>5</b><span class="mono">Models</span></div><div><b>2&nbsp;450</b><span class="mono">Bins in the largest model</span></div><div><b>8</b><span class="mono">Floors in the largest model</span></div></div>
         <div class="ph-ctas"><a class="btn pri qk" href="#contact">Request a quote <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a><a class="btn ghost" href="#models">See the models <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div>
       </div>
       <div class="ph-shot"><div class="in prod"><img loading="lazy" decoding="async" src="media/binstacker.webp" alt="BinStacker automated multi-level storage for bins, 3D model"><span class="tag">Automated multi-level bin store</span></div></div>
@@ -2742,10 +2788,10 @@ body{overflow-x:hidden}
       <div class="ppl"><div><span class="av"><img loading="lazy" decoding="async" src="media/mats.webp" alt="Mats Strandvall"></span><span><b>Mats Strandvall</b><span>Sales Director</span><span><a href="tel:+358400862694">+358&nbsp;40&nbsp;086&nbsp;2694</a></span></span></div><div><span class="av"><img loading="lazy" decoding="async" src="media/anders.webp" alt="Anders Asplund"></span><span><b>Anders Asplund</b><span>CEO</span><span><a href="tel:+358505050587">+358&nbsp;50&nbsp;505&nbsp;0587</a></span></span></div></div></div>
     <div class="form"><div class="in">
       <span class="lab" id="req-l">What is your request?</span>
-      <div class="chips" role="group" aria-labelledby="req-l"><button type="button" class="chip opt" data-topic="new" aria-pressed="false">New project or line</button><button type="button" class="chip opt" data-topic="budget" aria-pressed="false">Budget quote</button><button type="button" class="chip opt" data-topic="technical" aria-pressed="false">Technical question</button><button type="button" class="chip opt" data-topic="service" aria-pressed="false">Service</button></div>
-      <div class="f2"><label class="f"><span class="sr">Name</span><input type="text" name="name" placeholder="Name" autocomplete="name"></label><label class="f"><span class="sr">Company</span><input type="text" name="company" placeholder="Company" autocomplete="organization"></label><label class="f"><span class="sr">Work email</span><input type="email" name="work-email" placeholder="Work email" autocomplete="email"></label><label class="f"><span class="sr">Phone</span><input type="tel" name="phone" placeholder="Phone" autocomplete="tel"></label></div>
-      <label class="f"><span class="sr">Product</span><input type="text" name="product" value="BinStacker" data-prefill="product"></label>
-      <label class="ta"><span class="sr">Bins, volumes and premises</span><textarea name="details" placeholder="Bins, volumes and premises"></textarea></label>
+      <div class="chips" role="group" aria-labelledby="req-l"><button type="button" class="chip opt on" data-topic="demo" aria-pressed="true">Demo</button><button type="button" class="chip opt" data-topic="new" aria-pressed="false">New project or line</button><button type="button" class="chip opt" data-topic="budget" aria-pressed="false">Budget quote</button><button type="button" class="chip opt" data-topic="technical" aria-pressed="false">Technical question</button><button type="button" class="chip opt" data-topic="service" aria-pressed="false">Service</button></div>
+      <div class="f2"><label class="f"><span class="fl">Name</span><input type="text" name="name" placeholder=" " autocomplete="name"></label><label class="f"><span class="fl">Company</span><input type="text" name="company" placeholder=" " autocomplete="organization"></label><label class="f"><span class="fl">Work email</span><input type="email" name="work-email" placeholder=" " autocomplete="email"></label><label class="f"><span class="fl">Phone</span><input type="tel" name="phone" placeholder=" " autocomplete="tel"></label></div>
+      <label class="f"><span class="fl">Product</span><input placeholder=" " type="text" name="product" value="BinStacker" data-prefill="product"></label>
+      <label class="ta"><span class="fl">Bins, volumes and premises</span><textarea name="details" placeholder=" "></textarea></label>
       <a class="btn pri qk" href="#">Request a demo <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a>
     <p class="priv">By sending, you accept our <a href="privacy-policy.html">Privacy Policy</a>.</p>
     </div></div>
@@ -2761,30 +2807,30 @@ body{overflow-x:hidden}
 <template id="tm"><div class="fm m">
   <!-- 1 Tuotehero (Mixers-pohjan .phero): murupolku, lupaus, kolme avainlukua esitteestä, renderöinti -->
   <section class="phero">
-    <nav class="nav"><a href="index.html" aria-label="Finmatec home"><img loading="lazy" decoding="async" class="logoimg" src="media/finmatec-logo.svg" alt="Finmatec"></a><a class="btn pri qk mq" href="#contact">Quote <i><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a><button class="burger" type="button" aria-label="Open menu"><span></span><span></span><span></span></button></nav>
+    <nav class="nav"><a href="index.html" aria-label="Finmatec home"><img loading="lazy" decoding="async" class="logoimg" src="media/finmatec-logo.svg" alt="Finmatec"></a><a class="btn pri qk mq" href="#contact">Request a quote <i><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a><button class="burger" type="button" aria-label="Open menu"><span></span><span></span><span></span></button></nav>
     <div class="ph-grid">
       <div>
         <nav class="crumb" aria-label="Breadcrumb"><a href="products.html">Products</a><span aria-hidden="true">/</span><span aria-current="page">BinStacker</span></nav>
         
         <h1 class="ne">Bin storage that builds&nbsp;<em>upwards</em>.</h1>
         <p class="lead">BinStacker stores full and empty 200&nbsp;l Euro bins, Dolavs and stainless steel containers automatically, on as many floors as your ceiling height allows. With weighing and RFID or barcode at the infeed, every bin is traceable.</p>
-        <div class="ph-keys"><div><b>5</b><span class="mono">Models</span></div><div><b>2&nbsp;450</b><span class="mono">Bins in the largest</span></div><div><b>8</b><span class="mono">Floors in the largest</span></div></div>
+        <div class="ph-keys"><div><b>5</b><span class="mono">Models</span></div><div><b>2&nbsp;450</b><span class="mono">Bins in the largest model</span></div><div><b>8</b><span class="mono">Floors in the largest model</span></div></div>
         <div class="ph-ctas"><a class="btn pri qk" href="#contact">Request a quote <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a><a class="btn ghost" href="#models">See the models <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div>
       </div>
       <div class="ph-shot"><div class="in prod"><img loading="lazy" decoding="async" src="media/binstacker.webp" alt="BinStacker automated multi-level storage for bins, 3D model"><span class="tag">Automated multi-level bin store</span></div></div>
     </div>
   </section>
   <!-- 2 Ankkuripalkki (mobiili: hyppyvalikko) -->
-  <nav class="anc" aria-label="On this page"><button type="button" class="jump" aria-expanded="false"><span class="mono">On this page</span><b>Models</b><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg></button></nav>
+  <nav class="anc" aria-label="On this page"><button type="button" class="jump" aria-expanded="false" aria-controls="jl-sivubinstackeravoinmobile1"><span class="mono">On this page</span><b>Models</b><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg></button><ul class="jl" id="jl-sivubinstackeravoinmobile1" hidden><li><a href="#models" aria-current="true">Models</a></li><li><a href="#compare">Comparison</a></li><li><a href="#references">References</a></li><li><a href="#how">How it works</a></li><li><a href="#options">Options</a></li><li><a href="#hygiene">Hygiene</a></li><li><a href="#downloads">Downloads</a></li><li><a href="#service">Service</a></li><li><a href="#contact">Contact</a></li></ul></nav>
   <!-- 3 Mallit (mobiili): jokainen malli oma osionsa -->
   <section class="ao" id="models">
     <div class="sec-head"><div><h2 class="ne">Start with how many bins you&nbsp;store.</h2></div><p class="lead">Five models, from 126&nbsp;to&nbsp;2&nbsp;450 bins.</p></div>
     <ol class="ao-idx c5" aria-label="Five models"><li><b>Up&nbsp;to&nbsp;126&nbsp;bins</b><a class="tlink" href="#s100">Fahrenheit&nbsp;S100 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>4.4&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;312&nbsp;bins</b><a class="tlink" href="#s300">Fahrenheit&nbsp;S300 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>5.6&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;550&nbsp;bins</b><a class="tlink" href="#m550">Celsius&nbsp;M550 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>6.9&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;1&nbsp;020&nbsp;bins</b><a class="tlink" href="#m1000">Celsius&nbsp;M1000 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>8.2&nbsp;m&nbsp;high</span></li><li><b>Up&nbsp;to&nbsp;2&nbsp;450&nbsp;bins</b><a class="tlink" href="#l2500">Kelvin&nbsp;L2500 <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>9.5&nbsp;m&nbsp;high</span></li></ol>
-    <article class="ao-s" id="s100" aria-labelledby="s100-h"><div class="ao-top"><div class="ao-ph bs-ph bs-sm"><img loading="lazy" decoding="async" src="media/bs-s100.png" alt="BinStacker Fahrenheit S100, 3D model from the brochure" loading="lazy" decoding="async"></div><div class="ao-tx"><h3 id="s100-h">Up&nbsp;to&nbsp;126&nbsp;bins <span>Fahrenheit&nbsp;S100</span></h3><p class="ao-d">The smallest store: three floors, one storage lifter and FILO storage.</p><dl class="ao-dl"><div><dt>Capacity</dt><dd>126&nbsp;bins, 22.7&nbsp;t</dd></div><div><dt>Floors</dt><dd>3</dd></div><div><dt>Infeed and outfeed</dt><dd>30&nbsp;bins/h</dd></div><div><dt>Footprint</dt><dd>9.1&nbsp;x&nbsp;7.2&nbsp;m, 4.4&nbsp;m high</dd></div></dl></div></div><div class="ao-acts"><a class="btn pri" href="#contact?topic=budget&amp;product=Fahrenheit+S100">Request a quote for S100 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></article>
-    <article class="ao-s" id="s300" aria-labelledby="s300-h"><div class="ao-top"><div class="ao-ph bs-ph bs-sm"><img loading="lazy" decoding="async" src="media/bs-s300.png" alt="BinStacker Fahrenheit S300, 3D model from the brochure" loading="lazy" decoding="async"></div><div class="ao-tx"><h3 id="s300-h">Up&nbsp;to&nbsp;312&nbsp;bins <span>Fahrenheit&nbsp;S300</span></h3><p class="ao-d">One storage lifter on three or four floors, with FILO or FIFO storage.</p><dl class="ao-dl"><div><dt>Capacity</dt><dd>312&nbsp;bins, 56&nbsp;t</dd></div><div><dt>Floors</dt><dd>3 or 4</dd></div><div><dt>Infeed and outfeed</dt><dd>30&nbsp;bins/h</dd></div><div><dt>Footprint</dt><dd>15.5&nbsp;x&nbsp;9.5&nbsp;m, 5.6&nbsp;m high</dd></div></dl></div></div><div class="ao-acts"><a class="btn pri" href="#contact?topic=budget&amp;product=Fahrenheit+S300">Request a quote for S300 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></article>
-    <article class="ao-s" id="m550" aria-labelledby="m550-h"><div class="ao-top"><div class="ao-ph bs-ph"><img loading="lazy" decoding="async" src="media/bs-celsius-m550.jpg" alt="BinStacker Celsius M550 with storage lifter and roller door, 3D model" loading="lazy" decoding="async"></div><div class="ao-tx"><h3 id="m550-h">Up&nbsp;to&nbsp;550&nbsp;bins <span>Celsius&nbsp;M550</span></h3><p class="ao-d">One storage lifter on four, five or six floors, with FILO or FIFO storage.</p><dl class="ao-dl"><div><dt>Capacity</dt><dd>550&nbsp;bins, 99&nbsp;t</dd></div><div><dt>Floors</dt><dd>4, 5 or 6</dd></div><div><dt>Infeed and outfeed</dt><dd>30&nbsp;bins/h</dd></div><div><dt>Footprint</dt><dd>13.4&nbsp;x&nbsp;12.3&nbsp;m, 6.9&nbsp;m high</dd></div></dl></div></div><div class="ao-acts"><a class="btn pri" href="#contact?topic=budget&amp;product=Celsius+M550">Request a quote for M550 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></article>
-    <article class="ao-s" id="m1000" aria-labelledby="m1000-h"><div class="ao-top"><div class="ao-ph bs-ph"><img loading="lazy" decoding="async" src="media/bs-celsius-m1000.jpg" alt="BinStacker Celsius M1000 with infeed and outfeed buffer conveyors, 3D model" loading="lazy" decoding="async"></div><div class="ao-tx"><h3 id="m1000-h">Up&nbsp;to&nbsp;1&nbsp;020&nbsp;bins <span>Celsius&nbsp;M1000</span></h3><p class="ao-d">Four storage lifters and ten infeed and outfeed buffer conveyors as standard, with FIFO storage.</p><dl class="ao-dl"><div><dt>Capacity</dt><dd>1&nbsp;020&nbsp;bins, 183&nbsp;t</dd></div><div><dt>Floors</dt><dd>4, 5 or 6</dd></div><div><dt>Infeed and outfeed</dt><dd>120&nbsp;bins/h</dd></div><div><dt>Footprint</dt><dd>20.2&nbsp;x&nbsp;12.3&nbsp;m, 8.2&nbsp;m high</dd></div></dl></div></div><div class="ao-acts"><a class="btn pri" href="#contact?topic=budget&amp;product=Celsius+M1000">Request a quote for M1000 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></article>
-    <article class="ao-s" id="l2500" aria-labelledby="l2500-h"><div class="ao-top"><div class="ao-ph bs-ph"><img loading="lazy" decoding="async" src="media/bs-kelvin-l2500.jpg" alt="BinStacker Kelvin L2500 with two infeed and outfeed areas, 3D model from the brochure" loading="lazy" decoding="async"></div><div class="ao-tx"><h3 id="l2500-h">Up&nbsp;to&nbsp;2&nbsp;450&nbsp;bins <span>Kelvin&nbsp;L2500</span></h3><p class="ao-d">The largest store: eight storage lifters and ten infeed and outfeed buffer conveyors as standard, with FIFO storage.</p><dl class="ao-dl"><div><dt>Capacity</dt><dd>2&nbsp;450&nbsp;bins, 441&nbsp;t</dd></div><div><dt>Floors</dt><dd>6, 7 or 8</dd></div><div><dt>Infeed and outfeed</dt><dd>240&nbsp;bins/h</dd></div><div><dt>Footprint</dt><dd>39.9&nbsp;x&nbsp;12.3&nbsp;m, 9.5&nbsp;m high</dd></div></dl></div></div><div class="ao-acts"><a class="btn pri" href="#contact?topic=budget&amp;product=Kelvin+L2500">Request a quote for L2500 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></article>
+    <article class="ao-s" id="s100" aria-labelledby="s100-h"><div class="ao-top"><div class="ao-ph bs-ph bs-sm"><img loading="lazy" decoding="async" src="media/bs-s100.png" alt="BinStacker Fahrenheit S100, 3D model from the brochure" loading="lazy" decoding="async"></div><div class="ao-tx"><h3 id="s100-h">Up&nbsp;to&nbsp;126&nbsp;bins <span>Fahrenheit&nbsp;S100</span></h3><p class="ao-d">The smallest store: three floors, one storage lifter and FILO storage.</p><dl class="ao-dl"><div><dt>Capacity</dt><dd>126&nbsp;bins, 22.7&nbsp;t</dd></div><div><dt>Floors</dt><dd>3</dd></div><div><dt>Infeed and outfeed</dt><dd>30&nbsp;bins/h</dd></div><div><dt>Footprint</dt><dd>9.1&nbsp;x&nbsp;7.2&nbsp;m, 4.4&nbsp;m high</dd></div></dl></div></div><div class="ao-acts"><a class="btn pri" href="#contact?topic=budget&amp;product=Fahrenheit+S100">Request a quote for Fahrenheit&nbsp;S100 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></article>
+    <article class="ao-s" id="s300" aria-labelledby="s300-h"><div class="ao-top"><div class="ao-ph bs-ph bs-sm"><img loading="lazy" decoding="async" src="media/bs-s300.png" alt="BinStacker Fahrenheit S300, 3D model from the brochure" loading="lazy" decoding="async"></div><div class="ao-tx"><h3 id="s300-h">Up&nbsp;to&nbsp;312&nbsp;bins <span>Fahrenheit&nbsp;S300</span></h3><p class="ao-d">One storage lifter on three or four floors, with FILO or FIFO storage.</p><dl class="ao-dl"><div><dt>Capacity</dt><dd>312&nbsp;bins, 56&nbsp;t</dd></div><div><dt>Floors</dt><dd>3 or 4</dd></div><div><dt>Infeed and outfeed</dt><dd>30&nbsp;bins/h</dd></div><div><dt>Footprint</dt><dd>15.5&nbsp;x&nbsp;9.5&nbsp;m, 5.6&nbsp;m high</dd></div></dl></div></div><div class="ao-acts"><a class="btn pri" href="#contact?topic=budget&amp;product=Fahrenheit+S300">Request a quote for Fahrenheit&nbsp;S300 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></article>
+    <article class="ao-s" id="m550" aria-labelledby="m550-h"><div class="ao-top"><div class="ao-ph bs-ph"><img loading="lazy" decoding="async" src="media/bs-celsius-m550.jpg" alt="BinStacker Celsius M550 with storage lifter and roller door, 3D model" loading="lazy" decoding="async"></div><div class="ao-tx"><h3 id="m550-h">Up&nbsp;to&nbsp;550&nbsp;bins <span>Celsius&nbsp;M550</span></h3><p class="ao-d">One storage lifter on four, five or six floors, with FILO or FIFO storage.</p><dl class="ao-dl"><div><dt>Capacity</dt><dd>550&nbsp;bins, 99&nbsp;t</dd></div><div><dt>Floors</dt><dd>4, 5 or 6</dd></div><div><dt>Infeed and outfeed</dt><dd>30&nbsp;bins/h</dd></div><div><dt>Footprint</dt><dd>13.4&nbsp;x&nbsp;12.3&nbsp;m, 6.9&nbsp;m high</dd></div></dl></div></div><div class="ao-acts"><a class="btn pri" href="#contact?topic=budget&amp;product=Celsius+M550">Request a quote for Celsius&nbsp;M550 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></article>
+    <article class="ao-s" id="m1000" aria-labelledby="m1000-h"><div class="ao-top"><div class="ao-ph bs-ph"><img loading="lazy" decoding="async" src="media/bs-celsius-m1000.jpg" alt="BinStacker Celsius M1000 with infeed and outfeed buffer conveyors, 3D model" loading="lazy" decoding="async"></div><div class="ao-tx"><h3 id="m1000-h">Up&nbsp;to&nbsp;1&nbsp;020&nbsp;bins <span>Celsius&nbsp;M1000</span></h3><p class="ao-d">Four storage lifters and ten infeed and outfeed buffer conveyors as standard, with FIFO storage.</p><dl class="ao-dl"><div><dt>Capacity</dt><dd>1&nbsp;020&nbsp;bins, 183&nbsp;t</dd></div><div><dt>Floors</dt><dd>4, 5 or 6</dd></div><div><dt>Infeed and outfeed</dt><dd>120&nbsp;bins/h</dd></div><div><dt>Footprint</dt><dd>20.2&nbsp;x&nbsp;12.3&nbsp;m, 8.2&nbsp;m high</dd></div></dl></div></div><div class="ao-acts"><a class="btn pri" href="#contact?topic=budget&amp;product=Celsius+M1000">Request a quote for Celsius&nbsp;M1000 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></article>
+    <article class="ao-s" id="l2500" aria-labelledby="l2500-h"><div class="ao-top"><div class="ao-ph bs-ph"><img loading="lazy" decoding="async" src="media/bs-kelvin-l2500.jpg" alt="BinStacker Kelvin L2500 with two infeed and outfeed areas, 3D model from the brochure" loading="lazy" decoding="async"></div><div class="ao-tx"><h3 id="l2500-h">Up&nbsp;to&nbsp;2&nbsp;450&nbsp;bins <span>Kelvin&nbsp;L2500</span></h3><p class="ao-d">The largest store: eight storage lifters and ten infeed and outfeed buffer conveyors as standard, with FIFO storage.</p><dl class="ao-dl"><div><dt>Capacity</dt><dd>2&nbsp;450&nbsp;bins, 441&nbsp;t</dd></div><div><dt>Floors</dt><dd>6, 7 or 8</dd></div><div><dt>Infeed and outfeed</dt><dd>240&nbsp;bins/h</dd></div><div><dt>Footprint</dt><dd>39.9&nbsp;x&nbsp;12.3&nbsp;m, 9.5&nbsp;m high</dd></div></dl></div></div><div class="ao-acts"><a class="btn pri" href="#contact?topic=budget&amp;product=Kelvin+L2500">Request a quote for Kelvin&nbsp;L2500 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div></article>
   </section>
 
 
@@ -2854,10 +2900,10 @@ body{overflow-x:hidden}
       <div class="ppl"><div><span class="av"><img loading="lazy" decoding="async" src="media/mats.webp" alt="Mats Strandvall"></span><span><b>Mats Strandvall</b><span>Sales Director</span><span><a href="tel:+358400862694">+358&nbsp;40&nbsp;086&nbsp;2694</a></span></span></div><div><span class="av"><img loading="lazy" decoding="async" src="media/anders.webp" alt="Anders Asplund"></span><span><b>Anders Asplund</b><span>CEO</span><span><a href="tel:+358505050587">+358&nbsp;50&nbsp;505&nbsp;0587</a></span></span></div></div></div>
     <div class="form"><div class="in">
       <span class="lab" id="req-l">What is your request?</span>
-      <div class="chips" role="group" aria-labelledby="req-l"><button type="button" class="chip opt" data-topic="new" aria-pressed="false">New project or line</button><button type="button" class="chip opt" data-topic="budget" aria-pressed="false">Budget quote</button><button type="button" class="chip opt" data-topic="technical" aria-pressed="false">Technical question</button><button type="button" class="chip opt" data-topic="service" aria-pressed="false">Service</button></div>
-      <div class="f2"><label class="f"><span class="sr">Name</span><input type="text" name="name" placeholder="Name" autocomplete="name"></label><label class="f"><span class="sr">Company</span><input type="text" name="company" placeholder="Company" autocomplete="organization"></label><label class="f"><span class="sr">Work email</span><input type="email" name="work-email" placeholder="Work email" autocomplete="email"></label><label class="f"><span class="sr">Phone</span><input type="tel" name="phone" placeholder="Phone" autocomplete="tel"></label></div>
-      <label class="f"><span class="sr">Product</span><input type="text" name="product" value="BinStacker" data-prefill="product"></label>
-      <label class="ta"><span class="sr">Bins, volumes and premises</span><textarea name="details" placeholder="Bins, volumes and premises"></textarea></label>
+      <div class="chips" role="group" aria-labelledby="req-l"><button type="button" class="chip opt on" data-topic="demo" aria-pressed="true">Demo</button><button type="button" class="chip opt" data-topic="new" aria-pressed="false">New project or line</button><button type="button" class="chip opt" data-topic="budget" aria-pressed="false">Budget quote</button><button type="button" class="chip opt" data-topic="technical" aria-pressed="false">Technical question</button><button type="button" class="chip opt" data-topic="service" aria-pressed="false">Service</button></div>
+      <div class="f2"><label class="f"><span class="fl">Name</span><input type="text" name="name" placeholder=" " autocomplete="name"></label><label class="f"><span class="fl">Company</span><input type="text" name="company" placeholder=" " autocomplete="organization"></label><label class="f"><span class="fl">Work email</span><input type="email" name="work-email" placeholder=" " autocomplete="email"></label><label class="f"><span class="fl">Phone</span><input type="tel" name="phone" placeholder=" " autocomplete="tel"></label></div>
+      <label class="f"><span class="fl">Product</span><input placeholder=" " type="text" name="product" value="BinStacker" data-prefill="product"></label>
+      <label class="ta"><span class="fl">Bins, volumes and premises</span><textarea name="details" placeholder=" "></textarea></label>
       <a class="btn pri qk" href="#">Request a demo <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a>
     <p class="priv">By sending, you accept our <a href="privacy-policy.html">Privacy Policy</a>.</p>
     </div></div>
@@ -2914,7 +2960,7 @@ window.DCLogic=function(){};
   window.addEventListener('resize',function(){fit();setup();}); fit(); setup();
   window.addEventListener('load',setup);
   /* films: hero only on desktop (mobile keeps the poster), others load when they come near */
-  function startVid(v){ if(!v.getAttribute('src')){ v.src=v.getAttribute('data-src'); } v.muted=true; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
+  function startVid(v){ if(!v.getAttribute('src')){ v.src=v.getAttribute('data-src'); } v.muted=true; if(v.closest('.vpaused')) return; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
   var vids=[].slice.call(document.querySelectorAll('video[data-src]'));
   var io=('IntersectionObserver' in window)? new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ startVid(e.target); io.unobserve(e.target); } }); },{rootMargin:'400px 0px'}) : null;
   vids.forEach(function(v){
@@ -2937,6 +2983,58 @@ window.DCLogic=function(){};
       f.title='3D model of a processing line'; f.setAttribute('allow','fullscreen');
       fig.innerHTML=''; fig.appendChild(f); f.focus();
     });
+  });
+
+  /* Päätös 374 (korjausajo 3, 14.12.2026): videokehysten tauko- ja toistopainike (WCAG 2.2.2). Painike pysäyttää kehyksen
+     kaikki videot ja niiden ristihäivytyksen; uudelleen painettaessa jatkaa. Mobiilin hero näyttää julisteen, joten painike piiloon. */
+  var vps=[].slice.call(document.querySelectorAll('.vpause'));
+  function vpVis(){ vps.forEach(function(b){ var v=b.parentNode.querySelector('video'); b.hidden=!!(v && v.hasAttribute('data-desktop') && fm.classList.contains('m')); }); }
+  vps.forEach(function(b){
+    var box=b.parentNode;
+    b.addEventListener('click',function(){
+      var stop=!box.classList.contains('vpaused');
+      box.classList.toggle('vpaused',stop); b.setAttribute('aria-label',stop?'Play video':'Pause video');
+      [].forEach.call(box.querySelectorAll('video'),function(v){ if(stop) v.pause(); else if(v.getAttribute('src')){ var q=v.play(); if(q&&q.catch)q.catch(function(){}); } });
+    });
+  });
+  vpVis(); window.addEventListener('resize',vpVis);
+  /* Päätökset 375 ja 397 (korjausajo 3): automaatiotasojen valitsin. Valinta vaihtaa vaiheiden tilat (data-manual, data-semi,
+     data-full) ja kapasiteettirivin (data-manual, data-semi; täysi taso = alkuperäinen teksti). Nuolinäppäimet liikkuvat tasojen välillä. */
+  [].forEach.call(document.querySelectorAll('.seg[role="radiogroup"]'),function(g){
+    var opts=[].slice.call(g.querySelectorAll('[data-lv]')), box=g.parentNode, cap=box.querySelector('.cap[data-manual]');
+    if(cap && !cap.hasAttribute('data-full')) cap.setAttribute('data-full',cap.innerHTML);
+    function pick(o,focus){
+      var lv=o.getAttribute('data-lv');
+      opts.forEach(function(x){ var on=x===o; x.classList.toggle('on',on); x.setAttribute('aria-checked',on?'true':'false'); x.tabIndex=on?0:-1; });
+      [].forEach.call(box.querySelectorAll('.level [data-'+lv+']'),function(st){ var t=st.getAttribute('data-'+lv); st.querySelector('small').textContent=t; st.classList.toggle('auto',t==='Automated'); st.classList.toggle('hand',t!=='Automated'); });
+      if(cap) cap.innerHTML=cap.getAttribute('data-'+lv);
+      if(focus) o.focus();
+    }
+    opts.forEach(function(o,i){
+      o.addEventListener('click',function(){ pick(o); });
+      o.addEventListener('keydown',function(e){
+        var k=e.key, j=-1;
+        if(k==='ArrowRight'||k==='ArrowDown') j=(i+1)%opts.length; else if(k==='ArrowLeft'||k==='ArrowUp') j=(i+opts.length-1)%opts.length;
+        else if(k===' '||k==='Enter') { e.preventDefault(); pick(o); return; }
+        if(j>-1){ e.preventDefault(); pick(opts[j],true); }
+      });
+    });
+  });
+})();
+/* korjausajo 4 (päätös 430): mobiilin On this page avaa saman ankkurilistan kuin desktopin ankkuripalkki */
+(function(){
+  [].forEach.call(document.querySelectorAll('.fm.m .anc .jump'),function(b){
+    var ul=b.parentNode.querySelector('.jl'); if(!ul) return;
+    var lab=b.querySelector('b');
+    function set(open){ ul.hidden=!open; b.setAttribute('aria-expanded',open?'true':'false'); }
+    b.addEventListener('click',function(e){ e.preventDefault(); set(ul.hidden); });
+    ul.addEventListener('click',function(e){
+      var a=e.target.closest('a'); if(!a) return;
+      [].forEach.call(ul.querySelectorAll('a'),function(x){ if(x===a) x.setAttribute('aria-current','true'); else x.removeAttribute('aria-current'); });
+      if(lab) lab.textContent=a.textContent; set(false);
+    });
+    document.addEventListener('click',function(e){ if(!ul.hidden && !b.parentNode.contains(e.target)) set(false); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !ul.hidden){ set(false); b.focus(); } });
   });
 })();
 document.querySelectorAll('.bezel video:not([loop])').forEach(function (v) {
@@ -3011,7 +3109,10 @@ document.querySelectorAll('[data-part="102"][data-ref]').forEach(function(el){va
    +'.pnav-m h4{margin:22px 0 6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5F617E}'
    +'.pnav-m a,.pnav-m .off{display:block;padding:12px 0;border-bottom:1px solid #ECEEF7;font-size:18px;font-weight:600;color:#0D0E2B;text-decoration:none}'
    +'.pnav-m .top a{border:0;padding:0;display:flex;align-items:center;min-height:44px}.pnav-m a[aria-current]{color:#2415BA}.pnav-m .off{color:#9a9cb3;font-weight:500}'
-   +'.pnav-m .q{display:flex;justify-content:center;margin-top:28px;padding:16px;border-radius:999px;background:#2415BA;color:#fff;border:0}';
+   +'.pnav-m .q{display:flex;justify-content:center;margin-top:28px;padding:16px;border-radius:999px;background:#2415BA;color:#fff;border:0}'
+   /* korjausajo 4 (päätös 430): desktopin apunavigaation yhteystiedot ja linkki myös mobiilivalikossa */
+   +'.pnav-m .mu{margin-top:28px;display:grid;gap:6px;font-size:15px;color:#3A3C5C}.pnav-m .mu>div{display:grid;gap:6px}.pnav-m .mu span{display:block}'
+   +'.pnav-m .mu a{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;font-size:15px;font-weight:600;color:#2415BA}.pnav-m .mu b{font-weight:600}';
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
   function key(t){return t.replace(/[▾\s]+$/,'').replace(/\s+/g,' ').trim().toLowerCase();}
   var byKey={}; MENU.forEach(function(m){byKey[m[0].toLowerCase()]=m;});
@@ -3045,6 +3146,7 @@ document.querySelectorAll('[data-part="102"][data-ref]').forEach(function(el){va
   mm.innerHTML='<div class="top"><a href="index.html"><img src="'+(logo?logo.getAttribute('src'):'')+'" alt="Finmatec"></a><button class="x" aria-label="Close menu">&times;</button></div>'
     +MENU.map(function(m){ return typeof m[1]==='string' ? '<div class="solo">'+item(m)+'</div>' : '<h4>'+esc(m[0])+'</h4>'+hub(m[2])+m[1].map(item).join(''); }).join('')
     +'<a class="q" href="contact.html">Request a quote</a>';
+  var ub=document.querySelector('.fm:not(.m) .util'); if(!ub) [].some.call(document.querySelectorAll('template'),function(t){ ub=t.content.querySelector('.util'); return !!ub; }); if(ub){ var mu=document.createElement('div'); mu.className='mu'; mu.innerHTML=ub.innerHTML; mm.appendChild(mu); }
   document.body.appendChild(mm);
   mm.querySelector('.x').addEventListener('click',function(){mm.classList.remove('open');});
   [].slice.call(document.querySelectorAll('.fm .burger')).forEach(function(b){ b.addEventListener('click',function(e){e.preventDefault(); mm.classList.add('open');}); });
@@ -3063,13 +3165,21 @@ document.querySelectorAll('[data-part="102"][data-ref]').forEach(function(el){va
     var c=e.target.closest('button.chip.opt'); if(!c) return;
     var g=c.closest('.chips')||c.parentNode;
     [].forEach.call(g.querySelectorAll('button.chip.opt'),function(b){ var on=b===c; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
+    /* korjausajo 3 (päätös 379): BinStackerin lomake, jonka lähetys on Request a demo: muu kuin Demo-valinta vaihtaa
+       lähetyspainikkeeksi sivuston Send request, Demo palauttaa Request a demo */
+    var f=c.closest('.form, form'); if(!f) return;
+    [].forEach.call(f.querySelectorAll('a.btn, button.btn'),function(b){
+      if(b.closest('.chips')) return; var t=b.firstChild; if(!t||t.nodeType!==3) return;
+      if(!b.dataset.demoLab){ if(!/^Request a demo/.test(t.nodeValue)) return; b.dataset.demoLab=t.nodeValue; }
+      t.nodeValue=c.getAttribute('data-topic')==='demo'?b.dataset.demoLab:'Send request ';
+    });
   });
   /* topic and product from the link: #contact?topic=technical&product=CMX%203000 or contact.html?topic=... */
   function params(){
     var q=location.search.slice(1); var h=location.hash; if(h.indexOf('?')>-1) q=(q?q+'&':'')+h.split('?')[1];
     var o={}; q.split('&').forEach(function(kv){ if(!kv) return; var p=kv.split('='); o[decodeURIComponent(p[0])]=decodeURIComponent((p[1]||'').replace(/\+/g,' ')); }); return o;
   }
-  var TOPIC={technical:/technical/i, budget:/budget/i, service:/service|something/i, business:/business/i, project:/new project/i};
+  var TOPIC={demo:/^demo$/i, technical:/technical/i, budget:/budget/i, service:/service|something/i, business:/business/i, project:/new project/i};
   function preselect(){
     var p=params(), form=(document.getElementById('contact')||fm).querySelector('.form, form');
     if(!form) return;
@@ -3080,6 +3190,10 @@ document.querySelectorAll('[data-part="102"][data-ref]').forEach(function(el){va
     if(p.product){
       var inp=[].slice.call(form.querySelectorAll('input')).filter(function(i){return /product|machine|mixer/i.test((i.name||'')+' '+(i.placeholder||'')+' '+(i.value||''));})[0];
       if(inp) inp.value=(/mixers?/i.test(inp.value)&&!/mixer/i.test(p.product)?inp.value+', ':'')+p.product;
+      /* no product field: the product name goes into the free text field (Olli 14.12., decision 217);
+         the CAD model on request link (request=cad) writes "CAD model for <machine>" (decision 452), editable */
+      var cad=p.request==='cad', ta=(inp&&!cad)?null:form.querySelector('textarea'), LINE=/^(Product: |CAD model for ).*/;
+      if(ta){ var line=(cad?'CAD model for ':'Product: ')+p.product; ta.value=LINE.test(ta.value)?ta.value.replace(LINE,line):line+'\n'+ta.value; }
     }
     var anchor=location.hash.split('?')[0];
     if(anchor.length>1){ var t=document.getElementById(anchor.slice(1)); if(t) setTimeout(function(){ t.scrollIntoView(); },60); }

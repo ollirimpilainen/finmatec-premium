@@ -743,6 +743,22 @@
 .fm.m .lsearch input { padding:12px 0; }
 .fm .pfacts a { color:var(--dark); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
 .fm.m .pfacts a { display:inline-block; padding:12px 0; margin:-12px 0; }
+/* K378 korjausajo 14.12.: kelluva nimiö, alaviivakenttä säilyy (päätökset 378 ja 68) */
+.fm label.f, .fm label.ta { position:relative; }
+.fm label.f > .fl, .fm label.ta > .fl { position:absolute; left:2px; top:15px; max-width:calc(100% - 4px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--mute); font-size:var(--body); line-height:22px; font-weight:400; letter-spacing:0; text-transform:none; pointer-events:none; transition:top .16s var(--ease), font-size .16s var(--ease), line-height .16s var(--ease); }
+.fm label.f input { padding-top:14px; }
+.fm label.ta { padding-top:30px; }
+.fm label.ta > .fl { top:22px; }
+.fm label.f input::placeholder, .fm label.ta textarea::placeholder { color:transparent; }
+.fm label.f:focus-within input::placeholder, .fm label.ta:focus-within textarea::placeholder { color:var(--mute); }
+.fm label.f:focus-within > .fl, .fm label.ta:focus-within > .fl, .fm label.f:has(input:not(:placeholder-shown)) > .fl, .fm label.ta:has(textarea:not(:placeholder-shown)) > .fl { top:2px; font-size:var(--small); line-height:18px; }
+.fm .rform label.ta.grow { padding-top:22px; }
+.fm .rform label.ta.grow > .fl { top:15px; }
+.fm .rform label.ta.grow:focus-within > .fl, .fm .rform label.ta.grow:has(textarea:not(:placeholder-shown)) > .fl { top:2px; }
+@media (prefers-reduced-motion: reduce) { .fm label.f > .fl, .fm label.ta > .fl { transition:none; } }
+/* K378B korjausajo 14.12.: tekstialueen nimiö rivittyy levossa eikä katkea, kelluessa yhdellä rivillä (päätökset 378 ja 397, auditti) */
+.fm label.ta > .fl { white-space:normal; text-overflow:clip; }
+.fm label.ta:focus-within > .fl, .fm label.ta:has(textarea:not(:placeholder-shown)) > .fl { white-space:nowrap; text-overflow:ellipsis; }
 </style>
 <style media="(max-width:760px)">
 
@@ -1482,6 +1498,15 @@
 .fm.m .lsearch input { padding:12px 0; }
 .fm .pfacts a { color:var(--dark); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
 .fm.m .pfacts a { display:inline-block; padding:12px 0; margin:-12px 0; }
+/* KTEL korjausajo 14.12.: tel- ja mailto-painikkeet, -kortit ja tekstilinkit pysyvät omassa asettelussaan mobiilissa (auditti, korjausajo 3) */
+.fm.m a.btn[href^="tel:"], .fm.m a.btn[href^="mailto:"] { display:flex; padding:0 8px 0 26px; margin:0; }
+.fm.m a.lrow[href^="tel:"], .fm.m a.lrow[href^="mailto:"] { display:flex; padding:12px 16px 12px 20px; margin:0; }
+.fm.m a.tlink[href^="tel:"], .fm.m a.tlink[href^="mailto:"] { display:inline-flex; padding:0 0 3px; margin:0; }
+/* K430C korjausajo 14.12.: Laitevälityksen mobiiliheaderissa Tarjouspyyntö omalla rivillään, jotta teksti mahtuu (päätökset 397 ja 430) */
+.fm.m .lnav { flex-wrap:wrap; row-gap:12px; }
+.fm.m .lnav .wb { order:1; flex:1 1 auto; }
+.fm.m .lnav .burger { order:2; flex:0 0 44px; margin-left:auto; }
+.fm.m .lnav .btn.cart { order:3; flex:1 0 100%; margin:0; }
 
 
 
@@ -1585,6 +1610,22 @@
 /* D-B14 korjausajo 11.12.: suodatinvalinnat mobiilissa yhdellä vaakarivillä, joka vierii (Laitteet 7 ei jää yksin toiselle riville) */
 /* R2-9 korjausajo 11.12.: Fazerin pyöreä merkki samaan optiseen kokoon kuin muut logot: kuvatiedoston valkoinen reunus kompensoitu skaalauksella 1,32 (näkyvä halkaisija noin 51 px:stä noin 67 px:iin desktopissa) */
 /* F3-D-S1 korjausajo 11.12.: mobiilissa puhelin- ja sähköpostilinkkien kosketusalue 44 px (padding ja negatiivinen marginaali, asettelu ennallaan) */
+/* K378 korjausajo 14.12.: kelluva nimiö, alaviivakenttä säilyy (päätökset 378 ja 68) */
+.fm label.f, .fm label.ta { position:relative; }
+.fm label.f > .fl, .fm label.ta > .fl { position:absolute; left:2px; top:15px; max-width:calc(100% - 4px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--mute); font-size:var(--body); line-height:22px; font-weight:400; letter-spacing:0; text-transform:none; pointer-events:none; transition:top .16s var(--ease), font-size .16s var(--ease), line-height .16s var(--ease); }
+.fm label.f input { padding-top:14px; }
+.fm label.ta { padding-top:30px; }
+.fm label.ta > .fl { top:22px; }
+.fm label.f input::placeholder, .fm label.ta textarea::placeholder { color:transparent; }
+.fm label.f:focus-within input::placeholder, .fm label.ta:focus-within textarea::placeholder { color:var(--mute); }
+.fm label.f:focus-within > .fl, .fm label.ta:focus-within > .fl, .fm label.f:has(input:not(:placeholder-shown)) > .fl, .fm label.ta:has(textarea:not(:placeholder-shown)) > .fl { top:2px; font-size:var(--small); line-height:18px; }
+.fm .rform label.ta.grow { padding-top:22px; }
+.fm .rform label.ta.grow > .fl { top:15px; }
+.fm .rform label.ta.grow:focus-within > .fl, .fm .rform label.ta.grow:has(textarea:not(:placeholder-shown)) > .fl { top:2px; }
+@media (prefers-reduced-motion: reduce) { .fm label.f > .fl, .fm label.ta > .fl { transition:none; } }
+/* K378B korjausajo 14.12.: tekstialueen nimiö rivittyy levossa eikä katkea, kelluessa yhdellä rivillä (päätökset 378 ja 397, auditti) */
+.fm label.ta > .fl { white-space:normal; text-overflow:clip; }
+.fm label.ta:focus-within > .fl, .fm label.ta:has(textarea:not(:placeholder-shown)) > .fl { white-space:nowrap; text-overflow:ellipsis; }
 </style>
 <style>
 html,body{margin:0;background:#fff}
@@ -1616,8 +1657,8 @@ body{overflow-x:hidden}
     <div class="lhero-in">
       <div>
         
-        <h1 class="ne">Teurastamo- ja leikkaamotarvikkeet 22 merkilt&auml;, varastosta&nbsp;Vaasasta.</h1>
-        <p class="lead">Finmatec edustaa Suomessa ulkomaisia valmistajia ja toimittaa ty&ouml;kalut, tarvikkeet ja laitteet liha-, siipikarja-, kala-, lemmikkiruoka-, valmisruoka- ja leipomotuotantoon.</p>
+        <h1 class="ne">Teurastamo- ja leikkaamotarvikkeet 22&nbsp;merkilt&auml;.</h1>
+        <p class="lead">Finmatec edustaa Suomessa ulkomaisia valmistajia ja toimittaa ty&ouml;kalut, tarvikkeet ja laitteet liha-, siipikarja-, kala-, lemmikkiruoka-, valmisruoka- ja leipomotuotantoon varastosta Vaasasta.</p>
         <div class="hctas">
           <a class="btn pri" href="tel:+358500845583">Soita +358&nbsp;500&nbsp;845&nbsp;583 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a>
           <a class="btn ghost" href="#">Lataa tuotevalikoima (PDF) <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"></path></svg></a>
@@ -1636,8 +1677,8 @@ body{overflow-x:hidden}
       <div><h2 class="ne">Kaikki edustamamme&nbsp;merkit</h2></div>
       <p>L&ouml;yd&auml;t merkin nimell&auml; tai sen mukaan, mit&auml; se valmistaa. Jokaisella merkill&auml; on oma sivunsa, jolla ovat mallitunnukset ja yhteydenotto.</p>
     </div>
-    <div class="lfilter"><form class="lsearch" role="search" action="/fi/laitevalitys/tuotteet/" method="get"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5 14 14"></path></svg><input type="search" name="haku" aria-label="Hae merkill&auml; tai tuotteella" placeholder="Hae merkill&auml; tai tuotteella"></form><div class="chips" role="group" aria-label="Tuoteryhm&auml;"><button type="button" class="chip opt on" aria-pressed="true" data-ryhma="">Kaikki 22</button><button type="button" class="chip opt" aria-pressed="false" data-ryhma="tyokalut">Ty&ouml;kalut ja tarvikkeet 17</button><button type="button" class="chip opt" aria-pressed="false" data-ryhma="laitteet">Laitteet 7</button></div></div>
-    <div class="lgrid"><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/bobet-materiel.svg" alt=""></span><div><h3>Bobet matériel<i>Ranska</i></h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/brauer.svg" alt=""></span><div><h3>Brauer</h3><p>Lämpötulostuspäät merkintään</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/brokelmann.svg" alt=""></span><div><h3>Brökelmann<i>Saksa</i></h3><p>Mollat ja astiat, nostimet, savustusvaunut, pesulaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><b>Duram</b></span><div><h3>Duram<i>Israel</i></h3><p>Kynimäsormet siipikarjalle</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/efa.svg" alt=""></span><div><h3>EFA</h3><p>Sahat, nylkyveitset sekä trimmaus- ja leikkuutyökalut</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/exos.svg" alt=""></span><div><h3>EXOS<i>Ruotsi</i></h3><p>Kalojen ruodonpoistolaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="laitevalitys-merkki.html"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/giesser.svg" alt=""></span><div><h3>Giesser</h3><p>Veitset ja teroitusvälineet</p></div></a><a class="lcard" data-ryhma="tyokalut laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/hoecker.svg" alt=""></span><div><h3>Höcker<i>Saksa</i></h3><p>Hygienialaitteet, veitsien sterilointi, hygieniasulut</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/knecht.svg" alt=""></span><div><h3>KNECHT</h3><p>Teroitus- ja hiontakoneet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/mado.svg" alt=""></span><div><h3>MADO</h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/manulatex.svg" alt=""></span><div><h3>Manulatex<i>Ranska</i></h3><p>Teräsverkkokäsineet, PPE-luokka III</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/morakniv.svg" alt=""></span><div><h3>Morakniv</h3><p>Veitset, aiemmin Frosts Mora</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/nock.svg" alt=""></span><div><h3>NOCK<i>Saksa</i></h3><p>Nahonta- ja kalvokuorintakoneet, jäähiutalekoneet</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/omet-foodtech.svg" alt=""></span><div><h3>Omet Foodtech<i>Italia</i></h3><p>Lihamyllyt ja sekoittimet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/sharpymax.svg" alt=""></span><div><h3>Sharpymax</h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/steen.svg" alt=""></span><div><h3>STEEN<i>Belgia</i></h3><p>Nylkemiskoneet ST600K, ST700K ja ST111K, kylkiluunleikkuri ST350</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/syspal.svg" alt=""></span><div><h3>SYSPAL<i>Iso-Britannia</i></h3><p>Mollasekoittimet, DIN9797</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/termet.svg" alt=""></span><div><h3>Termet</h3><p>Hygienialaitteet ja sterilointi</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/tmp.svg" alt=""></span><div><h3>tmp</h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/wamma.svg" alt=""></span><div><h3>WAMMA<i>Puola</i></h3><p>Koukut, levittimet ja ripustimet, teurastuslinjat</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/wiegand.svg" alt=""></span><div><h3>Wiegand</h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><b>ZAHND</b></span><div><h3>ZAHND</h3><p>Teroituskoneet EVO4, FP02 ja Z200, KNECHTin valikoimaa</p></div></a></div>
+    <div class="lfilter"><form class="lsearch" role="search" action="/fi/laitevalitys/tuotteet/" method="get"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5 14 14"></path></svg><input type="search" name="haku" aria-label="Hae merkill&auml; tai tuotteella" placeholder="Hae merkill&auml; tai tuotteella"></form><div class="chips" role="group" aria-label="Tuoteryhm&auml;"><button type="button" class="chip opt on" aria-pressed="true" data-ryhma="">Kaikki 22</button><button type="button" class="chip opt" aria-pressed="false" data-ryhma="tyokalut">Ty&ouml;kalut ja tarvikkeet 17</button><button type="button" class="chip opt" aria-pressed="false" data-ryhma="laitteet">Laitteet 8</button></div></div>
+    <div class="lgrid"><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/bobet-materiel.svg" alt=""></span><div><h3>Bobet matériel<i>Ranska</i></h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/brauer.svg" alt=""></span><div><h3>Brauer</h3><p>Lämpötulostuspäät merkintään</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/brokelmann.svg" alt=""></span><div><h3>Brökelmann<i>Saksa</i></h3><p>Mollat ja astiat, nostimet, savustusvaunut, pesulaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><b>Duram</b></span><div><h3>Duram<i>Israel</i></h3><p>Kynimäsormet siipikarjalle</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/efa.svg" alt=""></span><div><h3>EFA</h3><p>Sahat, nylkyveitset sekä trimmaus- ja leikkuutyökalut</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/exos.svg" alt=""></span><div><h3>EXOS<i>Ruotsi</i></h3><p>Kalojen ruodonpoistolaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="laitevalitys-merkki.html"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/giesser.svg" alt=""></span><div><h3>Giesser</h3><p>Veitset ja teroitusvälineet</p></div></a><a class="lcard" data-ryhma="tyokalut laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/hoecker.svg" alt=""></span><div><h3>Höcker<i>Saksa</i></h3><p>Hygienialaitteet, veitsien sterilointi, hygieniasulut</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/knecht.svg" alt=""></span><div><h3>KNECHT</h3><p>Teroitus- ja hiontakoneet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/mado.svg" alt=""></span><div><h3>MADO</h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/manulatex.svg" alt=""></span><div><h3>Manulatex<i>Ranska</i></h3><p>Teräsverkkokäsineet, PPE-luokka III</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/morakniv.svg" alt=""></span><div><h3>Morakniv</h3><p>Veitset, aiemmin Frosts Mora</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/nock.svg" alt=""></span><div><h3>NOCK<i>Saksa</i></h3><p>Nahonta- ja kalvokuorintakoneet, jäähiutalekoneet</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/omet-foodtech.svg" alt=""></span><div><h3>Omet Foodtech<i>Italia</i></h3><p>Lihamyllyt ja sekoittimet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/sharpymax.svg" alt=""></span><div><h3>Sharpymax</h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/steen.svg" alt=""></span><div><h3>STEEN<i>Belgia</i></h3><p>Nylkemiskoneet ST600K, ST700K ja ST111K, kylkiluunleikkuri ST350</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/syspal.svg" alt=""></span><div><h3>SYSPAL<i>Iso-Britannia</i></h3><p>Mollasekoittimet, DIN9797</p></div></a><a class="lcard" data-ryhma="tyokalut laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/termet.svg" alt=""></span><div><h3>Termet</h3><p>Hygienialaitteet ja sterilointi</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/tmp.svg" alt=""></span><div><h3>tmp</h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/wamma.svg" alt=""></span><div><h3>WAMMA<i>Puola</i></h3><p>Koukut, levittimet ja ripustimet, teurastuslinjat</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/wiegand.svg" alt=""></span><div><h3>Wiegand</h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><b>ZAHND</b></span><div><h3>ZAHND</h3><p>Teroituskoneet EVO4, FP02 ja Z200, KNECHTin valikoimaa</p></div></a></div>
   </section>
 
   <!-- 3 Kolme tuoteryhmää: kantavat yleisnimihaut (teurastamotarvikkeet, veitset, reikälevyt).
@@ -1647,7 +1688,7 @@ body{overflow-x:hidden}
       <div><h2 class="ne">Ty&ouml;kalut ja laitteet samasta&nbsp;paikasta.</h2></div>
       <p>Sama talo toimittaa veitset ja ter&auml;t p&auml;ivitt&auml;iseen k&auml;ytt&ouml;&ouml;n ja kokonaiset koneet linjalle.</p>
     </div>
-    <div class="lcat"><a class="cell" href="laitevalitys-tuotteet.html#ryhma=tyokalut"><span class="ph"><img loading="lazy" decoding="async" src="media/knecht.jpg" alt="KNECHT Fred-E, teroituskone"></span><span class="bd"><h3>Työkalut ja tarvikkeet</h3><p>Veitset, teroituskoneet, teurastustyökalut ja henkilönsuojaimet.</p><span class="n mono">17 merkki&auml;</span></span></a><a class="cell" href="laitevalitys-tuotteet.html#ryhma=laitteet"><span class="ph"><img loading="lazy" decoding="async" src="media/nock.jpg" alt="NOCK, kalvokuorintakone"></span><span class="bd"><h3>Laitteet</h3><p>Nahonta-, nylkemis- ja sekoituskoneet sekä hygienia- ja materiaalinkäsittelylaitteet.</p><span class="n mono">7 merkki&auml;</span></span></a></div>
+    <div class="lcat"><a class="cell" href="laitevalitys-tuotteet.html#ryhma=tyokalut"><span class="ph"><img loading="lazy" decoding="async" src="media/knecht.jpg" alt="KNECHT Fred-E, teroituskone"></span><span class="bd"><h3>Työkalut ja tarvikkeet</h3><p>Veitset, teroituskoneet, teurastustyökalut ja henkilönsuojaimet.</p><span class="n mono">17 merkki&auml;</span></span></a><a class="cell" href="laitevalitys-tuotteet.html#ryhma=laitteet"><span class="ph"><img loading="lazy" decoding="async" src="media/nock.jpg" alt="NOCK, kalvokuorintakone"></span><span class="bd"><h3>Laitteet</h3><p>Nahonta-, nylkemis- ja sekoituskoneet sekä hygienia- ja materiaalinkäsittelylaitteet.</p><span class="n mono">8 merkki&auml;</span></span></a></div>
   </section>
 
   <!-- 4 Miksi Finmatec: Finmatecin oma perustelulista (fakta 147) ja varasto Vaasassa (fakta 148).
@@ -1685,8 +1726,8 @@ body{overflow-x:hidden}
     <div class="form"><div class="in">
       <span class="lab" id="req-l">Mit&auml; etsit?</span>
       <div class="chips" role="group" aria-labelledby="req-l"><button type="button" class="chip opt on" aria-pressed="true">Ty&ouml;kalut ja tarvikkeet</button><button type="button" class="chip opt" aria-pressed="false">Varaosat</button><button type="button" class="chip opt" aria-pressed="false">Laite tai kone</button><button type="button" class="chip opt" aria-pressed="false">Jotain muuta</button></div>
-      <div class="f2"><label class="f"><span class="sr">Yritys</span><input type="text" name="org" placeholder="Yritys" autocomplete="organization"></label><label class="f"><span class="sr">Nimi</span><input type="text" name="name" placeholder="Nimi" autocomplete="name"></label><label class="f"><span class="sr">S&auml;hk&ouml;posti</span><input type="email" name="work-email" placeholder="S&auml;hk&ouml;posti" autocomplete="email"></label><label class="f"><span class="sr">Puhelin</span><input type="tel" name="phone" placeholder="Puhelin" autocomplete="tel"></label></div>
-      <label class="ta"><span class="sr">Merkki ja tuote</span><textarea name="details" placeholder="Merkki ja tuote, esimerkiksi reik&auml;levy 130&nbsp;mm"></textarea></label>
+      <div class="f2"><label class="f"><span class="fl">Yritys</span><input type="text" name="org" placeholder=" " autocomplete="organization"></label><label class="f"><span class="fl">Nimi</span><input type="text" name="name" placeholder=" " autocomplete="name"></label><label class="f"><span class="fl">S&auml;hk&ouml;posti</span><input type="email" name="work-email" placeholder=" " autocomplete="email"></label><label class="f"><span class="fl">Puhelin</span><input type="tel" name="phone" placeholder=" " autocomplete="tel"></label></div>
+      <label class="ta"><span class="fl">Merkki ja tuote</span><textarea name="details" placeholder="Merkki ja tuote, esimerkiksi reik&auml;levy 130&nbsp;mm"></textarea></label>
       <a class="btn pri qk" href="#">L&auml;het&auml; pyynt&ouml; <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a>
     <p class="priv">L&auml;hett&auml;m&auml;ll&auml; hyv&auml;ksyt <a href="privacy-policy.html">tietosuojaselosteemme</a>.</p>
     </div></div>
@@ -1708,15 +1749,15 @@ body{overflow-x:hidden}
 
 </div></template>
 <template id="tm"><div class="fm m">
-<nav class="nav lnav"><span class="wb"><img loading="lazy" decoding="async" class="logoimg" src="media/finmatec-logo.svg" alt="Finmatec"><em>Laitev&auml;litys</em></span><a class="btn pri mq cart" href="laitevalitys-tuotteet.html#kori"><i><svg class="ic" width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h2l1.2 7.2a1 1 0 0 0 1 .8h5.4a1 1 0 0 0 1-.8L13.5 6H5"></path><circle cx="6.5" cy="13" r="1"></circle><circle cx="12" cy="13" r="1"></circle></svg></i><em class="cnt">0</em></a><button class="burger" type="button" aria-label="Open menu"><span></span><span></span><span></span></button></button></nav>
+<nav class="nav lnav"><span class="wb"><img loading="lazy" decoding="async" class="logoimg" src="media/finmatec-logo.svg" alt="Finmatec"><em>Laitev&auml;litys</em></span><a class="btn pri mq cart" href="laitevalitys-tuotteet.html#kori"><i><svg class="ic" width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h2l1.2 7.2a1 1 0 0 0 1 .8h5.4a1 1 0 0 0 1-.8L13.5 6H5"></path><circle cx="6.5" cy="13" r="1"></circle><circle cx="12" cy="13" r="1"></circle></svg></i> Tarjouspyyntö <em class="cnt">0</em></a><button class="burger" type="button" aria-label="Open menu"><span></span><span></span><span></span></button></button></nav>
   <!-- 1 Hero: ostaja tietää jo mitä hakee, joten lupaus ja merkkiseinä ovat samassa ruudussa.
        Ei valokuvaa: osion sisältö on luettelo, ei tarina (IA luku 9). -->
   <section class="lhero">
     <div class="lhero-in">
       <div>
         
-        <h1 class="ne">Teurastamo- ja leikkaamotarvikkeet 22 merkilt&auml;, varastosta&nbsp;Vaasasta.</h1>
-        <p class="lead">Finmatec edustaa Suomessa ulkomaisia valmistajia ja toimittaa ty&ouml;kalut, tarvikkeet ja laitteet liha-, siipikarja-, kala-, lemmikkiruoka-, valmisruoka- ja leipomotuotantoon.</p>
+        <h1 class="ne">Teurastamo- ja leikkaamotarvikkeet 22&nbsp;merkilt&auml;.</h1>
+        <p class="lead">Finmatec edustaa Suomessa ulkomaisia valmistajia ja toimittaa ty&ouml;kalut, tarvikkeet ja laitteet liha-, siipikarja-, kala-, lemmikkiruoka-, valmisruoka- ja leipomotuotantoon varastosta Vaasasta.</p>
         <div class="hctas">
           <a class="btn pri" href="tel:+358500845583">Soita +358&nbsp;500&nbsp;845&nbsp;583 <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a>
           <a class="btn ghost" href="#">Lataa tuotevalikoima (PDF) <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"></path></svg></a>
@@ -1735,8 +1776,8 @@ body{overflow-x:hidden}
       <div><h2 class="ne">Kaikki edustamamme&nbsp;merkit</h2></div>
       <p>L&ouml;yd&auml;t merkin nimell&auml; tai sen mukaan, mit&auml; se valmistaa. Jokaisella merkill&auml; on oma sivunsa, jolla ovat mallitunnukset ja yhteydenotto.</p>
     </div>
-    <div class="lfilter"><form class="lsearch" role="search" action="/fi/laitevalitys/tuotteet/" method="get"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5 14 14"></path></svg><input type="search" name="haku" aria-label="Hae merkill&auml; tai tuotteella" placeholder="Hae merkill&auml; tai tuotteella"></form><div class="chips" role="group" aria-label="Tuoteryhm&auml;"><button type="button" class="chip opt on" aria-pressed="true" data-ryhma="">Kaikki 22</button><button type="button" class="chip opt" aria-pressed="false" data-ryhma="tyokalut">Ty&ouml;kalut ja tarvikkeet 17</button><button type="button" class="chip opt" aria-pressed="false" data-ryhma="laitteet">Laitteet 7</button></div></div>
-    <div class="lgrid"><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/bobet-materiel.svg" alt=""></span><div><h3>Bobet matériel<i>Ranska</i></h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/brauer.svg" alt=""></span><div><h3>Brauer</h3><p>Lämpötulostuspäät merkintään</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/brokelmann.svg" alt=""></span><div><h3>Brökelmann<i>Saksa</i></h3><p>Mollat ja astiat, nostimet, savustusvaunut, pesulaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><b>Duram</b></span><div><h3>Duram<i>Israel</i></h3><p>Kynimäsormet siipikarjalle</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/efa.svg" alt=""></span><div><h3>EFA</h3><p>Sahat, nylkyveitset sekä trimmaus- ja leikkuutyökalut</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/exos.svg" alt=""></span><div><h3>EXOS<i>Ruotsi</i></h3><p>Kalojen ruodonpoistolaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="laitevalitys-merkki.html"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/giesser.svg" alt=""></span><div><h3>Giesser</h3><p>Veitset ja teroitusvälineet</p></div></a><a class="lcard" data-ryhma="tyokalut laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/hoecker.svg" alt=""></span><div><h3>Höcker<i>Saksa</i></h3><p>Hygienialaitteet, veitsien sterilointi, hygieniasulut</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/knecht.svg" alt=""></span><div><h3>KNECHT</h3><p>Teroitus- ja hiontakoneet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/mado.svg" alt=""></span><div><h3>MADO</h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/manulatex.svg" alt=""></span><div><h3>Manulatex<i>Ranska</i></h3><p>Teräsverkkokäsineet, PPE-luokka III</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/morakniv.svg" alt=""></span><div><h3>Morakniv</h3><p>Veitset, aiemmin Frosts Mora</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/nock.svg" alt=""></span><div><h3>NOCK<i>Saksa</i></h3><p>Nahonta- ja kalvokuorintakoneet, jäähiutalekoneet</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/omet-foodtech.svg" alt=""></span><div><h3>Omet Foodtech<i>Italia</i></h3><p>Lihamyllyt ja sekoittimet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/sharpymax.svg" alt=""></span><div><h3>Sharpymax</h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/steen.svg" alt=""></span><div><h3>STEEN<i>Belgia</i></h3><p>Nylkemiskoneet ST600K, ST700K ja ST111K, kylkiluunleikkuri ST350</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/syspal.svg" alt=""></span><div><h3>SYSPAL<i>Iso-Britannia</i></h3><p>Mollasekoittimet, DIN9797</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/termet.svg" alt=""></span><div><h3>Termet</h3><p>Hygienialaitteet ja sterilointi</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/tmp.svg" alt=""></span><div><h3>tmp</h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/wamma.svg" alt=""></span><div><h3>WAMMA<i>Puola</i></h3><p>Koukut, levittimet ja ripustimet, teurastuslinjat</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/wiegand.svg" alt=""></span><div><h3>Wiegand</h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><b>ZAHND</b></span><div><h3>ZAHND</h3><p>Teroituskoneet EVO4, FP02 ja Z200, KNECHTin valikoimaa</p></div></a></div>
+    <div class="lfilter"><form class="lsearch" role="search" action="/fi/laitevalitys/tuotteet/" method="get"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5 14 14"></path></svg><input type="search" name="haku" aria-label="Hae merkill&auml; tai tuotteella" placeholder="Hae merkill&auml; tai tuotteella"></form><div class="chips" role="group" aria-label="Tuoteryhm&auml;"><button type="button" class="chip opt on" aria-pressed="true" data-ryhma="">Kaikki 22</button><button type="button" class="chip opt" aria-pressed="false" data-ryhma="tyokalut">Ty&ouml;kalut ja tarvikkeet 17</button><button type="button" class="chip opt" aria-pressed="false" data-ryhma="laitteet">Laitteet 8</button></div></div>
+    <div class="lgrid"><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/bobet-materiel.svg" alt=""></span><div><h3>Bobet matériel<i>Ranska</i></h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/brauer.svg" alt=""></span><div><h3>Brauer</h3><p>Lämpötulostuspäät merkintään</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/brokelmann.svg" alt=""></span><div><h3>Brökelmann<i>Saksa</i></h3><p>Mollat ja astiat, nostimet, savustusvaunut, pesulaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><b>Duram</b></span><div><h3>Duram<i>Israel</i></h3><p>Kynimäsormet siipikarjalle</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/efa.svg" alt=""></span><div><h3>EFA</h3><p>Sahat, nylkyveitset sekä trimmaus- ja leikkuutyökalut</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/exos.svg" alt=""></span><div><h3>EXOS<i>Ruotsi</i></h3><p>Kalojen ruodonpoistolaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="laitevalitys-merkki.html"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/giesser.svg" alt=""></span><div><h3>Giesser</h3><p>Veitset ja teroitusvälineet</p></div></a><a class="lcard" data-ryhma="tyokalut laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/hoecker.svg" alt=""></span><div><h3>Höcker<i>Saksa</i></h3><p>Hygienialaitteet, veitsien sterilointi, hygieniasulut</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/knecht.svg" alt=""></span><div><h3>KNECHT</h3><p>Teroitus- ja hiontakoneet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/mado.svg" alt=""></span><div><h3>MADO</h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/manulatex.svg" alt=""></span><div><h3>Manulatex<i>Ranska</i></h3><p>Teräsverkkokäsineet, PPE-luokka III</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/morakniv.svg" alt=""></span><div><h3>Morakniv</h3><p>Veitset, aiemmin Frosts Mora</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/nock.svg" alt=""></span><div><h3>NOCK<i>Saksa</i></h3><p>Nahonta- ja kalvokuorintakoneet, jäähiutalekoneet</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/omet-foodtech.svg" alt=""></span><div><h3>Omet Foodtech<i>Italia</i></h3><p>Lihamyllyt ja sekoittimet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/sharpymax.svg" alt=""></span><div><h3>Sharpymax</h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/steen.svg" alt=""></span><div><h3>STEEN<i>Belgia</i></h3><p>Nylkemiskoneet ST600K, ST700K ja ST111K, kylkiluunleikkuri ST350</p></div></a><a class="lcard" data-ryhma="laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/syspal.svg" alt=""></span><div><h3>SYSPAL<i>Iso-Britannia</i></h3><p>Mollasekoittimet, DIN9797</p></div></a><a class="lcard" data-ryhma="tyokalut laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/termet.svg" alt=""></span><div><h3>Termet</h3><p>Hygienialaitteet ja sterilointi</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/tmp.svg" alt=""></span><div><h3>tmp</h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut laitteet" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/wamma.svg" alt=""></span><div><h3>WAMMA<i>Puola</i></h3><p>Koukut, levittimet ja ripustimet, teurastuslinjat</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><img loading="lazy" decoding="async" src="media/logot/wiegand.svg" alt=""></span><div><h3>Wiegand</h3><p>Teroitus- ja hiontalaitteet</p></div></a><a class="lcard" data-ryhma="tyokalut" href="#"><span class="mark"><b>ZAHND</b></span><div><h3>ZAHND</h3><p>Teroituskoneet EVO4, FP02 ja Z200, KNECHTin valikoimaa</p></div></a></div>
   </section>
 
   <!-- 3 Kolme tuoteryhmää: kantavat yleisnimihaut (teurastamotarvikkeet, veitset, reikälevyt).
@@ -1746,7 +1787,7 @@ body{overflow-x:hidden}
       <div><h2 class="ne">Ty&ouml;kalut ja laitteet samasta&nbsp;paikasta.</h2></div>
       <p>Sama talo toimittaa veitset ja ter&auml;t p&auml;ivitt&auml;iseen k&auml;ytt&ouml;&ouml;n ja kokonaiset koneet linjalle.</p>
     </div>
-    <div class="lcat"><a class="cell" href="laitevalitys-tuotteet.html#ryhma=tyokalut"><span class="ph"><img loading="lazy" decoding="async" src="media/knecht.jpg" alt="KNECHT Fred-E, teroituskone"></span><span class="bd"><h3>Työkalut ja tarvikkeet</h3><p>Veitset, teroituskoneet, teurastustyökalut ja henkilönsuojaimet.</p><span class="n mono">17 merkki&auml;</span></span></a><a class="cell" href="laitevalitys-tuotteet.html#ryhma=laitteet"><span class="ph"><img loading="lazy" decoding="async" src="media/nock.jpg" alt="NOCK, kalvokuorintakone"></span><span class="bd"><h3>Laitteet</h3><p>Nahonta-, nylkemis- ja sekoituskoneet sekä hygienia- ja materiaalinkäsittelylaitteet.</p><span class="n mono">7 merkki&auml;</span></span></a></div>
+    <div class="lcat"><a class="cell" href="laitevalitys-tuotteet.html#ryhma=tyokalut"><span class="ph"><img loading="lazy" decoding="async" src="media/knecht.jpg" alt="KNECHT Fred-E, teroituskone"></span><span class="bd"><h3>Työkalut ja tarvikkeet</h3><p>Veitset, teroituskoneet, teurastustyökalut ja henkilönsuojaimet.</p><span class="n mono">17 merkki&auml;</span></span></a><a class="cell" href="laitevalitys-tuotteet.html#ryhma=laitteet"><span class="ph"><img loading="lazy" decoding="async" src="media/nock.jpg" alt="NOCK, kalvokuorintakone"></span><span class="bd"><h3>Laitteet</h3><p>Nahonta-, nylkemis- ja sekoituskoneet sekä hygienia- ja materiaalinkäsittelylaitteet.</p><span class="n mono">8 merkki&auml;</span></span></a></div>
   </section>
 
   <!-- 4 Miksi Finmatec: Finmatecin oma perustelulista (fakta 147) ja varasto Vaasassa (fakta 148).
@@ -1785,8 +1826,8 @@ body{overflow-x:hidden}
     <div class="form"><div class="in">
       <span class="lab" id="req-l">Mit&auml; etsit?</span>
       <div class="chips" role="group" aria-labelledby="req-l"><button type="button" class="chip opt on" aria-pressed="true">Ty&ouml;kalut ja tarvikkeet</button><button type="button" class="chip opt" aria-pressed="false">Varaosat</button><button type="button" class="chip opt" aria-pressed="false">Laite tai kone</button><button type="button" class="chip opt" aria-pressed="false">Jotain muuta</button></div>
-      <div class="f2"><label class="f"><span class="sr">Yritys</span><input type="text" name="org" placeholder="Yritys" autocomplete="organization"></label><label class="f"><span class="sr">Nimi</span><input type="text" name="name" placeholder="Nimi" autocomplete="name"></label><label class="f"><span class="sr">S&auml;hk&ouml;posti</span><input type="email" name="work-email" placeholder="S&auml;hk&ouml;posti" autocomplete="email"></label><label class="f"><span class="sr">Puhelin</span><input type="tel" name="phone" placeholder="Puhelin" autocomplete="tel"></label></div>
-      <label class="ta"><span class="sr">Merkki ja tuote</span><textarea name="details" placeholder="Merkki ja tuote, esimerkiksi reik&auml;levy 130&nbsp;mm"></textarea></label>
+      <div class="f2"><label class="f"><span class="fl">Yritys</span><input type="text" name="org" placeholder=" " autocomplete="organization"></label><label class="f"><span class="fl">Nimi</span><input type="text" name="name" placeholder=" " autocomplete="name"></label><label class="f"><span class="fl">S&auml;hk&ouml;posti</span><input type="email" name="work-email" placeholder=" " autocomplete="email"></label><label class="f"><span class="fl">Puhelin</span><input type="tel" name="phone" placeholder=" " autocomplete="tel"></label></div>
+      <label class="ta"><span class="fl">Merkki ja tuote</span><textarea name="details" placeholder="Merkki ja tuote, esimerkiksi reik&auml;levy 130&nbsp;mm"></textarea></label>
       <a class="btn pri qk" href="#">L&auml;het&auml; pyynt&ouml; <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a>
     <p class="priv">L&auml;hett&auml;m&auml;ll&auml; hyv&auml;ksyt <a href="privacy-policy.html">tietosuojaselosteemme</a>.</p>
     </div></div>
@@ -1851,7 +1892,7 @@ window.DCLogic=function(){};
   window.addEventListener('resize',function(){fit();setup();}); fit(); setup();
   window.addEventListener('load',setup);
   /* films: hero only on desktop (mobile keeps the poster), others load when they come near */
-  function startVid(v){ if(!v.getAttribute('src')){ v.src=v.getAttribute('data-src'); } v.muted=true; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
+  function startVid(v){ if(!v.getAttribute('src')){ v.src=v.getAttribute('data-src'); } v.muted=true; if(v.closest('.vpaused')) return; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
   var vids=[].slice.call(document.querySelectorAll('video[data-src]'));
   var io=('IntersectionObserver' in window)? new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ startVid(e.target); io.unobserve(e.target); } }); },{rootMargin:'400px 0px'}) : null;
   vids.forEach(function(v){
@@ -1874,6 +1915,58 @@ window.DCLogic=function(){};
       f.title='3D model of a processing line'; f.setAttribute('allow','fullscreen');
       fig.innerHTML=''; fig.appendChild(f); f.focus();
     });
+  });
+
+  /* Päätös 374 (korjausajo 3, 14.12.2026): videokehysten tauko- ja toistopainike (WCAG 2.2.2). Painike pysäyttää kehyksen
+     kaikki videot ja niiden ristihäivytyksen; uudelleen painettaessa jatkaa. Mobiilin hero näyttää julisteen, joten painike piiloon. */
+  var vps=[].slice.call(document.querySelectorAll('.vpause'));
+  function vpVis(){ vps.forEach(function(b){ var v=b.parentNode.querySelector('video'); b.hidden=!!(v && v.hasAttribute('data-desktop') && fm.classList.contains('m')); }); }
+  vps.forEach(function(b){
+    var box=b.parentNode;
+    b.addEventListener('click',function(){
+      var stop=!box.classList.contains('vpaused');
+      box.classList.toggle('vpaused',stop); b.setAttribute('aria-label',stop?'Play video':'Pause video');
+      [].forEach.call(box.querySelectorAll('video'),function(v){ if(stop) v.pause(); else if(v.getAttribute('src')){ var q=v.play(); if(q&&q.catch)q.catch(function(){}); } });
+    });
+  });
+  vpVis(); window.addEventListener('resize',vpVis);
+  /* Päätökset 375 ja 397 (korjausajo 3): automaatiotasojen valitsin. Valinta vaihtaa vaiheiden tilat (data-manual, data-semi,
+     data-full) ja kapasiteettirivin (data-manual, data-semi; täysi taso = alkuperäinen teksti). Nuolinäppäimet liikkuvat tasojen välillä. */
+  [].forEach.call(document.querySelectorAll('.seg[role="radiogroup"]'),function(g){
+    var opts=[].slice.call(g.querySelectorAll('[data-lv]')), box=g.parentNode, cap=box.querySelector('.cap[data-manual]');
+    if(cap && !cap.hasAttribute('data-full')) cap.setAttribute('data-full',cap.innerHTML);
+    function pick(o,focus){
+      var lv=o.getAttribute('data-lv');
+      opts.forEach(function(x){ var on=x===o; x.classList.toggle('on',on); x.setAttribute('aria-checked',on?'true':'false'); x.tabIndex=on?0:-1; });
+      [].forEach.call(box.querySelectorAll('.level [data-'+lv+']'),function(st){ var t=st.getAttribute('data-'+lv); st.querySelector('small').textContent=t; st.classList.toggle('auto',t==='Automated'); st.classList.toggle('hand',t!=='Automated'); });
+      if(cap) cap.innerHTML=cap.getAttribute('data-'+lv);
+      if(focus) o.focus();
+    }
+    opts.forEach(function(o,i){
+      o.addEventListener('click',function(){ pick(o); });
+      o.addEventListener('keydown',function(e){
+        var k=e.key, j=-1;
+        if(k==='ArrowRight'||k==='ArrowDown') j=(i+1)%opts.length; else if(k==='ArrowLeft'||k==='ArrowUp') j=(i+opts.length-1)%opts.length;
+        else if(k===' '||k==='Enter') { e.preventDefault(); pick(o); return; }
+        if(j>-1){ e.preventDefault(); pick(opts[j],true); }
+      });
+    });
+  });
+})();
+/* korjausajo 4 (päätös 430): mobiilin On this page avaa saman ankkurilistan kuin desktopin ankkuripalkki */
+(function(){
+  [].forEach.call(document.querySelectorAll('.fm.m .anc .jump'),function(b){
+    var ul=b.parentNode.querySelector('.jl'); if(!ul) return;
+    var lab=b.querySelector('b');
+    function set(open){ ul.hidden=!open; b.setAttribute('aria-expanded',open?'true':'false'); }
+    b.addEventListener('click',function(e){ e.preventDefault(); set(ul.hidden); });
+    ul.addEventListener('click',function(e){
+      var a=e.target.closest('a'); if(!a) return;
+      [].forEach.call(ul.querySelectorAll('a'),function(x){ if(x===a) x.setAttribute('aria-current','true'); else x.removeAttribute('aria-current'); });
+      if(lab) lab.textContent=a.textContent; set(false);
+    });
+    document.addEventListener('click',function(e){ if(!ul.hidden && !b.parentNode.contains(e.target)) set(false); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !ul.hidden){ set(false); b.focus(); } });
   });
 })();
 document.querySelectorAll('.bezel video:not([loop])').forEach(function (v) {
@@ -1964,7 +2057,10 @@ document.querySelectorAll('[data-part="101"][data-ref]').forEach(function(el){va
    +'.pnav-m h4{margin:22px 0 6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5F617E}'
    +'.pnav-m a,.pnav-m .off{display:block;padding:12px 0;border-bottom:1px solid #ECEEF7;font-size:18px;font-weight:600;color:#0D0E2B;text-decoration:none}'
    +'.pnav-m .top a{border:0;padding:0;display:flex;align-items:center;min-height:44px}.pnav-m a[aria-current]{color:#2415BA}.pnav-m .off{color:#9a9cb3;font-weight:500}'
-   +'.pnav-m .q{display:flex;justify-content:center;margin-top:28px;padding:16px;border-radius:999px;background:#2415BA;color:#fff;border:0}';
+   +'.pnav-m .q{display:flex;justify-content:center;margin-top:28px;padding:16px;border-radius:999px;background:#2415BA;color:#fff;border:0}'
+   /* korjausajo 4 (päätös 430): desktopin apunavigaation yhteystiedot ja linkki myös mobiilivalikossa */
+   +'.pnav-m .mu{margin-top:28px;display:grid;gap:6px;font-size:15px;color:#3A3C5C}.pnav-m .mu>div{display:grid;gap:6px}.pnav-m .mu span{display:block}'
+   +'.pnav-m .mu a{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;font-size:15px;font-weight:600;color:#2415BA}.pnav-m .mu b{font-weight:600}';
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
   function key(t){return t.replace(/[▾\s]+$/,'').replace(/\s+/g,' ').trim().toLowerCase();}
   var byKey={}; MENU.forEach(function(m){byKey[m[0].toLowerCase()]=m;});
@@ -1998,6 +2094,7 @@ document.querySelectorAll('[data-part="101"][data-ref]').forEach(function(el){va
   mm.innerHTML='<div class="top"><a href="index.html"><img src="'+(logo?logo.getAttribute('src'):'')+'" alt="Finmatec"></a><button class="x" aria-label="Close menu">&times;</button></div>'
     +MENU.map(function(m){ return typeof m[1]==='string' ? '<div class="solo">'+item(m)+'</div>' : '<h4>'+esc(m[0])+'</h4>'+hub(m[2])+m[1].map(item).join(''); }).join('')
     +'<a class="q" href="contact.html">Request a quote</a>';
+  var ub=document.querySelector('.fm:not(.m) .util'); if(!ub) [].some.call(document.querySelectorAll('template'),function(t){ ub=t.content.querySelector('.util'); return !!ub; }); if(ub){ var mu=document.createElement('div'); mu.className='mu'; mu.innerHTML=ub.innerHTML; mm.appendChild(mu); }
   document.body.appendChild(mm);
   mm.querySelector('.x').addEventListener('click',function(){mm.classList.remove('open');});
   [].slice.call(document.querySelectorAll('.fm .burger')).forEach(function(b){ b.addEventListener('click',function(e){e.preventDefault(); mm.classList.add('open');}); });
@@ -2016,13 +2113,21 @@ document.querySelectorAll('[data-part="101"][data-ref]').forEach(function(el){va
     var c=e.target.closest('button.chip.opt'); if(!c) return;
     var g=c.closest('.chips')||c.parentNode;
     [].forEach.call(g.querySelectorAll('button.chip.opt'),function(b){ var on=b===c; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); });
+    /* korjausajo 3 (päätös 379): BinStackerin lomake, jonka lähetys on Request a demo: muu kuin Demo-valinta vaihtaa
+       lähetyspainikkeeksi sivuston Send request, Demo palauttaa Request a demo */
+    var f=c.closest('.form, form'); if(!f) return;
+    [].forEach.call(f.querySelectorAll('a.btn, button.btn'),function(b){
+      if(b.closest('.chips')) return; var t=b.firstChild; if(!t||t.nodeType!==3) return;
+      if(!b.dataset.demoLab){ if(!/^Request a demo/.test(t.nodeValue)) return; b.dataset.demoLab=t.nodeValue; }
+      t.nodeValue=c.getAttribute('data-topic')==='demo'?b.dataset.demoLab:'Send request ';
+    });
   });
   /* topic and product from the link: #contact?topic=technical&product=CMX%203000 or contact.html?topic=... */
   function params(){
     var q=location.search.slice(1); var h=location.hash; if(h.indexOf('?')>-1) q=(q?q+'&':'')+h.split('?')[1];
     var o={}; q.split('&').forEach(function(kv){ if(!kv) return; var p=kv.split('='); o[decodeURIComponent(p[0])]=decodeURIComponent((p[1]||'').replace(/\+/g,' ')); }); return o;
   }
-  var TOPIC={technical:/technical/i, budget:/budget/i, service:/service|something/i, business:/business/i, project:/new project/i};
+  var TOPIC={demo:/^demo$/i, technical:/technical/i, budget:/budget/i, service:/service|something/i, business:/business/i, project:/new project/i};
   function preselect(){
     var p=params(), form=(document.getElementById('contact')||fm).querySelector('.form, form');
     if(!form) return;
@@ -2033,6 +2138,10 @@ document.querySelectorAll('[data-part="101"][data-ref]').forEach(function(el){va
     if(p.product){
       var inp=[].slice.call(form.querySelectorAll('input')).filter(function(i){return /product|machine|mixer/i.test((i.name||'')+' '+(i.placeholder||'')+' '+(i.value||''));})[0];
       if(inp) inp.value=(/mixers?/i.test(inp.value)&&!/mixer/i.test(p.product)?inp.value+', ':'')+p.product;
+      /* no product field: the product name goes into the free text field (Olli 14.12., decision 217);
+         the CAD model on request link (request=cad) writes "CAD model for <machine>" (decision 452), editable */
+      var cad=p.request==='cad', ta=(inp&&!cad)?null:form.querySelector('textarea'), LINE=/^(Product: |CAD model for ).*/;
+      if(ta){ var line=(cad?'CAD model for ':'Product: ')+p.product; ta.value=LINE.test(ta.value)?ta.value.replace(LINE,line):line+'\n'+ta.value; }
     }
     var anchor=location.hash.split('?')[0];
     if(anchor.length>1){ var t=document.getElementById(anchor.slice(1)); if(t) setTimeout(function(){ t.scrollIntoView(); },60); }
