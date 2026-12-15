@@ -942,12 +942,19 @@
 /* Mallit: osio, hakemisto (3, 4 tai 5 saraketta), mallilohko. Hakemiston kohdat ovat kortteja ilman hiusviivaa (variantti A, päätös 288). */
 .ao { padding:var(--sec) var(--gut) 32px; background:#fff; }
 .ao-s { padding:64px 0 88px; border-top:1px solid var(--line); scroll-margin-top:96px; }
-.ao-idx { list-style:none; margin:48px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-.ao-idx.c4 { grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
-.ao-idx.c5 { grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; }
-.ao-idx li { display:grid; justify-items:start; align-content:start; gap:10px; padding:28px 28px 30px; background:var(--paper); border-radius:var(--r-row); font-size:var(--body); line-height:1.55; color:var(--ink2); font-weight:400; letter-spacing:0; text-transform:none; }
-.ao-idx b { color:var(--ink); }
-.ao-idx .tlink { font-size:var(--body); font-weight:400; letter-spacing:0; text-transform:none; }
+.ao-idx { list-style:none; margin:48px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line); }
+.ao-idx.c4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.ao-idx.c5 { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.ao-idx li { padding:34px 40px 8px; border-right:1px solid var(--line); display:flex; flex-direction:column; gap:12px; align-items:flex-start; }
+.ao-idx.c4 li { padding-left:32px; padding-right:32px; }
+.ao-idx.c5 li { padding-left:24px; padding-right:24px; }
+.ao-idx li:first-child { padding-left:0; }
+.ao-idx li:last-child { border-right:0; padding-right:0; }
+.ao-idx .ix-h { font-size:var(--h3); line-height:1.1; color:var(--dark); font-weight:700; letter-spacing:-0.005em; text-transform:none; }
+.ao-idx p { margin:0; font-size:var(--body); line-height:1.55; color:var(--ink2); max-width:360px; font-weight:400; letter-spacing:0; text-transform:none; }
+.ao-idx .tlink { margin-top:auto; }
+.fm.m .ao-idx, .fm.m .ao-idx.c4, .fm.m .ao-idx.c5 { grid-template-columns:minmax(0,1fr); border-top:0; margin-top:28px; }
+.fm.m .ao-idx li, .fm.m .ao-idx.c4 li, .fm.m .ao-idx.c5 li { padding:22px 0; border-right:0; border-top:1px solid var(--line); }
 .ao-idx + .ao-s { margin-top:72px; }
 .ao > .sec-head + .ao-s { margin-top:48px; }
 .ao-top { display:grid; grid-template-columns:640px minmax(0,1fr); gap:72px; align-items:center; }
@@ -1010,8 +1017,6 @@
 .fm.m .ao { padding:var(--sec) var(--gut) 24px; }
 .fm.m .ao.cont { padding-top:var(--sec); }
 .fm.m .ao.cont > .ao-s:first-child { border-top:0; padding-top:0; }
-.fm.m .ao-idx, .fm.m .ao-idx.c4, .fm.m .ao-idx.c5 { grid-template-columns:minmax(0,1fr); gap:8px; margin-top:32px; }
-.fm.m .ao-idx li { gap:6px; padding:20px 20px 22px; }
 .fm.m .ao-idx + .ao-s { margin-top:32px; }
 .fm.m .ao > .sec-head + .ao-s { margin-top:28px; }
 .fm.m .ao-s { padding:40px 0 48px; scroll-margin-top:72px; }
@@ -1053,8 +1058,6 @@
 .fm.m .anc .jump:focus-visible { outline:2px solid var(--dark); outline-offset:3px; }
 /* Huolto-otsikko "Spare parts and service." (päätös 228) jäisi 390 px:ssä orvoksi, joten rivit tasataan. */
 .fm.m .svc h2 { text-wrap:balance; }
-/* ===== Avoin-pohja loppuu ===== */
-.fm.m .ao-idx { grid-template-columns:minmax(0,1fr); gap:8px; margin-top:32px; }
 
 .mxv .bezel .in video.mx-edit { opacity:1; animation:none; }
 
@@ -1356,7 +1359,6 @@
 /* 3D-leikkauskuvan numerot (WWTP) mobiilissa samaa cap-kokoa kuin desktopissa, ei 11 px */
 /* Mobiilin "On this page" -valitsin: all:unset poistaa myös yhteisen fokusviivan, joten se palautetaan (UI-audit 8.12.2026). */
 /* Huolto-otsikko "Spare parts and service." (päätös 228) jäisi 390 px:ssä orvoksi, joten rivit tasataan. */
-/* ===== Avoin-pohja loppuu ===== */
 
 
 
@@ -2359,12 +2361,19 @@
 /* Mallit: osio, hakemisto (3, 4 tai 5 saraketta), mallilohko. Hakemiston kohdat ovat kortteja ilman hiusviivaa (variantti A, päätös 288). */
 .ao { padding:var(--sec) var(--gut) 32px; background:#fff; }
 .ao-s { padding:64px 0 88px; border-top:1px solid var(--line); scroll-margin-top:96px; }
-.ao-idx { list-style:none; margin:48px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-.ao-idx.c4 { grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
-.ao-idx.c5 { grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; }
-.ao-idx li { display:grid; justify-items:start; align-content:start; gap:10px; padding:28px 28px 30px; background:var(--paper); border-radius:var(--r-row); font-size:var(--body); line-height:1.55; color:var(--ink2); font-weight:400; letter-spacing:0; text-transform:none; }
-.ao-idx b { color:var(--ink); }
-.ao-idx .tlink { font-size:var(--body); font-weight:400; letter-spacing:0; text-transform:none; }
+.ao-idx { list-style:none; margin:48px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line); }
+.ao-idx.c4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.ao-idx.c5 { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.ao-idx li { padding:34px 40px 8px; border-right:1px solid var(--line); display:flex; flex-direction:column; gap:12px; align-items:flex-start; }
+.ao-idx.c4 li { padding-left:32px; padding-right:32px; }
+.ao-idx.c5 li { padding-left:24px; padding-right:24px; }
+.ao-idx li:first-child { padding-left:0; }
+.ao-idx li:last-child { border-right:0; padding-right:0; }
+.ao-idx .ix-h { font-size:var(--h3); line-height:1.1; color:var(--dark); font-weight:700; letter-spacing:-0.005em; text-transform:none; }
+.ao-idx p { margin:0; font-size:var(--body); line-height:1.55; color:var(--ink2); max-width:360px; font-weight:400; letter-spacing:0; text-transform:none; }
+.ao-idx .tlink { margin-top:auto; }
+.fm.m .ao-idx, .fm.m .ao-idx.c4, .fm.m .ao-idx.c5 { grid-template-columns:minmax(0,1fr); border-top:0; margin-top:28px; }
+.fm.m .ao-idx li, .fm.m .ao-idx.c4 li, .fm.m .ao-idx.c5 li { padding:22px 0; border-right:0; border-top:1px solid var(--line); }
 .ao-idx + .ao-s { margin-top:72px; }
 .ao > .sec-head + .ao-s { margin-top:48px; }
 .ao-top { display:grid; grid-template-columns:640px minmax(0,1fr); gap:72px; align-items:center; }
@@ -2427,8 +2436,6 @@
 .fm.m .ao { padding:var(--sec) var(--gut) 24px; }
 .fm.m .ao.cont { padding-top:var(--sec); }
 .fm.m .ao.cont > .ao-s:first-child { border-top:0; padding-top:0; }
-.fm.m .ao-idx, .fm.m .ao-idx.c4, .fm.m .ao-idx.c5 { grid-template-columns:minmax(0,1fr); gap:8px; margin-top:32px; }
-.fm.m .ao-idx li { gap:6px; padding:20px 20px 22px; }
 .fm.m .ao-idx + .ao-s { margin-top:32px; }
 .fm.m .ao > .sec-head + .ao-s { margin-top:28px; }
 .fm.m .ao-s { padding:40px 0 48px; scroll-margin-top:72px; }
@@ -2470,8 +2477,6 @@
 .fm.m .anc .jump:focus-visible { outline:2px solid var(--dark); outline-offset:3px; }
 /* Huolto-otsikko "Spare parts and service." (päätös 228) jäisi 390 px:ssä orvoksi, joten rivit tasataan. */
 .fm.m .svc h2 { text-wrap:balance; }
-/* ===== Avoin-pohja loppuu ===== */
-.fm.m .ao-idx { grid-template-columns:minmax(0,1fr); gap:8px; margin-top:32px; }
 
 .mxv .bezel .in video.mx-edit { opacity:1; animation:none; }
 
@@ -2672,7 +2677,7 @@
 .fm.m a[href^="tel:"], .fm.m a[href^="mailto:"] { display:inline-block; padding:14px 0; margin:-14px 0; }
 /* K388 korjausajo 14.12.: mobiilin tekstilinkit painoon 600 kuten desktopissa (päätös 388) */
 .fm.m .tlink { font-size:var(--btn); font-weight:600; }
-.fm.m .ao-idx .tlink, .fm.m .rx-h .tlink, .fm.m .ptn-grid .tlink, .fm.m .ncard .tlink, .fm.m .pl-tr .tlink, .fm.m .jobs .row .tlink { font-size:var(--body); font-weight:400; }
+.fm.m .rx-h .tlink, .fm.m .ptn-grid .tlink, .fm.m .ncard .tlink, .fm.m .pl-tr .tlink, .fm.m .jobs .row .tlink { font-size:var(--body); font-weight:400; }
 /* K397 korjausajo 14.12.: samat tekstit kuin desktopissa, mobiilin asettelu mahduttaa ne (päätös 397) */
 .fm.m .nav { padding-left:14px; gap:8px; }
 .fm.m .nav .btn.mq { padding-left:14px; padding-right:6px; gap:8px; }
@@ -2683,6 +2688,9 @@
 .fm.m .anc .jl[hidden] { display:none; }
 .fm.m .anc .jl a { display:flex; align-items:center; min-height:48px; padding:0 16px; border-radius:16px; font-size:var(--btn); font-weight:600; line-height:1.2; letter-spacing:0; text-transform:none; color:var(--ink); text-decoration:none; }
 .fm.m .anc .jl a[aria-current] { background:var(--soft); color:var(--dark); }
+/* MV1 korjausajo 15.12.: mobiilin yläpalkissa ei CTAa, Request a quote näytetään avatussa valikossa */
+.fm.m .nav .btn.qk.mq { display:none; }
+.fm.m .nav .burger { margin-left:auto; }
 
 
 /* ===== Finmatec homepage stylesheet: the base for every page (shared by all 4 homepage artboards, unified 16.11.2026) ===== */
@@ -2789,7 +2797,6 @@
 /* 3D-leikkauskuvan numerot (WWTP) mobiilissa samaa cap-kokoa kuin desktopissa, ei 11 px */
 /* Mobiilin "On this page" -valitsin: all:unset poistaa myös yhteisen fokusviivan, joten se palautetaan (UI-audit 8.12.2026). */
 /* Huolto-otsikko "Spare parts and service." (päätös 228) jäisi 390 px:ssä orvoksi, joten rivit tasataan. */
-/* ===== Avoin-pohja loppuu ===== */
 
 
 
@@ -2956,7 +2963,6 @@
 /* 3D-leikkauskuvan numerot (WWTP) mobiilissa samaa cap-kokoa kuin desktopissa, ei 11 px */
 /* Mobiilin "On this page" -valitsin: all:unset poistaa myös yhteisen fokusviivan, joten se palautetaan (UI-audit 8.12.2026). */
 /* Huolto-otsikko "Spare parts and service." (päätös 228) jäisi 390 px:ssä orvoksi, joten rivit tasataan. */
-/* ===== Avoin-pohja loppuu ===== */
 
 
 
@@ -3043,10 +3049,10 @@ body{overflow-x:hidden}
         <div class="ph-keys"><div><b>180<small> t</small></b><span class="mono">Max. capacity per 24&nbsp;h</span></div><div><b>1</b><span class="mono">Operator runs the system</span></div><div><b>5</b><span class="mono">Unloader models</span></div></div>
         <div class="ph-ctas"><a class="btn pri qk" href="#contact">Request a quote <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a><a class="btn ghost" href="#levels">Compare automation levels <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div>
       </div>
-      <div class="ph-shot"><div class="in"><img loading="lazy" decoding="async" src="media/pr-plate.jpg" alt="Finmatec unloader on an overhead crane lifting a full plate freezer load of frozen blocks onto conveyors"><span class="tag">Finmatec unloader in a customer line</span></div></div>
+      <div class="ph-shot"><div class="in"><img loading="lazy" decoding="async" src="media/pr-plate.jpg" alt="Finmatec unloader on an overhead crane lifting a full plate freezer load of frozen blocks onto conveyors"></div></div>
     </div>
   </section>
-  <nav class="anc" aria-label="On this page"><ul><li><a class="chip on" aria-current="true" href="#how">How it works</a></li><li><a class="chip" href="#levels">Automation levels</a></li><li><a class="chip" href="#references">References</a></li><li><a class="chip" href="#why">Why automate</a></li><li><a class="chip" href="#hall">Your hall</a></li><li><a class="chip" href="#unloaders">Unloaders</a></li><li><a class="chip" href="#downloads">Downloads</a></li><li><a class="chip" href="#service">Service</a></li><li><a class="chip" href="#contact">Contact</a></li></ul><a class="btn pri qk s" href="#contact">Request a quote <i><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></nav>
+  <nav class="anc" aria-label="On this page"><ul><li><a class="chip on" aria-current="true" href="#how">How it works</a></li><li><a class="chip" href="#levels">Automation levels</a></li><li><a class="chip" href="#references">References</a></li><li><a class="chip" href="#why">Why automate</a></li><li><a class="chip" href="#hall">Your hall</a></li><li><a class="chip" href="#unloaders">Unloaders</a></li><li><a class="chip" href="#downloads">Downloads</a></li><li><a class="chip" href="#service">Service</a></li><li><a class="chip" href="#contact">Contact</a></li></ul></nav>
   <section class="m3d pfa" id="how">
     <div class="sec-head"><div><h2 class="ne">Jackstone makes the freezers. We do everything around&nbsp;them.</h2></div><p class="lead">Jackstone Freezing Systems (UK) makes the plate freezers, vertical and horizontal. Everything that moves the raw material in and the frozen blocks out is ours, from filling to a wrapped pallet.</p></div>
     <div class="m3d-b"><div class="fig"><img loading="lazy" decoding="async" src="media/pfa-line.jpg" alt="A fully automatic plate freezing line in 3D with its seven steps numbered: 1 filling, 2 the plate freezers, 3 unloading onto a tilting table, 4 the overhead crane, 5 the metal detector, 6 the automatic stacking unit and 7 the pallet wrapper with weighing." loading="lazy" decoding="async"></div>
@@ -3054,7 +3060,7 @@ body{overflow-x:hidden}
   </section>
   <section class="ao" id="levels">
     <div class="sec-head"><div><h2 class="ne">We automate as far as it makes economic&nbsp;sense.</h2></div><p class="lead">A high level of automation does not pay off at small and medium volumes, so we often semi-automate. Three levels of stacking, on the same line.</p></div>
-    <ol class="ao-idx" aria-label="Three levels of automation"><li><b>Low and medium volumes</b><a class="tlink" href="#pz-manual">Manual stacking with a vacuum gripper <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>Low ceiling height, low investment</span></li><li><b>Unloaded automatically, wrapped by hand</b><a class="tlink" href="#pz-semi">Semi-automatic stacking <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>Scissor lifter at the pallet</span></li><li><b>Continuous production</b><a class="tlink" href="#pz-full">Fully automatic stacking <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>Up to 15&nbsp;t/h</span></li></ol>
+    <ol class="ao-idx" aria-label="Three levels of automation"><li><b class="ix-h">Manual stacking with a vacuum gripper</b><p>Low and medium volumes<br>Low ceiling height, low investment</p><a class="tlink" href="#pz-manual" aria-label="See the level: Manual stacking with a vacuum gripper">See the level <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a></li><li><b class="ix-h">Semi-automatic stacking</b><p>Unloaded automatically, wrapped by hand<br>Scissor lifter at the pallet</p><a class="tlink" href="#pz-semi" aria-label="See the level: Semi-automatic stacking">See the level <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a></li><li><b class="ix-h">Fully automatic stacking</b><p>Continuous production<br>Up to 15&nbsp;t/h</p><a class="tlink" href="#pz-full" aria-label="See the level: Fully automatic stacking">See the level <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a></li></ol>
     <div class="pz3d-proto"><div data-emb-slot="0"></div></div>
     <article class="ao-s cols pz" id="compare" aria-labelledby="compare-h"><h3 id="compare-h">All three levels <span>step by&nbsp;step</span></h3><table class="ao-t"><caption class="vh">Automation levels compared, step by step</caption><colgroup><col style="width:16%"><col style="width:28%"><col style="width:28%"><col style="width:28%"></colgroup><thead><tr><th scope="col"><span class="vh">Step</span></th><th scope="col">Manual</th><th scope="col">Semi-automatic</th><th scope="col">Fully automatic</th></tr></thead><tbody><tr><th scope="row">1 Filling</th><td>Pumping or tipping</td><td>Pumping or tipping</td><td>Pumping or tipping</td></tr><tr><th scope="row">2 Freezing</th><td>Vertical or horizontal plate freezers by our partner Jackstone</td><td>Vertical or horizontal plate freezers by our partner Jackstone</td><td>Vertical or horizontal plate freezers by our partner Jackstone</td></tr><tr><th scope="row">3 Unloading</th><td><b>By hand</b> with a vacuum gripper</td><td><b>Automatic</b> unloading and tilting conveyors</td><td><b>Automatic</b> unloading and tilting conveyors</td></tr><tr><th scope="row">4 Crane</th><td class="no">Not part of this level</td><td><b>Automatic</b> or manual</td><td><b>Automatic</b> or manual</td></tr><tr><th scope="row">5 Metal detection</th><td class="no">Not part of this level</td><td>Metal detector, rejection <b>by hand</b></td><td><b>Automatic</b> metal detector and rejection</td></tr><tr><th scope="row">6 Stacking</th><td><b>By hand</b> with a vacuum gripper</td><td><b>Semi-automatic</b> on a scissor lifter, plastic between layers</td><td><b>Automatic</b> criss-cross layers, plastic between layers</td></tr><tr><th scope="row">7 Wrap and weigh</th><td class="no">Not part of this level</td><td><b>By hand</b> weighing, wrapping and pallet loading</td><td><b>Automatic</b> weighing, wrapping and pallet loading</td></tr></tbody></table></article>
   </section>
@@ -3158,7 +3164,7 @@ body{overflow-x:hidden}
       <div class="level"><div class="belt"></div><div><small>Tested</small><b>FAT at our premises before delivery</b></div><div><small>Installed</small><b>By our team, or your own or a local crew under our supervisor</b></div><div><small>Documented</small><b>CE declaration and risk assessment</b></div></div>
       <div class="ctas"><a class="btn ghost" href="how-we-deliver.html">How we deliver <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div>
     </div>
-    <div class="bezel"><div class="in"><video data-src="media/c5302.mp4" poster="media/v5302.jpg" autoplay muted loop playsinline data-ref="vidRef" data-part="1" preload="none" aria-hidden="true"></video><video data-src="media/c5294.mp4" autoplay muted loop playsinline data-ref="vidRef" data-part="1" preload="none" aria-hidden="true"></video><span class="tag">Footage from Finmatec plate freezing lines</span><button type="button" class="vpause" aria-label="Pause video"><svg class="ipa" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"></rect><rect x="9.5" y="2.5" width="3" height="11" rx="1"></rect></svg><svg class="ipl" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 2.8v10.4a.8.8 0 0 0 1.2.7l8.3-5.2a.8.8 0 0 0 0-1.4L6.2 2.1A.8.8 0 0 0 5 2.8z"></path></svg></button></div></div>
+    <div class="bezel"><div class="in"><video data-src="media/c5302.mp4" poster="media/v5302.jpg" autoplay muted loop playsinline data-ref="vidRef" data-part="1" preload="none" aria-hidden="true"></video><video data-src="media/c5294.mp4" autoplay muted loop playsinline data-ref="vidRef" data-part="1" preload="none" aria-hidden="true"></video><button type="button" class="vpause" aria-label="Pause video"><svg class="ipa" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"></rect><rect x="9.5" y="2.5" width="3" height="11" rx="1"></rect></svg><svg class="ipl" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 2.8v10.4a.8.8 0 0 0 1.2.7l8.3-5.2a.8.8 0 0 0 0-1.4L6.2 2.1A.8.8 0 0 0 5 2.8z"></path></svg></button></div></div>
   </section>
   <section class="ao" id="unloaders">
     <div class="sec-head"><div><span class="eyebrow">Unloaders</span><h2>Specs for your&nbsp;layout.</h2></div><p class="lead">Unloaders for vertical plate freezers and the stacking units, straight from our datasheets.</p></div>
@@ -3218,7 +3224,7 @@ body{overflow-x:hidden}
         <div class="ph-keys"><div><b>180<small> t</small></b><span class="mono">Max. capacity per 24&nbsp;h</span></div><div><b>1</b><span class="mono">Operator runs the system</span></div><div><b>5</b><span class="mono">Unloader models</span></div></div>
         <div class="ph-ctas"><a class="btn pri qk" href="#contact">Request a quote <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a><a class="btn ghost" href="#levels">Compare automation levels <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div>
       </div>
-      <div class="ph-shot"><div class="in"><img loading="lazy" decoding="async" src="media/pr-plate.jpg" alt="Finmatec unloader on an overhead crane lifting a full plate freezer load of frozen blocks onto conveyors"><span class="tag">Finmatec unloader in a customer line</span></div></div>
+      <div class="ph-shot"><div class="in"><img loading="lazy" decoding="async" src="media/pr-plate.jpg" alt="Finmatec unloader on an overhead crane lifting a full plate freezer load of frozen blocks onto conveyors"></div></div>
     </div>
   </section>
   <nav class="anc" aria-label="On this page"><button type="button" class="jump" aria-expanded="false" aria-controls="jl-sivuplatefreezingavoinmobile1"><span class="mono">On this page</span><b>Automation levels</b><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg></button><ul class="jl" id="jl-sivuplatefreezingavoinmobile1" hidden><li><a href="#levels" aria-current="true">Automation levels</a></li><li><a href="#references">References</a></li><li><a href="#why">Why automate</a></li><li><a href="#hall">Your hall</a></li><li><a href="#unloaders">Unloaders</a></li><li><a href="#downloads">Downloads</a></li><li><a href="#service">Service</a></li><li><a href="#contact">Contact</a></li></ul></nav>
@@ -3229,7 +3235,7 @@ body{overflow-x:hidden}
   </section>
   <section class="ao" id="levels">
     <div class="sec-head"><div><h2 class="ne">We automate as far as it makes economic&nbsp;sense.</h2></div><p class="lead">A high level of automation does not pay off at small and medium volumes, so we often semi-automate. Three levels of stacking, on the same line.</p></div>
-    <ol class="ao-idx" aria-label="Three levels of automation"><li><b>Low and medium volumes</b><a class="tlink" href="#pz-manual">Manual stacking with a vacuum gripper <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>Low ceiling height, low investment</span></li><li><b>Unloaded automatically, wrapped by hand</b><a class="tlink" href="#pz-semi">Semi-automatic stacking <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>Scissor lifter at the pallet</span></li><li><b>Continuous production</b><a class="tlink" href="#pz-full">Fully automatic stacking <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a><span>Up to 15&nbsp;t/h</span></li></ol>
+    <ol class="ao-idx" aria-label="Three levels of automation"><li><b class="ix-h">Manual stacking with a vacuum gripper</b><p>Low and medium volumes<br>Low ceiling height, low investment</p><a class="tlink" href="#pz-manual" aria-label="See the level: Manual stacking with a vacuum gripper">See the level <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a></li><li><b class="ix-h">Semi-automatic stacking</b><p>Unloaded automatically, wrapped by hand<br>Scissor lifter at the pallet</p><a class="tlink" href="#pz-semi" aria-label="See the level: Semi-automatic stacking">See the level <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a></li><li><b class="ix-h">Fully automatic stacking</b><p>Continuous production<br>Up to 15&nbsp;t/h</p><a class="tlink" href="#pz-full" aria-label="See the level: Fully automatic stacking">See the level <svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"></path></svg></a></li></ol>
     <div class="pz3d-proto"><div data-emb-slot="0"></div></div>
     <article class="ao-s cols pz" id="compare" aria-labelledby="compare-h"><h3 id="compare-h">All three levels <span>step by&nbsp;step</span></h3><ul class="ao-mc c1" aria-label="Automation levels compared"><li id="manual-m"><h4>Manual</h4><dl><div><dt>1 Filling</dt><dd>Pumping or tipping</dd></div><div><dt>2 Freezing</dt><dd>Vertical or horizontal plate freezers by our partner Jackstone</dd></div><div><dt>3 Unloading</dt><dd><b>By hand</b> with a vacuum gripper</dd></div><div><dt>4 Crane</dt><dd>Not part of this level</dd></div><div><dt>5 Metal detection</dt><dd>Not part of this level</dd></div><div><dt>6 Stacking</dt><dd><b>By hand</b> with a vacuum gripper</dd></div><div><dt>7 Wrap and weigh</dt><dd>Not part of this level</dd></div></dl></li><li id="semi-m"><h4>Semi-automatic</h4><dl><div><dt>1 Filling</dt><dd>Pumping or tipping</dd></div><div><dt>2 Freezing</dt><dd>Vertical or horizontal plate freezers by our partner Jackstone</dd></div><div><dt>3 Unloading</dt><dd><b>Automatic</b> unloading and tilting conveyors</dd></div><div><dt>4 Crane</dt><dd><b>Automatic</b> or manual</dd></div><div><dt>5 Metal detection</dt><dd>Metal detector, rejection <b>by hand</b></dd></div><div><dt>6 Stacking</dt><dd><b>Semi-automatic</b> on a scissor lifter, plastic between layers</dd></div><div><dt>7 Wrap and weigh</dt><dd><b>By hand</b> weighing, wrapping and pallet loading</dd></div></dl></li><li id="full-m"><h4>Fully automatic</h4><dl><div><dt>1 Filling</dt><dd>Pumping or tipping</dd></div><div><dt>2 Freezing</dt><dd>Vertical or horizontal plate freezers by our partner Jackstone</dd></div><div><dt>3 Unloading</dt><dd><b>Automatic</b> unloading and tilting conveyors</dd></div><div><dt>4 Crane</dt><dd><b>Automatic</b> or manual</dd></div><div><dt>5 Metal detection</dt><dd><b>Automatic</b> metal detector and rejection</dd></div><div><dt>6 Stacking</dt><dd><b>Automatic</b> criss-cross layers, plastic between layers</dd></div><div><dt>7 Wrap and weigh</dt><dd><b>Automatic</b> weighing, wrapping and pallet loading</dd></div></dl></li></ul></article>
   </section>
@@ -3333,7 +3339,7 @@ body{overflow-x:hidden}
       <div class="level"><div class="belt"></div><div><small>Tested</small><b>FAT at our premises before delivery</b></div><div><small>Installed</small><b>By our team, or your own or a local crew under our supervisor</b></div><div><small>Documented</small><b>CE declaration and risk assessment</b></div></div>
       <div class="ctas"><a class="btn ghost" href="how-we-deliver.html">How we deliver <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div>
     </div>
-    <div class="bezel"><div class="in"><video data-src="media/c5302.mp4" poster="media/v5302.jpg" autoplay muted loop playsinline data-ref="vidRef" data-part="101" preload="none" aria-hidden="true"></video><video data-src="media/c5294.mp4" autoplay muted loop playsinline data-ref="vidRef" data-part="101" preload="none" aria-hidden="true"></video><span class="tag">Footage from Finmatec plate freezing lines</span><button type="button" class="vpause" aria-label="Pause video"><svg class="ipa" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"></rect><rect x="9.5" y="2.5" width="3" height="11" rx="1"></rect></svg><svg class="ipl" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 2.8v10.4a.8.8 0 0 0 1.2.7l8.3-5.2a.8.8 0 0 0 0-1.4L6.2 2.1A.8.8 0 0 0 5 2.8z"></path></svg></button></div></div>
+    <div class="bezel"><div class="in"><video data-src="media/c5302.mp4" poster="media/v5302.jpg" autoplay muted loop playsinline data-ref="vidRef" data-part="101" preload="none" aria-hidden="true"></video><video data-src="media/c5294.mp4" autoplay muted loop playsinline data-ref="vidRef" data-part="101" preload="none" aria-hidden="true"></video><button type="button" class="vpause" aria-label="Pause video"><svg class="ipa" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"></rect><rect x="9.5" y="2.5" width="3" height="11" rx="1"></rect></svg><svg class="ipl" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 2.8v10.4a.8.8 0 0 0 1.2.7l8.3-5.2a.8.8 0 0 0 0-1.4L6.2 2.1A.8.8 0 0 0 5 2.8z"></path></svg></button></div></div>
   </section>
 
 <section class="ao" id="unloaders">

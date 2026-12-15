@@ -1224,6 +1224,9 @@
 /* K378B korjausajo 14.12.: tekstialueen nimiö rivittyy levossa eikä katkea, kelluessa yhdellä rivillä (päätökset 378 ja 397, auditti) */
 .fm label.ta > .fl { white-space:normal; text-overflow:clip; }
 .fm label.ta:focus-within > .fl, .fm label.ta:has(textarea:not(:placeholder-shown)) > .fl { white-space:nowrap; text-overflow:ellipsis; }
+/* MV1 korjausajo 15.12.: mobiilin yläpalkissa ei CTAa, Request a quote näytetään avatussa valikossa */
+.fm.m .nav .btn.qk.mq { display:none; }
+.fm.m .nav .burger { margin-left:auto; }
 </style>
 <style>
 html,body{margin:0;background:#fff}
@@ -1263,7 +1266,7 @@ body{overflow-x:hidden}
         <span class="jstat"><i></i>No open positions right now</span>
         <div class="ph-ctas"><a class="btn pri" href="#apply">Send an open application <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div>
       </div>
-      <div class="ph-shot"><div class="in"><img loading="lazy" decoding="async" src="media/k7.jpg" alt="Finmatec mixer fed by an inclined conveyor in a food plant"><span class="tag">Built in Kokkola, running in a customer plant</span></div></div>
+      <div class="ph-shot"><div class="in"><img loading="lazy" decoding="async" src="media/k7.jpg" alt="Finmatec mixer fed by an inclined conveyor in a food plant"></div></div>
     </div>
   </section>
   <!-- 2 Mitä teemme: v2 diat 12 ja 14, Johanna. Vientiosuus vain, jos avoin 46 sallii -->
@@ -1317,7 +1320,7 @@ body{overflow-x:hidden}
         <span class="jstat"><i></i>No open positions right now</span>
         <div class="ph-ctas"><a class="btn pri" href="#apply">Send an open application <i><svg class="ic" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a></div>
       </div>
-      <div class="ph-shot"><div class="in"><img loading="lazy" decoding="async" src="media/k7.jpg" alt="Finmatec mixer fed by an inclined conveyor in a food plant"><span class="tag">Built in Kokkola, running in a customer plant</span></div></div>
+      <div class="ph-shot"><div class="in"><img loading="lazy" decoding="async" src="media/k7.jpg" alt="Finmatec mixer fed by an inclined conveyor in a food plant"></div></div>
     </div>
   </section>
   <!-- 2 Mitä teemme: v2 diat 12 ja 14, Johanna. Vientiosuus vain, jos avoin 46 sallii -->

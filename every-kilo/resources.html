@@ -1186,6 +1186,9 @@
 /* K378B korjausajo 14.12.: tekstialueen nimiö rivittyy levossa eikä katkea, kelluessa yhdellä rivillä (päätökset 378 ja 397, auditti) */
 .fm label.ta > .fl { white-space:normal; text-overflow:clip; }
 .fm label.ta:focus-within > .fl, .fm label.ta:has(textarea:not(:placeholder-shown)) > .fl { white-space:nowrap; text-overflow:ellipsis; }
+/* MV1 korjausajo 15.12.: mobiilin yläpalkissa ei CTAa, Request a quote näytetään avatussa valikossa */
+.fm.m .nav .btn.qk.mq { display:none; }
+.fm.m .nav .burger { margin-left:auto; }
 </style>
 <style>
 html,body{margin:0;background:#fff}

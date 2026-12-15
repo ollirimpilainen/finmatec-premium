@@ -815,6 +815,9 @@
 /* K378B korjausajo 14.12.: tekstialueen nimiö rivittyy levossa eikä katkea, kelluessa yhdellä rivillä (päätökset 378 ja 397, auditti) */
 .fm label.ta > .fl { white-space:normal; text-overflow:clip; }
 .fm label.ta:focus-within > .fl, .fm label.ta:has(textarea:not(:placeholder-shown)) > .fl { white-space:nowrap; text-overflow:ellipsis; }
+/* Olli 15.12.: rivin otsikko ensin, selitys sen alle pienenä leipätekstinä (kuten Laitevälityksen lukurivi) */
+.fm .rw .rw-t b + small { margin:8px 0 0; max-width:30ch; font-family:var(--fb); font-size:var(--small); line-height:1.5; color:var(--ink2); font-weight:400; letter-spacing:0; text-transform:none; }
+.fm.m .rw .rw-t b + small { margin:6px 0 0; }
 </style>
 <style media="(max-width:760px)">
 
@@ -1595,6 +1598,9 @@
 .fm.m .nav .btn.mq { padding-left:14px; padding-right:6px; gap:8px; }
 .fm.m .burger { flex:0 0 44px; }
 .fm.m .ao-acts .btn { max-width:100%; white-space:normal; text-align:left; text-wrap:balance; line-height:1.25; min-height:52px; height:auto; padding-top:8px; padding-bottom:8px; }
+/* MV1 korjausajo 15.12.: mobiilin yläpalkissa ei CTAa, Request a quote näytetään avatussa valikossa */
+.fm.m .nav .btn.qk.mq { display:none; }
+.fm.m .nav .burger { margin-left:auto; }
 
 
 
@@ -1714,6 +1720,9 @@
 /* K378B korjausajo 14.12.: tekstialueen nimiö rivittyy levossa eikä katkea, kelluessa yhdellä rivillä (päätökset 378 ja 397, auditti) */
 .fm label.ta > .fl { white-space:normal; text-overflow:clip; }
 .fm label.ta:focus-within > .fl, .fm label.ta:has(textarea:not(:placeholder-shown)) > .fl { white-space:nowrap; text-overflow:ellipsis; }
+/* Olli 15.12.: rivin otsikko ensin, selitys sen alle pienenä leipätekstinä (kuten Laitevälityksen lukurivi) */
+.fm .rw .rw-t b + small { margin:8px 0 0; max-width:30ch; font-family:var(--fb); font-size:var(--small); line-height:1.5; color:var(--ink2); font-weight:400; letter-spacing:0; text-transform:none; }
+.fm.m .rw .rw-t b + small { margin:6px 0 0; }
 </style>
 <style>
 html,body{margin:0;background:#fff}
@@ -1770,7 +1779,7 @@ body{overflow-x:hidden}
   <section class="tb">
     
     <h2 class="stmt ne" style="margin-top:18px">Food producers across Europe and&nbsp;beyond.</h2>
-    <div class="tb-nums"><div class="rw-i rw-n"><span class="rw-num">2&nbsp;500<i>+</i></span><span class="rw-t"><small>Since 1989</small><b>Deliveries</b></span></div><div class="rw-i rw-n"><span class="rw-num">50<i>+</i></span><span class="rw-t"><small>Industrial plate freezing</small><b>Systems</b></span></div><div class="rw-i rw-n"><span class="rw-num">12<i></i></span><span class="rw-t"><small>With turnkey plants</small><b>Countries</b></span></div></div>
+    <div class="tb-nums"><div class="rw-i rw-n"><span class="rw-num">2&nbsp;500<i>+</i></span><span class="rw-t"><b>Deliveries</b><small>Since 1989</small></span></div><div class="rw-i rw-n"><span class="rw-num">50<i>+</i></span><span class="rw-t"><b>Systems</b><small>Industrial plate freezing</small></span></div><div class="rw-i rw-n"><span class="rw-num">12<i></i></span><span class="rw-t"><b>Countries</b><small>With turnkey plants</small></span></div></div>
   </section>
 
   <!-- 6 Contact (homepage .cb) -->
@@ -1827,7 +1836,7 @@ body{overflow-x:hidden}
   <section class="tb">
     
     <h2 class="stmt ne" style="margin-top:18px">Food producers across Europe and&nbsp;beyond.</h2>
-    <div class="tb-nums"><div class="rw-i rw-n"><span class="rw-num">2&nbsp;500<i>+</i></span><span class="rw-t"><small>Since 1989</small><b>Deliveries</b></span></div><div class="rw-i rw-n"><span class="rw-num">50<i>+</i></span><span class="rw-t"><small>Industrial plate freezing</small><b>Systems</b></span></div><div class="rw-i rw-n"><span class="rw-num">12<i></i></span><span class="rw-t"><small>With turnkey plants</small><b>Countries</b></span></div></div>
+    <div class="tb-nums"><div class="rw-i rw-n"><span class="rw-num">2&nbsp;500<i>+</i></span><span class="rw-t"><b>Deliveries</b><small>Since 1989</small></span></div><div class="rw-i rw-n"><span class="rw-num">50<i>+</i></span><span class="rw-t"><b>Systems</b><small>Industrial plate freezing</small></span></div><div class="rw-i rw-n"><span class="rw-num">12<i></i></span><span class="rw-t"><b>Countries</b><small>With turnkey plants</small></span></div></div>
   </section>
 
   <!-- 6 Contact (homepage .cb) -->
