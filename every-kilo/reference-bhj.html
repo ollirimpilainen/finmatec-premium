@@ -863,6 +863,16 @@
 /* K434 korjausajo 14.12.: mobiilivalitsimen valitsemattomilla vaihtoehdoilla ohut reunus (päätös 434) */
 .fm.m .seg { gap:6px; }
 .fm.m .seg span[role="radio"]:not(.on) { box-shadow:inset 0 0 0 1px rgba(255,255,255,.32); }
+/* Olli 15.12.: automaatioasteen viiva vihreänä vain automatisoitujen vaiheiden välillä, käsin tehtyihin vaiheisiin harmaa */
+.fm .level:not(.rail) .belt::before { content:""; position:absolute; top:0; bottom:0; right:0; width:0; z-index:1; background:repeating-linear-gradient(90deg, rgba(255,255,255,.45) 0 14px, rgba(255,255,255,.1) 14px 24px), var(--dark); transition:width .35s var(--ease); }
+.fm .level:not(.rail):has(> div.hand:nth-child(5)) .belt::before { width:calc(100% / 3); }
+.fm .level:not(.rail):has(> div.hand:nth-child(4)) .belt::before { width:calc(200% / 3); }
+.fm .level:not(.rail):has(> div.hand:nth-child(3)) .belt::before { width:100%; }
+/* Olli 15.12.: automaatioasteen kaavio togglen levyinen, viimeinen vaihe oikeaan reunaan */
+.fm:not(.m) .level:not(.rail) { grid-template-columns:repeat(3,minmax(0,1fr)) 0; }
+.fm:not(.m) .level:not(.rail) .belt { right:7px; }
+.fm:not(.m) .level:not(.rail) > div:last-child { justify-self:end; text-align:right; white-space:nowrap; }
+.fm:not(.m) .level:not(.rail) > div:last-child::before { left:auto; right:0; }
 </style>
 <style media="(max-width:760px)">
 
@@ -1741,6 +1751,16 @@
 /* MV1 korjausajo 15.12.: mobiilin yläpalkissa ei CTAa, Request a quote näytetään avatussa valikossa */
 .fm.m .nav .btn.qk.mq { display:none; }
 .fm.m .nav .burger { margin-left:auto; }
+/* Olli 15.12.: automaatioasteen viiva vihreänä vain automatisoitujen vaiheiden välillä, käsin tehtyihin vaiheisiin harmaa */
+.fm .level:not(.rail) .belt::before { content:""; position:absolute; top:0; bottom:0; right:0; width:0; z-index:1; background:repeating-linear-gradient(90deg, rgba(255,255,255,.45) 0 14px, rgba(255,255,255,.1) 14px 24px), var(--dark); transition:width .35s var(--ease); }
+.fm .level:not(.rail):has(> div.hand:nth-child(5)) .belt::before { width:calc(100% / 3); }
+.fm .level:not(.rail):has(> div.hand:nth-child(4)) .belt::before { width:calc(200% / 3); }
+.fm .level:not(.rail):has(> div.hand:nth-child(3)) .belt::before { width:100%; }
+/* Olli 15.12.: automaatioasteen kaavio togglen levyinen, viimeinen vaihe oikeaan reunaan */
+.fm:not(.m) .level:not(.rail) { grid-template-columns:repeat(3,minmax(0,1fr)) 0; }
+.fm:not(.m) .level:not(.rail) .belt { right:7px; }
+.fm:not(.m) .level:not(.rail) > div:last-child { justify-self:end; text-align:right; white-space:nowrap; }
+.fm:not(.m) .level:not(.rail) > div:last-child::before { left:auto; right:0; }
 </style>
 <style>
 html,body{margin:0;background:#fff}
@@ -1774,7 +1794,7 @@ body{overflow-x:hidden}
     <div class="media"><img loading="lazy" decoding="async" src="media/blob/a5d4851d8cb9ca5c1785d4b1308fd940.jpg" alt="Frozen blocks lifted from a plate freezer onto conveyors" style="object-position:50% 28%"></div>
     <nav class="nav">
       <a href="index.html" aria-label="Finmatec home"><img loading="lazy" decoding="async" class="logoimg" src="media/finmatec-logo.svg" alt="Finmatec"></a>
-      <ul><li><a href="food-processing.html">Food Processing<svg class="ic" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg></a></li><li><a href="products.html">Products<svg class="ic" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg></a></li><li><a href="service.html">Service &amp; Spare Parts<svg class="ic" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg></a></li><li class="on"><a href="references.html">References</a></li><li><a href="resources.html">Resources<svg class="ic" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg></a></li><li><a href="about.html">About<svg class="ic" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg></a></li></ul>
+      <ul><li><a href="food-processing.html">Food Processing<svg class="ic" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg></a></li><li><a href="products.html">Products<svg class="ic" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg></a></li><li><a href="service.html">Service &amp; Spare Parts<svg class="ic" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg></a></li><li class="on"><a href="references.html">References</a></li><li><a href="resources.html">Resources</a></li><li><a href="about.html">About<svg class="ic" width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg></a></li></ul>
       <a class="btn pri qk s" href="#contact">Request a quote <i><svg class="ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></i></a>
     </nav>
     <div class="hero-copy">

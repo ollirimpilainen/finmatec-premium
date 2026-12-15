@@ -70,6 +70,10 @@
   body.emb header, body.emb .scale{display:none;}
   body.emb .hint{bottom:16px;}
   body.still .hint, body.still .bar{display:none;}
+  /* Olli 15.12.: upotuksessa vaalea tausta ja malli keskellä. */
+  body.emb{background:var(--paper);}
+  body.emb model-viewer{background:radial-gradient(120% 100% at 50% 30%, #FFFFFF 0%, #F3F4FA 55%, #E3E6F3 100%);}
+  body.emb .hint{color:var(--ink2); background:rgba(255,255,255,.82); border-color:#D9DCEC;}
   @media (max-width:720px){
     header{padding:13px 16px; gap:10px;}
     h1{font-size:15px;}
@@ -108,7 +112,7 @@ const fi = n => n.toLocaleString('fi-FI');
 const qs = new URLSearchParams(location.search);
 const emb = qs.has('embed');
 const still = qs.has('still');
-if (emb) { document.body.classList.add('emb'); document.documentElement.lang = 'en'; mv.setAttribute('camera-orbit', '38deg 68deg ' + ((innerWidth || 1280) < 720 ? '86%' : '74%')); }
+if (emb) { document.body.classList.add('emb'); document.documentElement.lang = 'en'; mv.setAttribute('camera-orbit', qs.get('orbit') || ('38deg 68deg ' + ((innerWidth || 1280) < 720 ? '80%' : '72%'))); mv.setAttribute('exposure', '1'); }
 if (still) { document.body.classList.add('still'); mv.removeAttribute('auto-rotate'); }
 const coarse = matchMedia('(pointer: coarse)').matches;
 hint.textContent = emb
@@ -151,6 +155,9 @@ mv.addEventListener('progress', e => {
   if (t === 1) setTimeout(() => bar.style.opacity = '0', 300);
 });
 mv.addEventListener('load', () => {
+  // keskipiste siirretty niin, että linjan näkyvä massa on kuvan keskellä (Olli 15.12.)
+  if (emb) { const c = mv.getBoundingBoxCenter(), o = (qs.get('off') || '-1.5,-1.6,1.2').split(',').map(Number);
+    mv.cameraTarget = `${c.x + o[0]}m ${c.y + o[1]}m ${c.z + o[2]}m`; mv.jumpCameraToGoal();}
   if (still) setTimeout(() => { window.__ready = true; }, 1500);
   const d = mv.getDimensions();
   const f = v => v.toFixed(1).replace('.', ',');
