@@ -2037,7 +2037,7 @@ document.querySelectorAll('[data-part="100"][data-ref]').forEach(function(el){va
     if(ab && addButtons().indexOf(ab)>-1){ e.preventDefault(); var it=item(ab); if(!it||!it.tuote) return;
       var v=read(), k=v.filter(function(x){ return x.tuote===it.tuote && x.merkki===it.merkki; })[0], n=qty(it.box);
       if(k) k.maara=(+k.maara||0)+n; else v.push({ tuote: it.tuote, merkki: it.merkki, maara: n });
-      write(v); label(ab,true); count(); return; }
+      write(v); label(ab,true); count(); lomake(); return; }
     /* etusivun merkkisuodatin: sirun data-ryhma rajaa saman osion merkkikortit */
     var ch=e.target.closest('.lfilter .chips button.chip');
     if(ch && ch.hasAttribute('data-ryhma')){ var r=ch.getAttribute('data-ryhma'), sec=ch.closest('section')||document;
@@ -2050,9 +2050,17 @@ document.querySelectorAll('[data-part="100"][data-ref]').forEach(function(el){va
     var q=(f.querySelector('input')||{}).value||''; q=q.trim();
     location.href='laitevalitys-tuotteet.html'+(q?'#haku='+encodeURIComponent(q):'');
   });
+  /* Olli 18.12.: lomakkeen alussa näkyvät tarjouspyynnön rivit; tyhjällä pyynnöllä lohko poistuu */
+  function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function lomake(){
+    var rq=document.querySelector('.cb .form [data-rq]'); if(!rq) return;
+    var v=read(); if(!v.length){ rq.style.display='none'; return; }
+    rq.style.display='';
+    rq.querySelector('.rq-l').innerHTML=v.map(function(k){ return '<li><span><b>'+esc(k.tuote)+'</b><small>'+esc(k.merkki)+'</small></span><em>'+(+k.maara||1)+' kpl</em></li>'; }).join('');
+  }
   addButtons().forEach(function(a){ var it=item(a); if(it&&inCart(it)) label(a,true); });
-  count();
-  window.addEventListener('pageshow',count);
+  count(); lomake();
+  window.addEventListener('pageshow',function(){ count(); lomake(); });
 })();
 </script>
 <!--fmc:start-->

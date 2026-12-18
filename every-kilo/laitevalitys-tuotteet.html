@@ -1039,7 +1039,7 @@ function rivi(t) {
   const korissa = S.kori.some(k => k.id === t.id);
   const mk = t.kuva ? '<span class="mk'+(t.kuva.endsWith('.png')?' mk--dark':'')+'"><img class="shot" src="'+t.kuva+'" alt=""></span>'
           : (t.logo ? '<span class="mk"><img src="'+t.logo+'" alt=""></span>' : '<span class="mk"><b>'+esc(t.merkki)+'</b></span>');
-  const buy = tyokalu
+  const buy = true // Olli 18.12.: yhtenäinen CTA kaikille riveille, myös laitteille
     ? '<span class="stepper"><button type="button" data-act="dec" data-id="'+t.id+'" aria-label="V\u00e4henn\u00e4">&#8722;</button><b>'+maara(t.id)+' kpl</b><button type="button" data-act="inc" data-id="'+t.id+'" aria-label="Lis\u00e4\u00e4">+</button></span>'
       + '<button type="button" class="btn sec s" data-act="add" data-id="'+t.id+'">'+(korissa?'Korissa':'Lis\u00e4\u00e4 pyynt\u00f6\u00f6n')+'</button>'
     : '<a class="btn sec s" href="laitevalitys.html#yhteys">Pyyd\u00e4 tarjous</a>';
